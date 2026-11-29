@@ -3230,5 +3230,13 @@
     "pingMs": 11.2,
     "server": "New York NY",
     "provider": "Nitel"
+  },
+  {
+    "timestamp": "2026-11-29 09:00:34",
+    "downloadMbps": 576.16,
+    "uploadMbps": 22.56,
+    "pingMs": 13.4,
+    "server": "New York NY",
+    "provider": "Starry Inc."
   }
 ]
