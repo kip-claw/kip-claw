@@ -3222,5 +3222,13 @@
     "pingMs": 10.0,
     "server": "New York NY",
     "provider": "Pilot Fiber"
+  },
+  {
+    "timestamp": "2026-11-28 21:00:14",
+    "downloadMbps": 561.18,
+    "uploadMbps": 22.88,
+    "pingMs": 11.2,
+    "server": "New York NY",
+    "provider": "Nitel"
   }
 ]
