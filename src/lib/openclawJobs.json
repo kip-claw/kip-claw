@@ -45997,5 +45997,419 @@
 		"consecutiveErrors": 0,
 		"errorReason": "",
 		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Scribe \u00b7 Learn from conversations",
+		"status": "error",
+		"durationS": 6.1,
+		"consecutiveErrors": 1,
+		"errorReason": "unknown",
+		"notes": "Prepared auth profiles are temporarily unavailable for openai/gpt-6-astra."
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "OpenClaw Jobs report",
+		"status": "ok",
+		"durationS": 69.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Publish skills",
+		"status": "ok",
+		"durationS": 2.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Frame pending-display retry",
+		"status": "ok",
+		"durationS": 0.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Whisper transcription service health",
+		"status": "ok",
+		"durationS": 3.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Heartbeat cleanup",
+		"status": "ok",
+		"durationS": 1.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "OpenClaw config report",
+		"status": "ok",
+		"durationS": 41.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Batch failure monitor",
+		"status": "ok",
+		"durationS": 9.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Humidor export",
+		"status": "ok",
+		"durationS": 47.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Runs export",
+		"status": "ok",
+		"durationS": 20.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "morning-weather-run",
+		"status": "error",
+		"durationS": 6.4,
+		"consecutiveErrors": 1,
+		"errorReason": "unknown",
+		"notes": "Prepared auth profiles are temporarily unavailable for openai/gpt-6-luna."
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "morning-calendar-digest",
+		"status": "error",
+		"durationS": 0.8,
+		"consecutiveErrors": 2,
+		"errorReason": "unknown",
+		"notes": "Prepared auth profiles are temporarily unavailable for openai/gpt-6-luna."
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "NYC list export",
+		"status": "ok",
+		"durationS": 4.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Daily Bosch generation",
+		"status": "error",
+		"durationS": 49.4,
+		"consecutiveErrors": 5,
+		"errorReason": "",
+		"notes": "command exited with code 1"
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Twitter archive sync",
+		"status": "ok",
+		"durationS": 233.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Lipitor reminder",
+		"status": "ok",
+		"durationS": 1.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Twitter archive export",
+		"status": "ok",
+		"durationS": 37.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "ArchiveBox backup monitor v2",
+		"status": "ok",
+		"durationS": 3.9,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "ArchiveBox stats export v2",
+		"status": "ok",
+		"durationS": 70.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Daily cron mechanic",
+		"status": "error",
+		"durationS": 8.8,
+		"consecutiveErrors": 1,
+		"errorReason": "unknown",
+		"notes": "Prepared auth profiles are temporarily unavailable for openai/gpt-6-luna."
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Token usage export",
+		"status": "ok",
+		"durationS": 90.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Disk space check",
+		"status": "ok",
+		"durationS": 1.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Whisper transcription stats export",
+		"status": "ok",
+		"durationS": 81.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Daily Bosch pixel prune",
+		"status": "ok",
+		"durationS": 2.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "OpenClaw release check",
+		"status": "ok",
+		"durationS": 24.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Pi health report",
+		"status": "ok",
+		"durationS": 23.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Tailnet sentinel",
+		"status": "ok",
+		"durationS": 19.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Cloudflare domain monitor",
+		"status": "ok",
+		"durationS": 65.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "NAS report",
+		"status": "ok",
+		"durationS": 61.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Email inbox check",
+		"status": "ok",
+		"durationS": 19.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "daily-moltbook-desk-check",
+		"status": "ok",
+		"durationS": 51.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Morning speed test",
+		"status": "ok",
+		"durationS": 41.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "OpenClaw upstream PR monitor",
+		"status": "ok",
+		"durationS": 14.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Knowledge scribe \u00b7 Learn from Granola",
+		"status": "ok",
+		"durationS": 68.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Lipitor follow-up reminder",
+		"status": "ok",
+		"durationS": 1.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Evening speed test",
+		"status": "ok",
+		"durationS": 38.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Kip backup",
+		"status": "ok",
+		"durationS": 156.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Sluggo encrypted NAS backup",
+		"status": "ok",
+		"durationS": 28.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Batocera backup",
+		"status": "ok",
+		"durationS": 70.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Todo cleanup",
+		"status": "ok",
+		"durationS": 31.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Sync workspace repository",
+		"status": "ok",
+		"durationS": 1.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Knowledge scribe \u00b7 Knowledge Consolidation",
+		"status": "ok",
+		"durationS": 148.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Dependabot PR triage",
+		"status": "ok",
+		"durationS": 33.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Disk cleanup",
+		"status": "ok",
+		"durationS": 12.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Google Drive sync report",
+		"status": "ok",
+		"durationS": 22.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-11-30 04:00:02",
+		"jobName": "Weekly diet pattern report",
+		"status": "ok",
+		"durationS": 53.9,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
 	}
 ]
