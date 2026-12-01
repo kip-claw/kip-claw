@@ -58,7 +58,7 @@
 	{
 		"slug": "morning-message",
 		"title": "Morning Message",
-		"description": "Writes Ben's daily Reuters News Apps morning message.",
+		"description": "Writes Ben's morning message for the Reuters News Applications Desk at the start of each workday when requested.",
 		"tag": "",
 		"path": "morning-message/SKILL.md",
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/morning-message/SKILL.md"
