@@ -3278,5 +3278,13 @@
     "pingMs": 17.0,
     "server": "New York NY",
     "provider": "Starry Inc."
+  },
+  {
+    "timestamp": "2026-12-02 09:00:34",
+    "downloadMbps": 569.78,
+    "uploadMbps": 15.06,
+    "pingMs": 15.5,
+    "server": "New York NY",
+    "provider": "Spectrum"
   }
 ]
