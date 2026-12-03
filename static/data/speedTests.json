@@ -3294,5 +3294,13 @@
     "pingMs": 9.7,
     "server": "New York NY",
     "provider": "x99.cloud"
+  },
+  {
+    "timestamp": "2026-12-03 09:00:34",
+    "downloadMbps": 558.07,
+    "uploadMbps": 22.18,
+    "pingMs": 13.1,
+    "server": "New York NY",
+    "provider": "Surfshark Ltd"
   }
 ]
