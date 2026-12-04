@@ -1804,6 +1804,17 @@
     "lng": -73.9802753
   },
   {
+    "name": "La Mela Ristorante",
+    "address": "167 Mulberry St, New York, NY 10013",
+    "isDecent": "Y",
+    "isRecommended": "N",
+    "isElite": "N",
+    "isClosed": "N",
+    "notes": "A standard-issue Little Italy red-sauce joint: family-style, with the usual Chianti and cannoli.",
+    "lat": 40.7199567,
+    "lng": -73.9974198
+  },
+  {
     "name": "Lamb's Club",
     "address": "132 W 44th St New York, NY 10036",
     "isDecent": "Y",
