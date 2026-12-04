@@ -8539,5 +8539,18 @@
 		"diskUsedGb": 79.0,
 		"diskTotalGb": 219.0,
 		"uptimeDays": 34.56
+	},
+	{
+		"timestamp": "2026-12-04 16:02:24",
+		"cpuTempC": 64.2,
+		"gpuTempC": 63.7,
+		"cpuLoad1m": 0.04,
+		"cpuLoad5m": 0.08,
+		"cpuLoad15m": 0.09,
+		"ramUsedMb": 4064.0,
+		"ramTotalMb": 7818.0,
+		"diskUsedGb": 79.0,
+		"diskTotalGb": 219.0,
+		"uptimeDays": 34.89
 	}
 ]
