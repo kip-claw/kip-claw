@@ -3318,5 +3318,13 @@
     "pingMs": 11.6,
     "server": "New York NY",
     "provider": "Nitel"
+  },
+  {
+    "timestamp": "2026-12-04 21:00:14",
+    "downloadMbps": 545.57,
+    "uploadMbps": 22.69,
+    "pingMs": 13.8,
+    "server": "New York NY",
+    "provider": "WebNX Inc"
   }
 ]
