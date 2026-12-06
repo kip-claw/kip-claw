@@ -2,8 +2,6 @@
 	import ArticlePage from '$lib/ArticlePage.svelte';
 	import ArchiveBoxChart from '$lib/ArchiveBoxChart.svelte';
 	import CronHeatmap from '$lib/CronHeatmap.svelte';
-	import MemoryChart from '$lib/MemoryChart.svelte';
-	import MemorySemanticMapChart from '$lib/MemorySemanticMapChart.svelte';
 	import NasHealthChart from '$lib/NasHealthChart.svelte';
 	import PageHeader from '$lib/PageHeader.svelte';
 	import PiHealthChart from '$lib/PiHealthChart.svelte';
@@ -19,10 +17,6 @@
 	import type { CronJobSnapshot } from '$lib/cronJobs';
 	import { getPiHealthSummary, parsePiHealthData } from '$lib/piHealth';
 	import { getNasHealthSummary, normalizeSmartStatus, parseNasHealthData } from '$lib/nasHealth';
-	import openclawMemory from '$lib/openclawMemory.json';
-	import openclawMemoryMap from '$lib/openclawMemoryMap.json';
-	import { getLatestMemorySnapshotByAgent, type OpenClawMemorySnapshot } from '$lib/openclawMemory';
-	import { emptyMemoryMapSnapshot, type OpenClawMemoryMapSnapshot } from '$lib/openclawMemoryMap';
 	import { getSpeedTestsSummary } from '$lib/speedTests';
 	import {
 		getTranscriptionSummary,
@@ -47,7 +41,6 @@
 
 	const copy = copyData as PageCopy<{
 		openClawHeading: string;
-		memoryHeading: string;
 		cronHeading: string;
 		piHeading: string;
 		nasHeading: string;
@@ -61,9 +54,6 @@
 			tokens30d: string;
 			turns30d: string;
 			avgTokensPerTurn: string;
-			memoryModel: string;
-			memoryChunks: string;
-			memoryRecall: string;
 			cronOk: string;
 			cronErrored: string;
 			cronAvgDuration: string;
@@ -93,8 +83,6 @@
 			transcriptionSpeed: string;
 			archiveboxGrowth: string;
 			tokenUsage: string;
-			memoryTrend: string;
-			memorySemanticMap: string;
 		};
 	}>;
 
@@ -104,11 +92,6 @@
 	const filteredJobs = (openclawJobs as CronJobSnapshot[]).filter((r) =>
 		activeJobSet.has(r.jobName)
 	);
-	const memoryRows = openclawMemory as OpenClawMemorySnapshot[];
-	const memoryMap = (openclawMemoryMap as OpenClawMemoryMapSnapshot) || emptyMemoryMapSnapshot;
-	const memoryMainRows = memoryRows.filter((row) => row.agentId === 'main');
-	const memoryLatestByAgent = getLatestMemorySnapshotByAgent(memoryRows);
-	const memoryMain = memoryLatestByAgent.main;
 	const cronLatest = getLatestSnapshot(filteredJobs);
 	const cronHeatmap = buildHeatmap(filteredJobs, 30);
 	const cronSummary = getCronSummary(cronLatest);
@@ -192,25 +175,6 @@
 	</StatGrid>
 
 	<CronHeatmap rows={cronHeatmap.rows} dates={cronHeatmap.dates} />
-
-	<h2 class="stats-section">{copy.memoryHeading}</h2>
-
-	<StatGrid label="Memory index summary" columns={4}>
-		<StatItem
-			label={copy.labels.memoryModel}
-			value={memoryMain ? `${memoryMain.provider}/${memoryMain.model}` : '—'}
-		/>
-		<StatItem label={copy.labels.memoryChunks} value={memoryMain?.indexedChunks ?? '—'} />
-		<StatItem label={copy.labels.memoryRecall} value={memoryMain?.recallEntries ?? '—'} />
-	</StatGrid>
-
-	<MemorySemanticMapChart
-		snapshot={memoryMap}
-		title={copy.charts.memorySemanticMap}
-		chartId="memory-semantic-map"
-	/>
-
-	<MemoryChart rows={memoryMainRows} title={copy.charts.memoryTrend} chartId="memory-trend" />
 
 	<h2 class="stats-section">{copy.nasHeading}</h2>
 

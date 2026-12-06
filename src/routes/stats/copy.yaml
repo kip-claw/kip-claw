@@ -8,7 +8,6 @@ header:
   deck: Diagnostic data for Kip, Ben Welsh's OpenClaw assistant
 
 openClawHeading: OpenClaw
-memoryHeading: Memory index
 cronHeading: Scheduled tasks
 piHeading: Pi hardware
 nasHeading: NAS storage
@@ -23,9 +22,6 @@ labels:
   tokens30d: Tokens, last 30 days
   turns30d: Turns, last 30 days
   avgTokensPerTurn: Avg tokens per turn
-  memoryModel: Embedder
-  memoryChunks: Chunks
-  memoryRecall: Recall entries
   cronOk: Jobs OK
   cronErrored: Jobs errored
   cronAvgDuration: Avg duration
@@ -49,8 +45,6 @@ labels:
 
 charts:
   tokenUsage: Token usage
-  memoryTrend: Memory trend
-  memorySemanticMap: Semantic map
   download: Download speed
   upload: Upload speed
   temperature: CPU & GPU temperature
