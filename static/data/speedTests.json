@@ -3334,5 +3334,13 @@
     "pingMs": 15.0,
     "server": "New York NY",
     "provider": "Tata Communications"
+  },
+  {
+    "timestamp": "2026-12-05 21:00:14",
+    "downloadMbps": 569.74,
+    "uploadMbps": 22.82,
+    "pingMs": 11.2,
+    "server": "New York NY",
+    "provider": "WebNX Inc"
   }
 ]
