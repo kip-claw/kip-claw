@@ -1,110 +1,6 @@
 {
-	"generatedAt": "2026-12-06T11:30:10+00:00",
+	"generatedAt": "2026-12-06T14:55:44+00:00",
 	"days": [
-		{
-			"date": "2026-07-21",
-			"calls": 603,
-			"inputTokens": 7761658,
-			"outputTokens": 215896,
-			"cacheReadTokens": 7204864,
-			"totalTokens": 15182418
-		},
-		{
-			"date": "2026-07-22",
-			"calls": 581,
-			"inputTokens": 1575337,
-			"outputTokens": 155500,
-			"cacheReadTokens": 7900416,
-			"totalTokens": 9631253
-		},
-		{
-			"date": "2026-07-23",
-			"calls": 557,
-			"inputTokens": 1105846,
-			"outputTokens": 185718,
-			"cacheReadTokens": 5457920,
-			"totalTokens": 6749484
-		},
-		{
-			"date": "2026-07-24",
-			"calls": 637,
-			"inputTokens": 1187681,
-			"outputTokens": 260670,
-			"cacheReadTokens": 6432000,
-			"totalTokens": 7880351
-		},
-		{
-			"date": "2026-07-25",
-			"calls": 609,
-			"inputTokens": 1054435,
-			"outputTokens": 132453,
-			"cacheReadTokens": 10598656,
-			"totalTokens": 11785544
-		},
-		{
-			"date": "2026-07-26",
-			"calls": 539,
-			"inputTokens": 719476,
-			"outputTokens": 21038,
-			"cacheReadTokens": 11509248,
-			"totalTokens": 12249762
-		},
-		{
-			"date": "2026-07-27",
-			"calls": 522,
-			"inputTokens": 452410,
-			"outputTokens": 16635,
-			"cacheReadTokens": 8962560,
-			"totalTokens": 9431605
-		},
-		{
-			"date": "2026-07-28",
-			"calls": 545,
-			"inputTokens": 758051,
-			"outputTokens": 19975,
-			"cacheReadTokens": 10612224,
-			"totalTokens": 11390250
-		},
-		{
-			"date": "2026-07-29",
-			"calls": 505,
-			"inputTokens": 530024,
-			"outputTokens": 22645,
-			"cacheReadTokens": 8474624,
-			"totalTokens": 9027293
-		},
-		{
-			"date": "2026-07-30",
-			"calls": 510,
-			"inputTokens": 477190,
-			"outputTokens": 17620,
-			"cacheReadTokens": 7803392,
-			"totalTokens": 8298202
-		},
-		{
-			"date": "2026-07-31",
-			"calls": 495,
-			"inputTokens": 576470,
-			"outputTokens": 16196,
-			"cacheReadTokens": 8270848,
-			"totalTokens": 8863514
-		},
-		{
-			"date": "2026-08-01",
-			"calls": 499,
-			"inputTokens": 640139,
-			"outputTokens": 14903,
-			"cacheReadTokens": 8089600,
-			"totalTokens": 8744642
-		},
-		{
-			"date": "2026-08-02",
-			"calls": 425,
-			"inputTokens": 5064482,
-			"outputTokens": 78119,
-			"cacheReadTokens": 14237184,
-			"totalTokens": 19379785
-		},
 		{
 			"date": "2026-08-03",
 			"calls": 563,
@@ -954,12 +850,116 @@
 			"totalTokens": 3845680
 		},
 		{
+			"date": "2026-11-23",
+			"calls": 9,
+			"inputTokens": 417452,
+			"outputTokens": 3723,
+			"cacheReadTokens": 2016640,
+			"totalTokens": 2437815
+		},
+		{
+			"date": "2026-11-24",
+			"calls": 11,
+			"inputTokens": 610605,
+			"outputTokens": 5879,
+			"cacheReadTokens": 2844416,
+			"totalTokens": 3460900
+		},
+		{
+			"date": "2026-11-25",
+			"calls": 18,
+			"inputTokens": 846385,
+			"outputTokens": 11161,
+			"cacheReadTokens": 5966848,
+			"totalTokens": 6824394
+		},
+		{
+			"date": "2026-11-26",
+			"calls": 17,
+			"inputTokens": 1118554,
+			"outputTokens": 13117,
+			"cacheReadTokens": 8277888,
+			"totalTokens": 9409559
+		},
+		{
+			"date": "2026-11-27",
+			"calls": 13,
+			"inputTokens": 592801,
+			"outputTokens": 9378,
+			"cacheReadTokens": 4330112,
+			"totalTokens": 4932291
+		},
+		{
+			"date": "2026-11-28",
+			"calls": 12,
+			"inputTokens": 574168,
+			"outputTokens": 10896,
+			"cacheReadTokens": 6008576,
+			"totalTokens": 6593640
+		},
+		{
 			"date": "2026-11-29",
-			"calls": 1,
-			"inputTokens": 697,
-			"outputTokens": 155,
-			"cacheReadTokens": 239488,
-			"totalTokens": 240340
+			"calls": 12,
+			"inputTokens": 1623723,
+			"outputTokens": 107274,
+			"cacheReadTokens": 57270784,
+			"totalTokens": 59001781
+		},
+		{
+			"date": "2026-11-30",
+			"calls": 40,
+			"inputTokens": 4848499,
+			"outputTokens": 129222,
+			"cacheReadTokens": 42229376,
+			"totalTokens": 47207097
+		},
+		{
+			"date": "2026-12-01",
+			"calls": 42,
+			"inputTokens": 3123821,
+			"outputTokens": 7869,
+			"cacheReadTokens": 6045312,
+			"totalTokens": 9177002
+		},
+		{
+			"date": "2026-12-02",
+			"calls": 54,
+			"inputTokens": 4648784,
+			"outputTokens": 18211,
+			"cacheReadTokens": 13974912,
+			"totalTokens": 18641907
+		},
+		{
+			"date": "2026-12-03",
+			"calls": 24,
+			"inputTokens": 884529,
+			"outputTokens": 6905,
+			"cacheReadTokens": 4329344,
+			"totalTokens": 5220778
+		},
+		{
+			"date": "2026-12-04",
+			"calls": 24,
+			"inputTokens": 1347699,
+			"outputTokens": 24819,
+			"cacheReadTokens": 11001728,
+			"totalTokens": 12374246
+		},
+		{
+			"date": "2026-12-05",
+			"calls": 21,
+			"inputTokens": 2086121,
+			"outputTokens": 48977,
+			"cacheReadTokens": 15799808,
+			"totalTokens": 17934906
+		},
+		{
+			"date": "2026-12-06",
+			"calls": 28,
+			"inputTokens": 2342839,
+			"outputTokens": 18099,
+			"cacheReadTokens": 6999808,
+			"totalTokens": 9360746
 		}
 	]
 }
