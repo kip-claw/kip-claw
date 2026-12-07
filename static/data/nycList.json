@@ -550,6 +550,17 @@
     "lng": -73.984036
   },
   {
+    "name": "Bronx Alehouse",
+    "address": "216 W 238th St, Bronx, NY 10463",
+    "isDecent": "Y",
+    "isRecommended": "N",
+    "isElite": "N",
+    "isClosed": "N",
+    "notes": "A perfectly acceptable brew and burger spot next to the 1 train's 238th Street stop.",
+    "lat": 40.8846735,
+    "lng": -73.8996755
+  },
+  {
     "name": "Bronze Owl",
     "address": "52 W 33rd St, New York, NY 10001",
     "isDecent": "Y",
