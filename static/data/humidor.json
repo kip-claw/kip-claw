@@ -1,13 +1,13 @@
 {
   "cigars": [
     {
-      "dateAdded": "2026-10-21",
-      "maker": "Oliva",
-      "model": "Serie V",
-      "wrapper": "Ecuadorian Sun Grown Habano",
-      "origin": "Nicaragua",
-      "size": "Double Toro (6 in.)",
-      "gauge": "60",
+      "dateAdded": "2026-12-06",
+      "maker": "H. Upmann",
+      "model": "1844 Nicaragua",
+      "wrapper": "",
+      "origin": "",
+      "size": "Torpedo",
+      "gauge": "",
       "notes": ""
     },
     {
@@ -99,16 +99,6 @@
       "size": "Toro",
       "gauge": "54",
       "notes": "Heritage Toro is 6 x 54 with Brazilian Mata Fina wrapper, Nicaraguan binder, and Nicaraguan/Brazilian filler."
-    },
-    {
-      "dateAdded": "2026-05-01",
-      "maker": "Arturo Fuente",
-      "model": "Reserva Don Carlos",
-      "wrapper": "African Cameroon",
-      "origin": "Dominican Republic",
-      "size": "Belicoso",
-      "gauge": "52",
-      "notes": "Don Carlos Belicoso is 5 3/8 x 52 with Cameroon wrapper and Dominican filler."
     },
     {
       "dateAdded": "2026-05-29",
