@@ -145,5 +145,12 @@
 		"usedGb": 776.0,
 		"usedPercent": 45.0,
 		"smartStatus": "OK"
+	},
+	{
+		"timestamp": "2026-12-07 08:20:38",
+		"totalGb": 1800.0,
+		"usedGb": 826.0,
+		"usedPercent": 48.0,
+		"smartStatus": "OK"
 	}
 ]
