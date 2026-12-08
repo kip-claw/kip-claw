@@ -49309,5 +49309,419 @@
 		"consecutiveErrors": 0,
 		"errorReason": "",
 		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Scribe \u00b7 Learn from conversations",
+		"status": "ok",
+		"durationS": 32.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "OpenClaw Jobs report",
+		"status": "ok",
+		"durationS": 69.9,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Publish skills",
+		"status": "ok",
+		"durationS": 5.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Frame pending-display retry",
+		"status": "ok",
+		"durationS": 0.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Whisper transcription service health",
+		"status": "ok",
+		"durationS": 4.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Heartbeat cleanup",
+		"status": "ok",
+		"durationS": 1.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "OpenClaw config report",
+		"status": "ok",
+		"durationS": 40.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Batch failure monitor",
+		"status": "ok",
+		"durationS": 8.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Humidor export",
+		"status": "ok",
+		"durationS": 24.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Runs export",
+		"status": "ok",
+		"durationS": 20.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "morning-weather-run",
+		"status": "ok",
+		"durationS": 42.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "morning-calendar-digest",
+		"status": "ok",
+		"durationS": 43.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "NYC list export",
+		"status": "ok",
+		"durationS": 31.9,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Daily Bosch generation",
+		"status": "error",
+		"durationS": 51.4,
+		"consecutiveErrors": 13,
+		"errorReason": "",
+		"notes": "command exited with code 1"
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Twitter archive sync",
+		"status": "ok",
+		"durationS": 229.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Lipitor reminder",
+		"status": "ok",
+		"durationS": 2.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Twitter archive export",
+		"status": "ok",
+		"durationS": 17.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "ArchiveBox backup monitor v2",
+		"status": "ok",
+		"durationS": 4.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "ArchiveBox stats export v2",
+		"status": "ok",
+		"durationS": 47.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Daily cron mechanic",
+		"status": "ok",
+		"durationS": 114.9,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Token usage export",
+		"status": "error",
+		"durationS": 20.1,
+		"consecutiveErrors": 1,
+		"errorReason": "",
+		"notes": "command exited with code 128"
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Disk space check",
+		"status": "ok",
+		"durationS": 1.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Whisper transcription stats export",
+		"status": "ok",
+		"durationS": 78.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Daily Bosch pixel prune",
+		"status": "ok",
+		"durationS": 2.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "OpenClaw release check",
+		"status": "ok",
+		"durationS": 24.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Pi health report",
+		"status": "ok",
+		"durationS": 23.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Tailnet sentinel",
+		"status": "ok",
+		"durationS": 19.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Cloudflare domain monitor",
+		"status": "ok",
+		"durationS": 83.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Email inbox check",
+		"status": "ok",
+		"durationS": 25.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "daily-moltbook-desk-check",
+		"status": "ok",
+		"durationS": 57.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Morning speed test",
+		"status": "ok",
+		"durationS": 43.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "OpenClaw upstream PR monitor",
+		"status": "ok",
+		"durationS": 14.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Knowledge scribe \u00b7 Learn from Granola",
+		"status": "ok",
+		"durationS": 49.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Lipitor follow-up reminder",
+		"status": "ok",
+		"durationS": 3.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Evening speed test",
+		"status": "ok",
+		"durationS": 35.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Kip backup",
+		"status": "ok",
+		"durationS": 303.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Sluggo encrypted NAS backup",
+		"status": "ok",
+		"durationS": 39.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Batocera backup",
+		"status": "ok",
+		"durationS": 99.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Todo cleanup",
+		"status": "ok",
+		"durationS": 54.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Sync workspace repository",
+		"status": "ok",
+		"durationS": 21.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Knowledge scribe \u00b7 Knowledge Consolidation",
+		"status": "ok",
+		"durationS": 142.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Dependabot PR triage",
+		"status": "ok",
+		"durationS": 52.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Disk cleanup",
+		"status": "ok",
+		"durationS": 12.9,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Google Drive sync report",
+		"status": "error",
+		"durationS": 197.1,
+		"consecutiveErrors": 1,
+		"errorReason": "unknown",
+		"notes": "LLM request rejected: Tool call validation failed\\: tool call validation failed\\: attempted to call tool \\'json\\' which was not in request\\.tools"
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "Weekly diet pattern report",
+		"status": "ok",
+		"durationS": 95.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-08 04:00:00",
+		"jobName": "NAS report",
+		"status": "ok",
+		"durationS": 66.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
 	}
 ]
