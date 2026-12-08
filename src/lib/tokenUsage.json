@@ -1,14 +1,6 @@
 {
-	"generatedAt": "2026-12-07T11:30:22+00:00",
+	"generatedAt": "2026-12-08T11:30:23+00:00",
 	"days": [
-		{
-			"date": "2026-08-04",
-			"calls": 370,
-			"inputTokens": 528983,
-			"outputTokens": 13429,
-			"cacheReadTokens": 24750080,
-			"totalTokens": 25292492
-		},
 		{
 			"date": "2026-08-05",
 			"calls": 475,
@@ -955,11 +947,19 @@
 		},
 		{
 			"date": "2026-12-07",
-			"calls": 19,
-			"inputTokens": 2221001,
-			"outputTokens": 2463,
-			"cacheReadTokens": 1146624,
-			"totalTokens": 3370088
+			"calls": 44,
+			"inputTokens": 3573621,
+			"outputTokens": 11829,
+			"cacheReadTokens": 8439296,
+			"totalTokens": 12024746
+		},
+		{
+			"date": "2026-12-08",
+			"calls": 9,
+			"inputTokens": 727152,
+			"outputTokens": 7078,
+			"cacheReadTokens": 5353600,
+			"totalTokens": 6087830
 		}
 	]
 }
