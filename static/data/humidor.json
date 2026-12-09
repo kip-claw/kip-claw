@@ -9368,6 +9368,69 @@
       "rh": "69",
       "temperatureF": "76.1",
       "notes": ""
+    },
+    {
+      "date": "2026-12-08",
+      "time": "19:00:00",
+      "rh": "68",
+      "temperatureF": "72.9",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-08",
+      "time": "20:00:00",
+      "rh": "68",
+      "temperatureF": "72.9",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-08",
+      "time": "21:00:00",
+      "rh": "68",
+      "temperatureF": "72.9",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-08",
+      "time": "22:00:00",
+      "rh": "68",
+      "temperatureF": "72.9",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-08",
+      "time": "23:00:00",
+      "rh": "68",
+      "temperatureF": "71.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "00:00:00",
+      "rh": "68",
+      "temperatureF": "71.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "02:00:00",
+      "rh": "68",
+      "temperatureF": "70.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "03:00:00",
+      "rh": "68",
+      "temperatureF": "70.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "04:00:00",
+      "rh": "68",
+      "temperatureF": "70.2",
+      "notes": ""
     }
   ],
   "bovedaChanges": [
