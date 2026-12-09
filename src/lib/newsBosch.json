@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-09",
+		"displayDate": "December 9, 2026",
+		"image": "/images/news-bosch/2026/12/09.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-09T10:05:22.394474Z",
+		"sourceRetrievedAt": "2026-12-09T10:00:42.039340Z",
+		"themes": [
+			{
+				"name": "Landmarks Under Colliding Skies",
+				"interpretation": "The Riyadh landmark attack, reported reciprocal Afghan-Pakistani strikes, and Iraq's accommodation of an Iran-backed militia juxtapose open violence with unresolved armed power.",
+				"storyRanks": [1, 4, 9]
+			},
+			{
+				"name": "A Constellation Without Its Center",
+				"interpretation": "US progressives' search for a 2028 presidential candidate without Ocasio-Cortez reveals a movement struggling to organize around an absent focal point.",
+				"storyRanks": [2]
+			},
+			{
+				"name": "Locked Wealth Conditional Openings",
+				"interpretation": "Venezuela's constrained pursuit of its gold and India's demand for Canadian investment commitments expose the locks and conditions governing cross-border wealth.",
+				"storyRanks": [3, 5]
+			},
+			{
+				"name": "Broken Harmonies Of Production",
+				"interpretation": "Music-streaming job cuts and impending aircraft layoffs connect digital entertainment and industrial production through workforce contraction.",
+				"storyRanks": [6, 7]
+			},
+			{
+				"name": "Hidden Channels Closed Chambers",
+				"interpretation": "US allegations of technology diversion to China and reports of a secret seismologist trial place technical knowledge inside simultaneous commercial and diplomatic struggles.",
+				"storyRanks": [8, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark",
+				"url": "https://reuters.com/world/middle-east/missile-hits-central-riyadh-after-houthis-threaten-attack-tower-reuters-witness-2026-12-08/"
+			},
+			{
+				"title": "Without Ocasio-Cortez, US progressives scramble to find a 2028 presidential candidate",
+				"url": "https://reuters.com/world/us/without-ocasio-cortez-us-progressives-scramble-find-2028-presidential-candidate-2026-12-08/"
+			},
+			{
+				"title": "UK cannot intervene in Venezuela's efforts to recover gold at Bank of England",
+				"url": "https://reuters.com/world/americas/uk-cannot-intervene-venezuelas-efforts-recover-gold-bank-england-2026-12-08/"
+			},
+			{
+				"title": "Afghanistan, Pakistan say they launched strikes on each other after Barrick mine attack",
+				"url": "https://reuters.com/world/asia-pacific/afghanistan-says-it-struck-targets-pakistans-balochistan-retaliation-airstrikes-2026-12-08/"
+			},
+			{
+				"title": "India seeks Canada investment pledge in return for market access in trade deal, envoy says",
+				"url": "https://reuters.com/world/india/india-seeks-canada-investment-pledge-return-market-access-trade-deal-envoy-says-2026-12-08/"
+			},
+			{
+				"title": "Music streaming giant Spotify cuts 5% of jobs as industry shifts",
+				"url": "https://reuters.com/business/world-at-work/spotify-cuts-5-its-jobs-2026-12-09/"
+			},
+			{
+				"title": "Boeing prepares to issue layoff notices amid 737 production problems",
+				"url": "https://reuters.com/business/world-at-work/boeing-prepares-issue-layoff-notices-amid-737-production-problems-2026-12-09/"
+			},
+			{
+				"title": "US alleges Chinese CEO worked with\u00a0Megaspeed to divert Nvidia technology to China",
+				"url": "https://reuters.com/technology/three-people-charged-with-conspiring-divert-nvidia-technology-china-justice-2026-12-08/"
+			},
+			{
+				"title": "Iraqi leader Zaidi agrees to let Iran-backed militia sit tight for now",
+				"url": "https://reuters.com/world/middle-east/iraqi-leader-zaidi-agrees-let-iran-backed-militia-sit-tight-now-2026-12-09/"
+			},
+			{
+				"title": "China secretly tries US seismologist ahead of Trump-Xi meeting, US officials and wife say",
+				"url": "https://reuters.com/world/us/china-secretly-tries-us-seismologist-ahead-trump-xi-meeting-us-officials-wife-2026-12-08/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["hybrid human-machine attendants", "players on a theatrical stage"],
+			"symbolFamilies": [
+				"books, maps, mirrors, lenses, and cabinets of curiosities",
+				"celestial bodies, eclipses, comets, clocks, and constellations",
+				"musical instruments, choirs, bells, and broken harmonies"
+			],
+			"composition": "a low viewpoint with monumental foreground figures and distant miniature worlds",
+			"atmosphere": "dry ochre heat under a pale, nearly colorless sky",
+			"palette": "deep forest green, plum, old gold, pale cyan, and soot",
+			"scale": "many equal-sized vignettes with no single heroic protagonist",
+			"narrativeMotion": "several stories colliding simultaneously rather than unfolding in sequence"
+		}
+	},
+	{
 		"date": "2026-12-08",
 		"displayDate": "December 8, 2026",
 		"image": "/images/news-bosch/2026/12/08.webp",
