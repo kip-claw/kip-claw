@@ -3382,5 +3382,13 @@
     "pingMs": 11.5,
     "server": "New York NY",
     "provider": "Spectrum"
+  },
+  {
+    "timestamp": "2026-12-08 21:00:14",
+    "downloadMbps": 549.47,
+    "uploadMbps": 22.74,
+    "pingMs": 14.6,
+    "server": "New York NY",
+    "provider": "WebNX Inc"
   }
 ]
