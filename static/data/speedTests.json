@@ -3398,5 +3398,13 @@
     "pingMs": 12.6,
     "server": "New York NY",
     "provider": "WebNX Inc"
+  },
+  {
+    "timestamp": "2026-12-09 21:00:14",
+    "downloadMbps": 534.26,
+    "uploadMbps": 22.63,
+    "pingMs": 13.4,
+    "server": "New York NY",
+    "provider": "x99.cloud"
   }
 ]
