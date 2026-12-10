@@ -9431,6 +9431,167 @@
       "rh": "68",
       "temperatureF": "70.2",
       "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "05:00:00",
+      "rh": "68",
+      "temperatureF": "70.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "07:00:00",
+      "rh": "68",
+      "temperatureF": "71.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "08:00:00",
+      "rh": "68",
+      "temperatureF": "71.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "09:00:00",
+      "rh": "68",
+      "temperatureF": "71.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "10:00:00",
+      "rh": "68",
+      "temperatureF": "71.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "11:00:00",
+      "rh": "68",
+      "temperatureF": "71.6",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "12:00:00",
+      "rh": "68",
+      "temperatureF": "70.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "13:00:00",
+      "rh": "68",
+      "temperatureF": "70.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "14:00:00",
+      "rh": "68",
+      "temperatureF": "71.6",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "15:00:00",
+      "rh": "68",
+      "temperatureF": "71.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "16:00:00",
+      "rh": "68",
+      "temperatureF": "71.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "17:00:00",
+      "rh": "68",
+      "temperatureF": "71.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "18:00:00",
+      "rh": "68",
+      "temperatureF": "71.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "19:00:00",
+      "rh": "68",
+      "temperatureF": "71.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "20:00:00",
+      "rh": "68",
+      "temperatureF": "71.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "21:00:00",
+      "rh": "69",
+      "temperatureF": "72.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "22:00:00",
+      "rh": "69",
+      "temperatureF": "72.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-09",
+      "time": "23:00:00",
+      "rh": "69",
+      "temperatureF": "72.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-10",
+      "time": "00:00:00",
+      "rh": "69",
+      "temperatureF": "72.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-10",
+      "time": "01:00:00",
+      "rh": "68",
+      "temperatureF": "71.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-10",
+      "time": "02:00:00",
+      "rh": "68",
+      "temperatureF": "71.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-10",
+      "time": "03:00:00",
+      "rh": "68",
+      "temperatureF": "71.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-10",
+      "time": "04:00:00",
+      "rh": "68",
+      "temperatureF": "71.5",
+      "notes": ""
     }
   ],
   "bovedaChanges": [
@@ -9468,6 +9629,13 @@
       "rh": "72",
       "packCount": "3",
       "notes": ""
+    },
+    {
+      "dateChanged": "2026-12-08",
+      "packType": "72\u00b0",
+      "rh": "72",
+      "packCount": "2",
+      "notes": "Changed Boveda packs; two 72% packs now in humidor."
     }
   ]
 }
