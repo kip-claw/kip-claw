@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-10",
+		"displayDate": "December 10, 2026",
+		"image": "/images/news-bosch/2026/12/10.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-10T10:05:11.793095Z",
+		"sourceRetrievedAt": "2026-12-10T10:00:41.821262Z",
+		"themes": [
+			{
+				"name": "Questions Flow Around War",
+				"interpretation": "Hours of televised questioning make war a reservoir of public attention, while official contact with Russia opens a quieter diplomatic channel.",
+				"storyRanks": [1, 9]
+			},
+			{
+				"name": "Gatekeepers Lose Their Gates",
+				"interpretation": "A parliamentary vote and the removal of an accreditor's authority expose how political power can abruptly redraw institutional thresholds.",
+				"storyRanks": [2, 4]
+			},
+			{
+				"name": "Valuations Climb Against Gravity",
+				"interpretation": "An AI company's contemplated valuation rises toward extraordinary heights as higher interest rates and legal troubles pull against corporate ambition.",
+				"storyRanks": [3, 5, 6]
+			},
+			{
+				"name": "Paradise Opens Hidden Chambers",
+				"interpretation": "Military expansion on a haunted island and documents exposing a deadly experimental blast reveal the buried human costs beneath strategic spectacle.",
+				"storyRanks": [7, 8, 10]
+			},
+			{
+				"name": "The Current Returns Upstream",
+				"interpretation": "Military display and televised scrutiny form a visual cycle, with the rightmost spectacle feeding renewed questions into the leftmost broadcast.",
+				"storyRanks": [10, 1]
+			}
+		],
+		"stories": [
+			{
+				"title": "Live: Russia's Putin set to answer hours of questions on live TV with Ukraine in focus",
+				"url": "https://reuters.com/live/live-putin-set-answer-hours-questions-live-tv-with-ukraine-focus-2026-12-10/"
+			},
+			{
+				"title": "Israeli parliament to vote on new government, pushing Netanyahu from office",
+				"url": "https://reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/"
+			},
+			{
+				"title": "DeepSeek weighs $250 billion IPO valuation, filing by early February, people say",
+				"url": "https://reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/"
+			},
+			{
+				"title": "Trump administration revokes American Bar Association's role accrediting law schools in escalating feud",
+				"url": "https://reuters.com/world/american-bar-association-stripped-ability-accredit-law-schools-wsj-reports-2026-12-09/"
+			},
+			{
+				"title": "Fed raises rates, sees more hikes coming; Warsh says inflation is too high",
+				"url": "https://reuters.com/business/fed-poised-unveil-rate-hike-updated-policymaker-projections-2026-12-09/"
+			},
+			{
+				"title": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
+				"url": "https://reuters.com/world/china/nvidia-files-delayed-quarterly-report-governance-china-chip-scrutiny-mounts-2026-12-09/"
+			},
+			{
+				"title": "Japan's military buildup reaches an island paradise where war ghosts linger",
+				"url": "https://reuters.com/world/china/japans-rearmament-reaches-an-island-paradise-where-war-ghosts-linger-2026-12-10/"
+			},
+			{
+				"title": "Russian nuclear plant blast killed scientists behind experimental military project: documents",
+				"url": "https://reuters.com/business/aerospace-defense/russian-nuclear-plant-blast-killed-scientists-behind-experimental-military-2026-12-10/"
+			},
+			{
+				"title": "US FBI Director Patel traveled to Russia and met Russian officials, Blanche confirms",
+				"url": "https://reuters.com/world/us-fbi-director-patel-traveled-moscow-met-russian-officials-axios-reports-2026-12-09/"
+			},
+			{
+				"title": "China flexes military muscle at Zhuhai air show as US rivalry intensifies",
+				"url": "https://reuters.com/business/aerospace-defense/china-flexes-military-muscle-zhuhai-air-show-us-rivalry-intensifies-2026-12-10/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["merchants and market keepers", "gardeners and field workers"],
+			"symbolFamilies": [
+				"vessels, canals, wells, floods, and bridges",
+				"labyrinths, thresholds, ladders, tunnels, and hidden chambers",
+				"books, maps, mirrors, lenses, and cabinets of curiosities"
+			],
+			"composition": "deep theatrical prosceniums, each panel revealing a scene behind another scene",
+			"atmosphere": "cold starlight with aurora-like veils",
+			"palette": "dry clay, straw yellow, olive, turquoise, and dark crimson",
+			"scale": "many equal-sized vignettes with no single heroic protagonist",
+			"narrativeMotion": "a cycle in which the right panel visually feeds back into the left"
+		}
+	},
+	{
 		"date": "2026-12-09",
 		"displayDate": "December 9, 2026",
 		"image": "/images/news-bosch/2026/12/09.webp",
