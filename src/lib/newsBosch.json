@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-11",
+		"displayDate": "December 11, 2026",
+		"image": "/images/news-bosch/2026/12/11.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-11T10:05:26.033913Z",
+		"sourceRetrievedAt": "2026-12-11T10:00:41.772613Z",
+		"themes": [
+			{
+				"name": "The Nest Falls Silent",
+				"interpretation": "The zoo monkey's death makes absence the day's emotional center, with a cradling gesture becoming an empty embrace across mirrored panels.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Openings Beneath a Reckoning",
+				"interpretation": "Leadership change opens diplomatic possibilities over Gaza and Iran while war restraints, falling oil and a prospective October 7 inquiry turn release into accountability.",
+				"storyRanks": [2, 3, 10]
+			},
+			{
+				"name": "Freedom Reverses Into Pursuit",
+				"interpretation": "The escaped tiger's outward movement meets India's converging search, turning an opening into encirclement in the mirrored panel.",
+				"storyRanks": [4]
+			},
+			{
+				"name": "Progress Sounds Its Alarm",
+				"interpretation": "A heightened catastrophic AI risk assessment and an emergency software patch recast technological expansion as defensive repair, with an opening shell becoming a sealed shield.",
+				"storyRanks": [5, 6]
+			},
+			{
+				"name": "Capital Follows Sweet Orbits",
+				"interpretation": "Investor interest in resilient ice cream demand contrasts with a contemplated $250 billion AI flotation, mirroring a scoop of tangible consumption with a scoop of anticipated value.",
+				"storyRanks": [7, 8]
+			}
+		],
+		"stories": [
+			{
+				"title": "Punch the monkey dies, Japan's Ichikawa zoo says",
+				"url": "https://reuters.com/world/punch-monkey-dies-japans-ichikawa-zoo-says-2026-12-11/"
+			},
+			{
+				"title": "Israel's new leader offers Trump openings on Gaza, Iran diplomacy",
+				"url": "https://reuters.com/world/middle-east/israels-new-leader-offers-trump-openings-gaza-iran-diplomacy-2026-12-10/"
+			},
+			{
+				"title": "Oil falls after US House vote to curb Iran war, Netanyahu ouster",
+				"url": "https://reuters.com/world/middle-east/oil-falls-after-us-house-vote-curb-iran-war-netanyahu-ouster-2026-12-11/"
+			},
+			{
+				"title": "India deploys drones, elephants and special forces in the hunt for an escaped tiger",
+				"url": "https://reuters.com/business/environment/india-deploys-drones-elephants-special-forces-hunt-an-escaped-tiger-2026-12-11/"
+			},
+			{
+				"title": "Anthropic raises catastrophic AI risk assessment, CEO criticizes tech leaders",
+				"url": "https://reuters.com/legal/legalindustry/anthropic-ceo-amodei-says-tech-leaders-misunderstand-ai-risks-2026-12-11/"
+			},
+			{
+				"title": "Microsoft issues emergency fix for critical flaw under active attack",
+				"url": "https://reuters.com/business/microsoft-issues-emergency-fix-critical-flaw-under-active-attack-2026-12-10/"
+			},
+			{
+				"title": "Ice cream sector in investors' sights as demand for sweet treats remains strong",
+				"url": "https://reuters.com/business/retail-consumer/ice-cream-sector-investors-sights-demand-sweet-treats-remains-strong-2026-12-11/"
+			},
+			{
+				"title": "DeepSeek weighs $250 billion IPO valuation, filing by early February, sources say",
+				"url": "https://reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/"
+			},
+			{
+				"title": "Ambani's Reliance to pay $1.77 billion to the Indian government to settle gas migration dispute",
+				"url": "https://reuters.com/business/energy/ambanis-reliance-pay-177-billion-indian-government-settle-gas-migration-dispute-2026-12-11/"
+			},
+			{
+				"title": "Netanyahu may face October 7 reckoning as Eisenkot lines up state probe",
+				"url": "https://reuters.com/world/middle-east/netanyahu-may-face-october-7-reckoning-eisenkot-lines-up-state-probe-2026-12-11/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["artisans and instrument makers", "pilgrims and wayfarers"],
+			"symbolFamilies": [
+				"animals, insects, shells, nests, and migrating flocks",
+				"celestial bodies, eclipses, comets, clocks, and constellations",
+				"musical instruments, choirs, bells, and broken harmonies"
+			],
+			"composition": "an asymmetrical triptych with a quiet left panel and an overflowing center-right",
+			"atmosphere": "green-gold twilight after rain",
+			"palette": "deep forest green, plum, old gold, pale cyan, and soot",
+			"scale": "tiny figures navigating architecture that behaves like a living organism",
+			"narrativeMotion": "mirrored actions whose meanings reverse from one panel to the next"
+		}
+	},
+	{
 		"date": "2026-12-10",
 		"displayDate": "December 10, 2026",
 		"image": "/images/news-bosch/2026/12/10.webp",
