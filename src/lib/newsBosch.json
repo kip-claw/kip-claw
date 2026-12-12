@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-12",
+		"displayDate": "December 12, 2026",
+		"image": "/images/news-bosch/2026/12/12.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-12T10:05:07.956024Z",
+		"sourceRetrievedAt": "2026-12-12T10:00:41.792579Z",
+		"themes": [
+			{
+				"name": "The Solitary Head Table",
+				"interpretation": "Power in China appears as an increasingly isolated seat, opening the day's narrative in uneasy stillness.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "Bridges Under Armed Guard",
+				"interpretation": "American shutdown avoidance and Israeli diplomatic openings offer precarious crossings alongside renewed military ambition.",
+				"storyRanks": [4, 6, 8]
+			},
+			{
+				"name": "Commerce Loses Its Balance",
+				"interpretation": "A carmaker's critical situation and a cheap whisky's tariff entanglement turn commercial competition into an unstable balancing act.",
+				"storyRanks": [2, 10]
+			},
+			{
+				"name": "Riches Behind Blocked Channels",
+				"interpretation": "Struck Russian refineries and hostage-taking around Pakistani mining ambitions expose the violence obstructing resource wealth.",
+				"storyRanks": [7, 9]
+			},
+			{
+				"name": "Hatred Breaches The Sanctuary",
+				"interpretation": "The deadly attack at a Milwaukee mosque turns a place of refuge into another scene of violent disorder.",
+				"storyRanks": [5]
+			},
+			{
+				"name": "The Arsenal Boils Over",
+				"interpretation": "The Serbian defence-facility explosion culminates the day's rising disorder in mass injury and death, dominating this snapshot of reader attention.",
+				"storyRanks": [1]
+			}
+		],
+		"stories": [
+			{
+				"title": "Around 700 injured, others killed in Serbian defence facility blast",
+				"url": "https://reuters.com/world/powerful-explosions-rip-through-industrial-area-serbia-2026-12-12/"
+			},
+			{
+				"title": "Volvo Cars shares fall as CEO says it faces critical situation",
+				"url": "https://reuters.com/world/china/volvo-cars-critical-situation-summons-staff-meeting-gp-reports-citing-company-2026-12-11/"
+			},
+			{
+				"title": "The loneliness of power in Xi's China",
+				"url": "https://reuters.com/world/asia-pacific/loneliness-power-xis-china-2026-12-12/"
+			},
+			{
+				"title": "US Senate passes bill to avert government shutdown, sending it to Trump",
+				"url": "https://reuters.com/legal/government/us-senate-poised-pass-spending-bill-avert-government-shutdown-2026-12-11/"
+			},
+			{
+				"title": "Gunman bearing a swastika kills 1 at Milwaukee mosque, is then shot dead",
+				"url": "https://reuters.com/world/us/police-respond-shooting-milwaukee-islamic-center-ap-reports-2026-12-11/"
+			},
+			{
+				"title": "Israel's Eisenkot vows to boost military, meets Netanyahu on first day in power",
+				"url": "https://reuters.com/world/israels-eisenkot-vows-boost-military-meets-netanyahu-first-day-power-2026-12-11/"
+			},
+			{
+				"title": "Russia oil output plunges as refinery production hits post-Soviet lows on Ukraine strikes",
+				"url": "https://reuters.com/business/energy/russias-oil-output-plunges-almost-9-november-ukrainian-strikes-iea-says-2026-12-11/"
+			},
+			{
+				"title": "Israel's new leader offers Trump openings on Gaza and Iran diplomacy",
+				"url": "https://reuters.com/world/middle-east/israels-new-leader-offers-trump-openings-gaza-iran-diplomacy-2026-12-10/"
+			},
+			{
+				"title": "Security fears, then hostage-taking: Barrick\u2019s dashed dream of mining riches in Pakistan",
+				"url": "https://reuters.com/world/asia-pacific/security-fears-then-hostage-taking-barricks-dashed-dream-mining-riches-pakistan-2026-12-12/"
+			},
+			{
+				"title": "A $6 Indian whisky outsells every Scotch. It's now caught in India-UK tariff dispute",
+				"url": "https://reuters.com/world/india/6-indian-whisky-outsells-every-scotch-its-now-caught-india-uk-tariff-dispute-2026-12-11/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["scholars and alchemists", "gardeners and field workers"],
+			"symbolFamilies": [
+				"vessels, canals, wells, floods, and bridges",
+				"games, dice, wheels, races, and balancing acts",
+				"feasts, kitchens, ovens, tables, and empty bowls"
+			],
+			"composition": "a continuous procession moving through all three panels",
+			"atmosphere": "moonlit silver-blue night with small pools of firelight",
+			"palette": "pearl gray, faded rose, malachite, saffron, and ink black",
+			"scale": "tiny figures navigating architecture that behaves like a living organism",
+			"narrativeMotion": "a rising visual rhythm from quiet observation to crowded disorder"
+		}
+	},
+	{
 		"date": "2026-12-11",
 		"displayDate": "December 11, 2026",
 		"image": "/images/news-bosch/2026/12/11.webp",
