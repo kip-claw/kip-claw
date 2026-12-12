@@ -3414,5 +3414,13 @@
     "pingMs": 13.6,
     "server": "New York NY",
     "provider": "Surfshark Ltd"
+  },
+  {
+    "timestamp": "2026-12-11 21:00:14",
+    "downloadMbps": 571.78,
+    "uploadMbps": 22.79,
+    "pingMs": 14.9,
+    "server": "New York NY",
+    "provider": "WebNX Inc"
   }
 ]
