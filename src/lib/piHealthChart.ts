@@ -17,7 +17,10 @@ const margin = { top: 26, right: 20, bottom: 52, left: 54 };
 const throttleTempC = 80;
 
 const formatDate = timeFormat('%b %-d');
-export const buildPiTempChart = (rows: PiHealthSnapshot[], width: number): PiTempChartModel => {
+export const buildPiTempChart = (
+	rows: Pick<PiHealthSnapshot, 'timestamp' | 'cpuTempC' | 'gpuTempC'>[],
+	width: number
+): PiTempChartModel => {
 	const dated = [...rows]
 		.map((row) => ({ ...row, date: parsePiHealthDate(row.timestamp) }))
 		.sort((a, b) => +a.date - +b.date);

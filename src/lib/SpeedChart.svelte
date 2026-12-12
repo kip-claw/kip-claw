@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ChartFrame from './ChartFrame.svelte';
-	import { buildSpeedChart } from './speedChart';
+	import { buildSpeedChart, prepareSpeedSeries } from './speedChart';
 	import type { SpeedTest } from './speedTests';
 	import { createContainerWidth } from './useContainerWidth.svelte';
 
@@ -13,10 +13,9 @@
 
 	let { tests, metric, title, chartId }: Props = $props();
 
-	const container = createContainerWidth();
-	const chart = $derived(
-		container.width > 0 ? buildSpeedChart(tests, container.width, metric) : null
-	);
+	const container = createContainerWidth(true);
+	const series = $derived(prepareSpeedSeries(tests, metric));
+	const chart = $derived(container.width > 0 ? buildSpeedChart(series, container.width) : null);
 </script>
 
 <div use:container.action class="chart-container">

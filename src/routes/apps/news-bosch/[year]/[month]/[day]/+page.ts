@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getNewsBoschEntry, newsBoschEntries } from '$lib/newsBosch';
+import { editionIndex, newsBoschEntries } from '$lib/newsBosch';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const prerender = true;
@@ -11,10 +11,9 @@ export const entries: EntryGenerator = () =>
 	});
 
 export const load: PageLoad = ({ params }) => {
-	const entry = getNewsBoschEntry(params.year, params.month, params.day);
-	if (!entry) throw error(404, 'Edition not found');
-
-	const index = newsBoschEntries.findIndex((candidate) => candidate.date === entry.date);
+	const index = editionIndex.get(`${params.year}-${params.month}-${params.day}`);
+	if (index === undefined) throw error(404, 'Edition not found');
+	const entry = newsBoschEntries[index];
 	return {
 		entry,
 		newer: index > 0 ? newsBoschEntries[index - 1] : null,

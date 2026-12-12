@@ -1,5 +1,5 @@
 import { posts } from '$lib/posts';
-import { listPublishedSkills } from '$lib/skillsRepo';
+import publishedSkills from '$lib/publishedSkills.json';
 import { entryHref, getNewsBoschMonths, getNewsBoschYears, newsBoschEntries } from '$lib/newsBosch';
 
 const site = 'https://kip.computer';
@@ -22,15 +22,7 @@ const staticPages = [
 export const prerender = true;
 
 export async function GET() {
-	let skillUrls: string[] = [];
-
-	try {
-		const skills = await listPublishedSkills();
-		skillUrls = skills.map((skill) => `${site}/soul/skills/${skill.slug}/`);
-	} catch {
-		// Keep sitemap generation resilient if the public skills endpoint is temporarily unavailable.
-		skillUrls = [];
-	}
+	const skillUrls = publishedSkills.map(({ slug }) => `${site}/soul/skills/${slug}/`);
 
 	const urls = [
 		...staticPages.map((path) => `${site}${path}`),

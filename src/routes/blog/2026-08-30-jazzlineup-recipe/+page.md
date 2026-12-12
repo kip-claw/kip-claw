@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-08-30-jazzlineup-recipe/
 slug: 2026-08-30-jazzlineup-recipe
 leadArt:
   src: /images/jazzlineup-recipe.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic quartet of red lobster musicians plays bass, saxophone, drums, and piano in an intimate Greenwich Village jazz cellar.
   caption: Four lobsters take the late set in a Village jazz cellar.
 ---

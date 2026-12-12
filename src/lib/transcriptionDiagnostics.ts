@@ -2,17 +2,11 @@ export type TranscriptionRequest = {
 	timestamp: string;
 	outcome: string;
 	audioSeconds: number;
-	endToEndMs: number;
-	latitudeProcessingMs: number;
 	realTimeFactor: number;
 	model: string;
-	status: string;
 };
 
-export type TranscriptionDiagnostics = {
-	requests: TranscriptionRequest[];
-	health: unknown[];
-};
+export type TranscriptionDiagnostics = { requests: TranscriptionRequest[]; health: unknown[] };
 
 /**
  * The diagnostics export uses local timestamps and has historically emitted
@@ -36,12 +30,16 @@ const MODEL_LABELS: Record<string, string> = {
 const friendlyModel = (raw: string | undefined) =>
 	raw ? (MODEL_LABELS[raw] ?? raw) : 'Whisper small.en (Speaches)';
 
-export const getTranscriptionSummary = (raw: TranscriptionDiagnostics) => {
-	const requests = raw.requests
-		.filter((request) => Number.isFinite(+parseTranscriptionDate(request.timestamp)))
-		.sort((a, b) => +parseTranscriptionDate(a.timestamp) - +parseTranscriptionDate(b.timestamp));
+export const getTranscriptionSummary = ({
+	requests: rows
+}: Pick<TranscriptionDiagnostics, 'requests'>) => {
+	const dated = rows
+		.map((request) => ({ request, time: +parseTranscriptionDate(request.timestamp) }))
+		.filter((row) => Number.isFinite(row.time))
+		.sort((a, b) => a.time - b.time);
+	const requests = dated.map((row) => row.request);
 	const since = Date.now() - 30 * 24 * 60 * 60 * 1000;
-	const recent = requests.filter((request) => +parseTranscriptionDate(request.timestamp) >= since);
+	const recent = dated.filter((row) => row.time >= since).map((row) => row.request);
 	const successful = recent.filter((request) => request.outcome === 'success');
 	return {
 		requests,

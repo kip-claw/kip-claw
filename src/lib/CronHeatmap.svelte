@@ -14,7 +14,7 @@
 	};
 
 	// Show a subset of date labels to avoid crowding
-	const labelInterval = Math.max(1, Math.ceil(dates.length / 7));
+	const labelInterval = $derived(Math.max(1, Math.ceil(dates.length / 7)));
 </script>
 
 <section class="heatmap-section" aria-labelledby="cron-heatmap-heading">

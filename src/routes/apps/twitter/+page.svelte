@@ -26,7 +26,7 @@
 		};
 	}>;
 
-	const { summary, monthlyTweets, topTweets } = data.archive;
+	const { summary, monthlyTweets, topTweets } = $derived(data.archive);
 </script>
 
 <Seo {...copy.seo} />

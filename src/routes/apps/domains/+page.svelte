@@ -7,7 +7,7 @@
 	import StatGrid from '$lib/StatGrid.svelte';
 	import StatItem from '$lib/StatItem.svelte';
 	import type { PageCopy } from '$lib/copy';
-	import { getDomainRunSummaries, getWeakestTlsDomain } from '$lib/cloudflareDomains';
+	import { getWeakestTlsDomain } from '$lib/cloudflareDomains';
 	import copyData from './copy.yaml';
 	import type { PageData } from './$types';
 
@@ -22,7 +22,7 @@
 		labels: { total: string; healthy: string; issues: string; lowestTls: string };
 	}>;
 
-	const runs = $derived(getDomainRunSummaries(data.domainData.history));
+	const runs = $derived(data.runs);
 	const weakestTls = $derived(getWeakestTlsDomain(data.domainData.domains));
 	const issueCount = $derived(data.domainData.summary.warn + data.domainData.summary.fail);
 </script>

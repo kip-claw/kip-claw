@@ -1,4 +1,5 @@
-import { extent, max, mean } from 'd3-array';
+import { rollingMeans } from './rollingMeans';
+import { extent, max } from 'd3-array';
 import { scaleBand, scaleLinear, scaleTime } from 'd3-scale';
 import { line } from 'd3-shape';
 import { timeDay } from 'd3-time';
@@ -83,20 +84,16 @@ export const buildRunsChart = (runs: Run[], width: number): RunsChartModel => {
 		.range([margin.left, width - margin.right]);
 
 	// 7-day rolling average
-	const averagePoints = allDays.map((r) => {
-		const current = +r.parsedDate;
-		if (current - +firstDate < sevenDaysMs) {
-			return { date: r.parsedDate, average: null as number | null };
-		}
-		const window = allDays.filter((c) => {
-			const t = +c.parsedDate;
-			return t <= current && t >= current - sevenDaysMs;
-		});
-		return {
-			date: r.parsedDate,
-			average: mean(window, (c) => c.miles) ?? null
-		};
-	});
+	const averages = rollingMeans(
+		allDays,
+		(day) => day.parsedDate,
+		(day) => day.miles,
+		sevenDaysMs
+	);
+	const averagePoints = allDays.map(({ parsedDate: date }, i) => ({
+		date,
+		average: +date - +firstDate < sevenDaysMs ? null : averages[i]
+	}));
 
 	return {
 		width,

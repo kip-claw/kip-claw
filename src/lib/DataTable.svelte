@@ -1,5 +1,5 @@
 <script lang="ts" generics="T">
-	import type { Snippet } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 
 	export type DataTableColumn<T> = {
 		key: string;
@@ -39,8 +39,8 @@
 		row
 	}: Props<T> = $props();
 
-	let sortKey = $state<string | undefined>(initialSortKey);
-	let sortDirection = $state<'asc' | 'desc'>(initialSortDirection);
+	let sortKey = $state<string | undefined>(untrack(() => initialSortKey));
+	let sortDirection = $state<'asc' | 'desc'>(untrack(() => initialSortDirection));
 
 	const columnByKey = $derived(new Map(columns.map((c) => [c.key, c])));
 
@@ -56,14 +56,16 @@
 		if (!column) return rows;
 		const dir = sortDirection === 'asc' ? 1 : -1;
 		const getValue = column.sortValue ?? ((r: T) => defaultSortValue(r, sortKey!));
-		return [...rows].sort((a, b) => {
-			const av = getValue(a);
-			const bv = getValue(b);
-			if (typeof av === 'number' && typeof bv === 'number') {
-				return (av - bv) * dir;
-			}
-			return String(av).localeCompare(String(bv)) * dir;
-		});
+		// Parse dates and other computed keys once per row, not once per comparison.
+		return rows
+			.map((row) => ({ row, value: getValue(row) }))
+			.sort(({ value: av }, { value: bv }) => {
+				if (typeof av === 'number' && typeof bv === 'number') {
+					return (av - bv) * dir;
+				}
+				return String(av).localeCompare(String(bv)) * dir;
+			})
+			.map(({ row }) => row);
 	});
 
 	const sortBy = (column: DataTableColumn<T>) => {
@@ -230,7 +232,7 @@
 		cursor: pointer;
 	}
 
-	tr.clickable:hover td {
+	tr.clickable:hover :global(td) {
 		background: rgba(0, 0, 0, 0.03);
 	}
 

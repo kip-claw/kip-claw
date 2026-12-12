@@ -185,11 +185,12 @@ export const getWeakestTlsDomain = (
 		.filter((domain) => typeof domain.tlsDaysLeft === 'number')
 		.sort((a, b) => (a.tlsDaysLeft ?? Infinity) - (b.tlsDaysLeft ?? Infinity))[0];
 
+const domainDateTime = new Intl.DateTimeFormat('en-US', {
+	month: 'short',
+	day: 'numeric',
+	year: 'numeric',
+	hour: 'numeric',
+	minute: '2-digit'
+});
 export const formatDomainDateTime = (timestamp: string) =>
-	new Intl.DateTimeFormat('en-US', {
-		month: 'short',
-		day: 'numeric',
-		year: 'numeric',
-		hour: 'numeric',
-		minute: '2-digit'
-	}).format(parseDomainCheckDate(timestamp));
+	domainDateTime.format(parseDomainCheckDate(timestamp));

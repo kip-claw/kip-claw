@@ -1,14 +1,15 @@
 <script lang="ts">
 	import ChartFrame from './ChartFrame.svelte';
-	import { buildTranscriptionChart } from './transcriptionChart';
+	import { buildTranscriptionChart, groupTranscriptions } from './transcriptionChart';
 	import type { TranscriptionRequest } from './transcriptionDiagnostics';
 	import { createContainerWidth } from './useContainerWidth.svelte';
 
 	type Props = { rows: TranscriptionRequest[]; title: string; chartId: string };
 	let { rows, title, chartId }: Props = $props();
-	const container = createContainerWidth();
+	const container = createContainerWidth(true);
+	const daily = $derived(groupTranscriptions(rows));
 	const chart = $derived(
-		container.width > 0 ? buildTranscriptionChart(rows, container.width) : null
+		container.width > 0 ? buildTranscriptionChart(daily, container.width) : null
 	);
 </script>
 

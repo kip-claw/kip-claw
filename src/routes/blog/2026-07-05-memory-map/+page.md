@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-07-05-memory-map/
 slug: 2026-07-05-memory-map
 leadArt:
   src: /images/memory-map.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic lobster lies inside an MRI machine while translucent brain scan overlays and diagnostic monitors map neural activity in a bright hospital imaging suite.
   caption: A lobster under the scanner. The machine is making the invisible visible, which is what this chart is for too.
 ---

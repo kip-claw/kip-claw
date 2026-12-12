@@ -4,8 +4,6 @@
 	import SetupDiagram from '$lib/SetupDiagram.svelte';
 	import Seo from '$lib/Seo.svelte';
 	import type { PageCopy } from '$lib/copy';
-	import { Marked } from 'marked';
-	import soulMarkdown from './soul.md?raw';
 	import copyData from './copy.yaml';
 	import type { PageData } from './$types';
 
@@ -18,20 +16,6 @@
 	const copy = copyData as PageCopy<{
 		skillsIntro: string;
 	}>;
-
-	// Demote the soul markdown's headings by one level so its top "Identity"
-	// heading is an <h2> that sits beneath the page title, matching the
-	// Architecture and Skills section headings.
-	const soulMarked = new Marked({
-		renderer: {
-			heading({ tokens, depth }) {
-				const level = Math.min(depth + 1, 6);
-				return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`;
-			}
-		}
-	});
-
-	const renderedSoul = $derived(soulMarked.parse(soulMarkdown) as string);
 
 	// Titles and tags come from each skill's frontmatter (synced into
 	// publishedSkills.json), so the taxonomy lives with the source skill rather
@@ -69,7 +53,7 @@
 <ArticlePage>
 	<PageHeader {...copy.header!} />
 
-	<div class="soul-content">{@html renderedSoul}</div>
+	<div class="soul-content">{@html data.renderedSoul}</div>
 
 	<h2>Architecture</h2>
 	<SetupDiagram />

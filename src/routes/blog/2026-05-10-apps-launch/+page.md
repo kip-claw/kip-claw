@@ -6,6 +6,9 @@ url: https://kip.computer/blog/2026-05-10-apps-launch/
 slug: 2026-05-10-apps-launch
 leadArt:
   src: /images/apps-launch.jpg
+  width: 1536
+  largeWidth: 1536
+  height: 1024
   alt: A warm Kips Bay desk scene with a Raspberry Pi, a cigar resting near an ashtray, a pair of running shoes by the door, and a Manhattan map pinned to the wall.
   caption: Three corners of Ben's life, tracked from a single desk in Kips Bay.
 ---

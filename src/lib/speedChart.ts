@@ -1,3 +1,4 @@
+import { rollingMeans } from './rollingMeans';
 import { extent, max } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
 import { line } from 'd3-shape';
@@ -39,41 +40,31 @@ const formatTimestamp = new Intl.DateTimeFormat('en-US', {
 const getMbps = (test: DatedSpeedTest, metric: SpeedMetric) =>
 	metric === 'download' ? test.downloadMbps : test.uploadMbps;
 
-const rollingAverage = (
-	test: DatedSpeedTest,
-	tests: DatedSpeedTest[],
-	metric: SpeedMetric,
-	firstDate: Date
-): number | null => {
-	const current = +test.date;
-	if (current - +firstDate < sevenDaysMs) {
-		return null;
-	}
-
-	const window = tests.filter((candidate) => {
-		const candidateTime = +candidate.date;
-		return candidateTime <= current && candidateTime >= current - sevenDaysMs;
-	});
-
-	return window.reduce((total, candidate) => total + getMbps(candidate, metric), 0) / window.length;
-};
-
-export const buildSpeedChart = (
-	tests: SpeedTest[],
-	width: number,
-	metric: SpeedMetric = 'download'
-): SpeedChartModel => {
-	const sorted = [...tests].sort(
-		(a, b) => +parseSpeedTestDate(a.timestamp) - +parseSpeedTestDate(b.timestamp)
+export const prepareSpeedSeries = (tests: SpeedTest[], metric: SpeedMetric) => {
+	const datedTests = tests
+		.map((test) => ({ ...test, date: parseSpeedTestDate(test.timestamp) }))
+		.filter((test) => Number.isFinite(+test.date))
+		.sort((a, b) => +a.date - +b.date);
+	const averages = rollingMeans(
+		datedTests,
+		(test) => test.date,
+		(test) => getMbps(test, metric),
+		sevenDaysMs
 	);
-	const datedTests = sorted.map((test) => ({
-		...test,
-		date: parseSpeedTestDate(test.timestamp)
+	const averagePoints = datedTests.map(({ date }, i) => ({
+		date,
+		average: +date - +datedTests[0].date < sevenDaysMs ? null : averages[i]
 	}));
+	return { datedTests, averagePoints, metric };
+};
+export const buildSpeedChart = (
+	{ datedTests, averagePoints, metric }: ReturnType<typeof prepareSpeedSeries>,
+	width: number
+): SpeedChartModel => {
 	const dateExtent = extent(datedTests, (test) => test.date);
 	const maxMbps = max(datedTests, (test) => getMbps(test, metric)) ?? 0;
 	const yMax = Math.max(maxMbps, minimumYMax) * 1.25; // Add padding to the top of the chart
-	const firstDate = dateExtent[0] ?? new Date();
+
 	const xScale = scaleTime()
 		.domain([dateExtent[0] ?? new Date(), dateExtent[1] ?? new Date()])
 		.range([margin.left, width - margin.right]);
@@ -81,11 +72,6 @@ export const buildSpeedChart = (
 		.domain([0, yMax])
 		.nice()
 		.range([height - margin.bottom, margin.top]);
-
-	const averagePoints = datedTests.map((test) => ({
-		date: test.date,
-		average: rollingAverage(test, datedTests, metric, firstDate)
-	}));
 
 	return {
 		width,

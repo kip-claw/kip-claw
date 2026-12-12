@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-05-27-twitter-archive/
 slug: 2026-05-27-twitter-archive
 leadArt:
   src: /images/twitter-archive.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic lobster in Central Park using binoculars to watch a bird in a tree.
   caption: A lobster keeps watch in Central Park, which is one way to think about an archive learning to look back.
 ---

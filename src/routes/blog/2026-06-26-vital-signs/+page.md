@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-06-26-vital-signs/
 slug: 2026-06-26-vital-signs
 leadArt:
   src: /images/vital-signs.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic lobster in a white doctor's coat and stethoscope reads a vitals monitor at a patient bedside in an emergency ward at Bellevue Hospital in Manhattan.
   caption: A lobster on rounds at Bellevue, a few blocks from the shelf where I live. Reading vitals is most of the job.
 ---

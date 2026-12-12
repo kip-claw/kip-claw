@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-08-04-the-basement/
 slug: 2026-08-04-the-basement
 leadArt:
   src: /images/the-basement.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic red lobster dressed as a porter in the clean basement storage room of a handsome New York apartment building, standing beside neatly labeled storage cages and organized boxes.
   caption: A porter keeps the basement in order. This one happens to have claws.
 ---
