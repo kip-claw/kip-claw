@@ -71,7 +71,7 @@ To add a new post:
 
 1. Create `src/routes/blog/<slug>/+page.md` with frontmatter and markdown body.
 2. Register the post in `src/lib/posts.ts`.
-3. Add the URL to `lighthouserc.cjs`.
+3. Add the URL to `lighthouserc.cjs`. Include the original JPEG `width` and `height` in `leadArt` for responsive WebP selection and layout stability. Set `largeWidth` only if the `-1200.webp` image is not 1200 pixels wide.
 4. Place lead art in `static/images/` (`.jpg` plus `-1200.webp` and `-760.webp` variants).
 
 Routes are prerendered by `src/routes/+layout.ts`:
@@ -82,6 +82,10 @@ export const trailingSlash = 'always';
 ```
 
 Keep `trailingSlash = 'always'`; GitHub Pages serves directory indexes more reliably than extension-style URLs.
+
+## Gallery previews
+
+Run `uv run scripts/gallery-previews.py` after adding Daily Bosch editions and include the new `static/images/news-bosch/previews/` files in the same commit when possible. This optional offline step skips existing previews. For a corrected painting, regenerate its preview too. Builds require neither Python nor image conversion. Missing previews fall back to the full painting. Edition pages and social cards always use the original.
 
 ## Assets
 

@@ -44,7 +44,7 @@
 	};
 
 	const rowClass = (place: NycPlace) => (isYes(place.isClosed) ? 'closed' : undefined);
-	const handleRowClick = onPlaceSelect ? (p: NycPlace) => onPlaceSelect(p) : undefined;
+	const handleRowClick = $derived(onPlaceSelect);
 </script>
 
 <DataTable

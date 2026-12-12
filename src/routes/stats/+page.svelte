@@ -13,23 +13,12 @@
 	import TokenUsageChart from '$lib/TokenUsageChart.svelte';
 	import TranscriptionChart from '$lib/TranscriptionChart.svelte';
 	import type { PageCopy } from '$lib/copy';
-	import { getLatestSnapshot, buildHeatmap, getCronSummary } from '$lib/cronJobs';
-	import type { CronJobSnapshot } from '$lib/cronJobs';
-	import { getPiHealthSummary, parsePiHealthData } from '$lib/piHealth';
 	import { getNasHealthSummary, normalizeSmartStatus, parseNasHealthData } from '$lib/nasHealth';
 	import { getSpeedTestsSummary } from '$lib/speedTests';
-	import {
-		getTranscriptionSummary,
-		type TranscriptionDiagnostics
-	} from '$lib/transcriptionDiagnostics';
+	import { getTranscriptionSummary } from '$lib/transcriptionDiagnostics';
 	import { getTokenUsageSummary, tokenUsageData } from '$lib/tokenUsage';
 	import { archiveboxStats } from '$lib/archiveboxStats';
-	import openclawConfig from '$lib/openclawConfig.json';
-	import openclawJobs from '$lib/openclawJobs.json';
-	import piHealthData from '$lib/piHealth.json';
 	import nasHealthData from '$lib/nasHealth.json';
-	import transcriptionData from '$lib/transcriptionDiagnostics.json';
-	import cronJobNames from '$lib/cronJobNames.json';
 	import copyData from './copy.yaml';
 	import type { PageData } from './$types';
 
@@ -87,19 +76,13 @@
 	}>;
 
 	const summary = $derived(getSpeedTestsSummary(data.speedTests));
-	const latestConfig = openclawConfig.at(-1);
-	const activeJobSet = new Set(cronJobNames as string[]);
-	const filteredJobs = (openclawJobs as CronJobSnapshot[]).filter((r) =>
-		activeJobSet.has(r.jobName)
-	);
-	const cronLatest = getLatestSnapshot(filteredJobs);
-	const cronHeatmap = buildHeatmap(filteredJobs, 30);
-	const cronSummary = getCronSummary(cronLatest);
-	const piHealth = getPiHealthSummary(parsePiHealthData(piHealthData));
-	const piLatest = piHealth.latest;
+	const latestConfig = $derived(data.latestConfig);
+	const cronHeatmap = $derived(data.cronHeatmap);
+	const cronSummary = $derived(data.cronSummary);
+	const piLatest = $derived(data.piLatest);
 	const nasHealth = getNasHealthSummary(parseNasHealthData(nasHealthData));
 	const nasLatest = nasHealth.latest;
-	const transcription = getTranscriptionSummary(transcriptionData as TranscriptionDiagnostics);
+	const transcription = $derived(getTranscriptionSummary({ requests: data.requests }));
 	const tokenUsage = getTokenUsageSummary(tokenUsageData);
 	const formatTokens = (value: number) =>
 		value >= 1e6 ? `${(value / 1e6).toFixed(1)}M` : new Intl.NumberFormat('en-US').format(value);
@@ -161,7 +144,11 @@
 		/>
 	</StatGrid>
 
-	<PiHealthChart rows={piHealth.sorted} title={copy.charts.temperature} chartId="pi-temperature" />
+	<PiHealthChart
+		rows={data.temperatures}
+		title={copy.charts.temperature}
+		chartId="pi-temperature"
+	/>
 
 	<h2 class="stats-section">{copy.cronHeading}</h2>
 

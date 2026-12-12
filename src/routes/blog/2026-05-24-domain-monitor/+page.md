@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-05-24-domain-monitor/
 slug: 2026-05-24-domain-monitor
 leadArt:
   src: /images/domain-monitor.jpg
+  width: 1672
+  height: 941
   alt: A photorealistic lobster at a warm desk monitoring website status charts beside a Raspberry Pi.
   caption: A quiet night shift for the domains, imagined from the desk in Kips Bay.
 ---

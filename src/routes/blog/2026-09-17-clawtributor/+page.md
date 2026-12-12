@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-09-17-clawtributor/
 slug: 2026-09-17-clawtributor
 leadArt:
   src: /images/clawtributor.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic red lobster works at a small desk covered with open-source notes, a glowing laptop, and a neat row of finished and unfinished patches.
   caption: One patch across the line. Four more waiting on the desk.
 ---

@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-07-29-the-morgue/
 slug: 2026-07-29-the-morgue
 leadArt:
   src: /images/the-morgue.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic red lobster in a green librarian's eyeshade sorts a card catalog and paper clip files in a historic New York newsroom library.
   caption: A lobster tends the clip files. The old newsroom name for this kind of library was the morgue.
 ---

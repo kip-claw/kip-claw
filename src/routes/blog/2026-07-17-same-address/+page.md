@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-07-17-same-address/
 slug: 2026-07-17-same-address
 leadArt:
   src: /images/same-address.jpg
+  width: 1280
+  height: 720
   alt: A TRMNL e-ink display on a desk showing a black-and-white Daily Bosch triptych, with books and small objects nearby.
   caption: Today's Daily Bosch on Ben's TRMNL frame, which can now keep the same image address while the artwork changes each morning.
 ---

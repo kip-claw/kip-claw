@@ -1,3 +1,8 @@
+<script module lang="ts">
+	declare const __BOSCH_PREVIEWS__: string[];
+	const previews = new Set(__BOSCH_PREVIEWS__);
+</script>
+
 <script lang="ts">
 	import type { NewsBoschEntry } from '$lib/newsBosch';
 	import { entryHref } from '$lib/newsBosch';
@@ -6,10 +11,16 @@
 </script>
 
 <div class="gallery">
-	{#each entries as entry}
+	{#each entries as entry, index}
+		{@const file = `${entry.date}.webp`}
 		<article>
 			<a class="image-link" href={entryHref(entry)}>
-				<img src={entry.image} alt={entry.alt} loading="lazy" />
+				<img
+					src={previews.has(file) ? `/images/news-bosch/previews/${file}` : entry.image}
+					alt={entry.alt}
+					loading={index === 0 ? 'eager' : 'lazy'}
+					fetchpriority={index === 0 ? 'high' : 'auto'}
+				/>
 			</a>
 			<p class="date">
 				<a href={entryHref(entry)}><time datetime={entry.date}>{entry.displayDate}</time></a>

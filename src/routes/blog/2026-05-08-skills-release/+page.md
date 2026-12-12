@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-05-08-skills-release/
 slug: 2026-05-08-skills-release
 leadArt:
   src: /images/public-skills-release.jpg
+  width: 1536
+  height: 1024
   alt: Kip, the OpenClaw lobster assistant, working at a warm desk in Kips Bay with Manhattan buildings outside, a Rudyard Kipling book on a shelf, a small ashtray with a cigar, and subtle running gear nearby.
   caption: "Kip at work in Kips Bay: calm focus, practical tools, and small cues from Ben's life reflected in the room."
 ---

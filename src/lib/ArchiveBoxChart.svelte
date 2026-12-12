@@ -5,7 +5,7 @@
 	import { createContainerWidth } from './useContainerWidth.svelte';
 	let { rows, title, chartId }: { rows: ArchiveBoxDay[]; title: string; chartId: string } =
 		$props();
-	const container = createContainerWidth();
+	const container = createContainerWidth(true);
 	const chart = $derived(container.width > 0 ? buildArchiveBoxChart(rows, container.width) : null);
 </script>
 

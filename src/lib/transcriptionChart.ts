@@ -18,14 +18,10 @@ const margin = { top: 26, right: 20, bottom: 52, left: 54 };
 const formatDate = timeFormat('%b %-d');
 const formatTimestamp = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
 const percentile = (values: number[], p: number) => {
-	const sorted = [...values].sort((a, b) => a - b);
-	return sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))] ?? 0;
+	return values[Math.min(values.length - 1, Math.floor((values.length - 1) * p))] ?? 0;
 };
 
-export const buildTranscriptionChart = (
-	rows: TranscriptionRequest[],
-	width: number
-): TranscriptionChartModel => {
+export const groupTranscriptions = (rows: TranscriptionRequest[]): DailyPoint[] => {
 	const datedRows = rows
 		.filter((row) => row.outcome === 'success' && row.realTimeFactor > 0)
 		.map((row) => ({ ...row, date: parseTranscriptionDate(row.timestamp) }))
@@ -38,13 +34,22 @@ export const buildTranscriptionChart = (
 		groups.set(key, group);
 	}
 	const daily: DailyPoint[] = [...groups.values()]
-		.map(({ date, values }) => ({
-			date,
-			median: percentile(values, 0.5),
-			p95: percentile(values, 0.95),
-			count: values.length
-		}))
+		.map(({ date, values }) => {
+			values.sort((a, b) => a - b);
+			return {
+				date,
+				median: percentile(values, 0.5),
+				p95: percentile(values, 0.95),
+				count: values.length
+			};
+		})
 		.sort((a, b) => +a.date - +b.date);
+	return daily;
+};
+export const buildTranscriptionChart = (
+	daily: DailyPoint[],
+	width: number
+): TranscriptionChartModel => {
 	const dates = extent(daily, (row) => row.date);
 	const maximum = Math.max(...daily.flatMap((row) => [row.median, row.p95]), 0.1);
 	const xScale = scaleTime()

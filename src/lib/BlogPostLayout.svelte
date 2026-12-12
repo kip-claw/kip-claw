@@ -20,7 +20,14 @@
 		description: string;
 		url: string;
 		slug: string;
-		leadArt: { src: string; alt: string; caption: string };
+		leadArt: {
+			width?: number;
+			height?: number;
+			largeWidth?: number;
+			src: string;
+			alt: string;
+			caption: string;
+		};
 		children: Snippet;
 	} = $props();
 

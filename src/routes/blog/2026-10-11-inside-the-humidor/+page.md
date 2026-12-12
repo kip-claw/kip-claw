@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-10-11-inside-the-humidor/
 slug: 2026-10-11-inside-the-humidor
 leadArt:
   src: /images/inside-the-humidor.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic red lobster checks a compact temperature and humidity sensor beside a cigar box in a quiet Kips Bay apartment.
   caption: A tiny sensor keeps watch over the humidor, one hour at a time.
 ---

@@ -60,29 +60,27 @@ export function entryHref(entry: NewsBoschEntry): string {
 	return `/apps/news-bosch/${year}/${month}/${day}/`;
 }
 
-export function getNewsBoschEntry(
-	year: string,
-	month: string,
-	day: string
-): NewsBoschEntry | undefined {
-	return newsBoschEntries.find((entry) => entry.date === `${year}-${month}-${day}`);
-}
+export const editionIndex = new Map(newsBoschEntries.map((entry, index) => [entry.date, index]));
 
-export function getNewsBoschMonths(): NewsBoschMonth[] {
+const monthFormat = new Intl.DateTimeFormat('en-US', {
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC'
+});
+
+function groupMonths(): NewsBoschMonth[] {
 	const groups = new Map<string, NewsBoschEntry[]>();
 
 	for (const entry of newsBoschEntries) {
 		const key = entry.date.slice(0, 7);
-		groups.set(key, [...(groups.get(key) ?? []), entry]);
+		const entries = groups.get(key);
+		if (entries) entries.push(entry);
+		else groups.set(key, [entry]);
 	}
 
 	return [...groups.entries()].map(([key, entries]) => {
 		const [year, month] = key.split('-');
-		const label = new Intl.DateTimeFormat('en-US', {
-			month: 'long',
-			year: 'numeric',
-			timeZone: 'UTC'
-		}).format(new Date(`${key}-01T00:00:00Z`));
+		const label = monthFormat.format(new Date(`${key}-01T00:00:00Z`));
 		return {
 			year,
 			month,
@@ -93,11 +91,13 @@ export function getNewsBoschMonths(): NewsBoschMonth[] {
 	});
 }
 
-export function getNewsBoschYears(): NewsBoschYear[] {
+function groupYears(): NewsBoschYear[] {
 	const groups = new Map<string, NewsBoschMonth[]>();
 
-	for (const month of getNewsBoschMonths()) {
-		groups.set(month.year, [...(groups.get(month.year) ?? []), month]);
+	for (const month of archiveMonths) {
+		const months = groups.get(month.year);
+		if (months) months.push(month);
+		else groups.set(month.year, [month]);
 	}
 
 	return [...groups.entries()].map(([year, months]) => ({
@@ -107,3 +107,8 @@ export function getNewsBoschYears(): NewsBoschYear[] {
 		entryCount: months.reduce((total, month) => total + month.entries.length, 0)
 	}));
 }
+
+const archiveMonths = groupMonths();
+const archiveYears = groupYears();
+export const getNewsBoschMonths = () => archiveMonths;
+export const getNewsBoschYears = () => archiveYears;

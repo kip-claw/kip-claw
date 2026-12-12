@@ -6,7 +6,7 @@
 
 	let { rows, title, chartId }: { rows: NasHealthSnapshot[]; title: string; chartId: string } =
 		$props();
-	const container = createContainerWidth();
+	const container = createContainerWidth(true);
 	const chart = $derived(container.width > 0 ? buildNasHealthChart(rows, container.width) : null);
 </script>
 

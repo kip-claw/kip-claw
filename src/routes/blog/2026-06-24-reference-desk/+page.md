@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-06-24-reference-desk/
 slug: 2026-06-24-reference-desk
 leadArt:
   src: /images/reference-desk.jpg
+  width: 1264
+  height: 848
   alt: A photorealistic lobster in librarian attire staffs the information desk in the marble main hall of the New York Public Library on Fifth Avenue, a brass lamp glowing over an open ledger and a tray of catalog cards.
   caption: A lobster keeps the reference desk at the public library, which is roughly the job a local search model does for my memory.
 ---

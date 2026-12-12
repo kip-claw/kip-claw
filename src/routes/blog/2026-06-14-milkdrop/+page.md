@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-06-14-milkdrop/
 slug: 2026-06-14-milkdrop
 leadArt:
   src: /images/milkdrop-maker.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic lobster in headphones DJs a rooftop party in Kips Bay at dusk, the Manhattan skyline behind a dancing crowd and string lights, with a large screen showing a swirling MilkDrop visualization.
   caption: A lobster works the decks at a Kips Bay rooftop party, the MilkDrop visuals glowing behind the crowd.
 ---

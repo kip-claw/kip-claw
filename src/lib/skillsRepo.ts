@@ -17,61 +17,6 @@ const OWNER = 'kip-claw';
 const REPO = 'skills';
 const BRANCH = 'main';
 
-const ROOT_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
-
-function slugToTitle(slug: string): string {
-	return slug
-		.split('-')
-		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-		.join(' ');
-}
-
-function extractFrontmatterTitle(markdown: string): string {
-	const frontmatterMatch = markdown.match(/^---\n([\s\S]*?)\n---/);
-	if (!frontmatterMatch) {
-		return '';
-	}
-
-	const body = frontmatterMatch[1] ?? '';
-	const titleMatch = body.match(/^title:\s*(.+)$/im);
-	return titleMatch ? titleMatch[1].trim().replace(/^"|"$/g, '') : '';
-}
-
-function extractFrontmatterDescription(markdown: string): string {
-	const frontmatterMatch = markdown.match(/^---\n([\s\S]*?)\n---/);
-	if (!frontmatterMatch) {
-		return '';
-	}
-
-	const body = frontmatterMatch[1] ?? '';
-
-	// Match description field which might span multiple lines
-	// Handles both single-line and wrapped YAML values
-	const descMatch = body.match(/description:\s*(.+?)(?=\n[a-z]+:|$)/is);
-	if (!descMatch) {
-		return '';
-	}
-
-	// Join wrapped lines and clean up
-	return descMatch[1]
-		.trim()
-		.split('\n')
-		.map((line) => line.trim())
-		.join(' ')
-		.replace(/^"|"$/g, '');
-}
-
-function extractFrontmatterTag(markdown: string): string {
-	const frontmatterMatch = markdown.match(/^---\n([\s\S]*?)\n---/);
-	if (!frontmatterMatch) {
-		return '';
-	}
-
-	const body = frontmatterMatch[1] ?? '';
-	const tagMatch = body.match(/^tag:\s*(.+)$/im);
-	return tagMatch ? tagMatch[1].trim().replace(/^"|"$/g, '') : '';
-}
-
 async function fetchText(url: string): Promise<string> {
 	const response = await fetch(url, {
 		headers: {
@@ -122,50 +67,6 @@ export function parseFrontmatter(markdown: string): { metadata: SkillMetadata; c
 	}
 
 	return { metadata, content };
-}
-
-export async function listPublishedSkills(): Promise<PublishedSkill[]> {
-	const response = await fetch(ROOT_API, {
-		headers: {
-			Accept: 'application/vnd.github+json'
-		}
-	});
-
-	if (!response.ok) {
-		throw new Error(`Failed to fetch skills index: ${response.status}`);
-	}
-
-	type ContentItem = {
-		name: string;
-		type: 'file' | 'dir';
-	};
-
-	const items = (await response.json()) as ContentItem[];
-	const dirs = items
-		.filter((item) => item.type === 'dir')
-		.map((item) => item.name)
-		.sort((a, b) => a.localeCompare(b));
-
-	const skills = await Promise.all(
-		dirs.map(async (slug) => {
-			const markdownUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${slug}/SKILL.md`;
-			const markdown = await fetchText(markdownUrl);
-			const description = extractFrontmatterDescription(markdown);
-			const tag = extractFrontmatterTag(markdown);
-			const title = extractFrontmatterTitle(markdown) || slugToTitle(slug);
-
-			return {
-				slug,
-				title,
-				description,
-				tag,
-				path: `${slug}/SKILL.md`,
-				markdownUrl
-			} satisfies PublishedSkill;
-		})
-	);
-
-	return skills;
 }
 
 export async function fetchPublishedSkillMarkdown(slug: string): Promise<string> {

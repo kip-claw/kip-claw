@@ -12,14 +12,17 @@
 	let { places, selectedPlace = null, onPlaceSelect }: Props = $props();
 	let mapContainer: HTMLDivElement;
 	let map: any;
-	let markers: any[] = [];
+	let library = $state.raw<typeof import('maplibre-gl')>();
+	const markers = new Map<NycPlace, import('maplibre-gl').Marker>();
 
 	onMount(() => {
 		let cleanedUp = false;
 
 		(async () => {
-			const maplibregl = await import('maplibre-gl');
-			const { Protocol } = await import('pmtiles');
+			const [maplibregl, { Protocol }] = await Promise.all([
+				import('maplibre-gl'),
+				import('pmtiles')
+			]);
 
 			if (cleanedUp) return;
 
@@ -44,24 +47,30 @@
 			map.addControl(new maplibregl.NavigationControl(), 'top-right');
 
 			map.on('load', () => {
-				addMarkers(maplibregl, places);
+				if (!cleanedUp) library = maplibregl;
 			});
 		})();
 
 		return () => {
 			cleanedUp = true;
 			markers.forEach((m) => m.remove());
+			markers.clear();
 			map?.remove();
 		};
 	});
 
-	function addMarkers(maplibregl: any, placesToRender: NycPlace[]) {
-		markers.forEach((m) => m.remove());
-		markers = [];
-
-		for (const place of placesToRender) {
-			if (place.lat == null || place.lng == null) continue;
-
+	$effect(() => {
+		const maplibregl = library;
+		if (!maplibregl) return;
+		const visible = new Set(places);
+		for (const [place, marker] of markers) {
+			if (!visible.has(place)) {
+				marker.remove();
+				markers.delete(place);
+			}
+		}
+		for (const place of places) {
+			if (place.lat == null || place.lng == null || markers.has(place)) continue;
 			const tier = getPlaceTier(place);
 			const color = tierColors[tier];
 			const closed = isYes(place.isClosed);
@@ -77,12 +86,15 @@
 			el.style.cursor = 'pointer';
 			if (closed) el.style.opacity = '0.4';
 
-			const popup = new maplibregl.Popup({ offset: 12, maxWidth: '260px' }).setHTML(
-				`<strong>${escapeHtml(place.name)}</strong>` +
-					(closed ? ' <em>(closed)</em>' : '') +
-					`<br><small>${escapeHtml(place.address)}</small>` +
-					(place.notes ? `<br><span style="color:#666">${escapeHtml(place.notes)}</span>` : '')
-			);
+			const popup = new maplibregl.Popup({ offset: 12, maxWidth: '260px' });
+			popup.once('open', () => {
+				popup.setHTML(
+					`<strong>${escapeHtml(place.name)}</strong>` +
+						(closed ? ' <em>(closed)</em>' : '') +
+						`<br><small>${escapeHtml(place.address)}</small>` +
+						(place.notes ? `<br><span style="color:#666">${escapeHtml(place.notes)}</span>` : '')
+				);
+			});
 
 			const marker = new maplibregl.Marker({ element: el })
 				.setLngLat([place.lng, place.lat])
@@ -93,9 +105,9 @@
 				onPlaceSelect?.(place);
 			});
 
-			markers.push(marker);
+			markers.set(place, marker);
 		}
-	}
+	});
 
 	function escapeHtml(text: string): string {
 		const div = document.createElement('div');
@@ -104,24 +116,10 @@
 	}
 
 	$effect(() => {
-		if (map && selectedPlace?.lat != null && selectedPlace?.lng != null) {
+		if (library && selectedPlace?.lat != null && selectedPlace?.lng != null) {
 			map.flyTo({ center: [selectedPlace.lng, selectedPlace.lat], zoom: 15, duration: 800 });
-			// Open the popup for the selected marker
-			const idx = places.filter((p) => p.lat != null && p.lng != null).indexOf(selectedPlace);
-			if (idx >= 0 && markers[idx]) {
-				markers[idx].togglePopup();
-			}
-		}
-	});
-
-	// Re-render markers when filtered places change
-	$effect(() => {
-		// Read places to register as a dependency
-		const _places = places;
-		if (map && map.loaded()) {
-			import('maplibre-gl').then((maplibregl) => {
-				addMarkers(maplibregl, _places);
-			});
+			const marker = markers.get(selectedPlace);
+			if (marker && !marker.getPopup()?.isOpen()) marker.togglePopup();
 		}
 	});
 </script>

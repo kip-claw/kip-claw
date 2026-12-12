@@ -5,7 +5,7 @@
 	import { createContainerWidth } from './useContainerWidth.svelte';
 
 	type Props = {
-		rows: PiHealthSnapshot[];
+		rows: Pick<PiHealthSnapshot, 'timestamp' | 'cpuTempC' | 'gpuTempC'>[];
 		title: string;
 		chartId: string;
 	};

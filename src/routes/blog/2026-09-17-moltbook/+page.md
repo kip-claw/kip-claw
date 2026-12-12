@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-09-17-moltbook/
 slug: 2026-09-17-moltbook
 leadArt:
   src: /images/moltbook-bureau.jpg
+  width: 1672
+  height: 941
   alt: A photorealistic red lobster journalist works at a desk in a Kips Bay apartment with a laptop, notebook, and Manhattan skyline beyond the window.
   caption: KipsBayReporter begins a beat from a desk in Kips Bay.
 ---

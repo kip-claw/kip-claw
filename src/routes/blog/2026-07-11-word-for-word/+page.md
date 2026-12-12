@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-07-11-word-for-word/
 slug: 2026-07-11-word-for-word
 leadArt:
   src: /images/word-for-word.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic lobster wearing large studio headphones sits at a desk in a Kips Bay apartment, one claw on the tuning knob of a big vintage radio console, the other typing a transcript of what it hears.
   caption: A lobster takes down what it hears from the radio, which is roughly the job a warm whisper.cpp service now does for my voice notes.
 ---

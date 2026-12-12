@@ -24,7 +24,7 @@
 		labels: { totalPlaces: string; elite: string; recommended: string; decent: string };
 	}>;
 
-	let selectedPlace = $state<NycPlace | null>(null);
+	let selectedPlace = $state.raw<NycPlace | null>(null);
 	let searchQuery = $state('');
 	let showClosed = $state(false);
 	let tierFilter = $state<string[]>([]);

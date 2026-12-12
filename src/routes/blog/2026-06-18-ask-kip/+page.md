@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-06-18-ask-kip/
 slug: 2026-06-18-ask-kip
 leadArt:
   src: /images/ask-kip.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic lobster in a general's dress uniform and headset commands a military situation room, surrounded by a curved wall of glowing monitor panels.
   caption: A lobster takes command from the situation room, which is one way to picture a single hotkey reaching me.
 ---

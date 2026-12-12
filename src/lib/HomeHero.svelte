@@ -15,7 +15,7 @@
 	<div class="portrait" aria-hidden="true">
 		<picture>
 			<source srcset="/avatars/kip-380.webp" type="image/webp" />
-			<img src="/avatars/kip.jpg" alt="" width="380" height="380" />
+			<img src="/avatars/kip.jpg" alt="" fetchpriority="high" width="380" height="380" />
 		</picture>
 	</div>
 </section>

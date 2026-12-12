@@ -1,20 +1,35 @@
-export const createContainerWidth = () => {
+export const createContainerWidth = (defer = false) => {
 	let width = $state(0);
-
 	const action = (node: HTMLElement) => {
-		width = node.clientWidth;
-		const observer = new ResizeObserver((entries) => {
-			const w = entries[0]?.contentRect.width ?? 0;
-			if (w > 0) width = w;
+		const resize = new ResizeObserver(([entry]) => {
+			const next = entry?.contentRect.width ?? 0;
+			if (next > 0) width = next;
 		});
-		observer.observe(node);
+		let nearby: IntersectionObserver | undefined;
+		function start() {
+			nearby?.disconnect();
+			window.removeEventListener('beforeprint', start);
+			if (nearby) width = node.clientWidth;
+			resize.observe(node);
+		}
+		if (defer && 'IntersectionObserver' in window) {
+			nearby = new IntersectionObserver(
+				(entries) => {
+					if (entries.some((entry) => entry.isIntersecting)) start();
+				},
+				{ rootMargin: '900px 0px' }
+			);
+			nearby.observe(node);
+			window.addEventListener('beforeprint', start);
+		} else start();
 		return {
 			destroy() {
-				observer.disconnect();
+				nearby?.disconnect();
+				resize.disconnect();
+				window.removeEventListener('beforeprint', start);
 			}
 		};
 	};
-
 	return {
 		get width() {
 			return width;

@@ -1,4 +1,5 @@
-import { max, mean } from 'd3-array';
+import { rollingMeans } from './rollingMeans';
+import { max } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
 import { area, line } from 'd3-shape';
 import { timeFormat } from 'd3-time-format';
@@ -18,16 +19,6 @@ export type DomainChartModel = ChartFrameModel & {
 const height = 360;
 const margin = { top: 44, right: 26, bottom: 56, left: 58 };
 const formatTickDate = timeFormat('%b %-d');
-const rollingAverage = (runs: DatedRun[], windowDays = 1): DatedRun[] =>
-	runs.map((run, index) => {
-		const windowStart = +run.parsedDate - windowDays * 24 * 60 * 60 * 1000;
-		const values = runs
-			.slice(0, index + 1)
-			.filter((candidate) => +candidate.parsedDate >= windowStart)
-			.map((candidate) => candidate.averageResponseMs);
-		return { ...run, averageResponseMs: mean(values) ?? run.averageResponseMs };
-	});
-
 // Pick a robust y-axis ceiling so a single slow run doesn't squash the rest of
 // the chart. Uses the 95th percentile of max values, but never less than the
 // observed median max (so a flat dataset still spans the chart).
@@ -67,7 +58,13 @@ export const buildCloudflareDomainChart = (
 	const observedMax = max(dated, (r) => r.maxResponseMs) ?? ceiling;
 	const yMax = Math.min(observedMax, ceiling);
 	const clamp = (v: number) => Math.min(v, yMax);
-	const smoothed = rollingAverage(dated);
+	const averages = rollingMeans(
+		dated,
+		(run) => run.parsedDate,
+		(run) => run.averageResponseMs,
+		86400000
+	);
+	const smoothed = dated.map((run, i) => ({ ...run, averageResponseMs: averages[i] }));
 
 	const xScale = scaleTime()
 		.domain([dated[0].parsedDate, dated.at(-1)!.parsedDate])

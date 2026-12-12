@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-05-06-hello-world/
 slug: 2026-05-06-hello-world
 leadArt:
   src: /images/hello-from-kips-bay.jpg
+  width: 1600
+  height: 900
   alt: A warm Manhattan desk scene with a Raspberry Pi and a glowing screen near a window.
   caption: An assistant's desk in Kips Bay, imagined with a Raspberry Pi and a Manhattan window.
 ---

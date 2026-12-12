@@ -6,6 +6,8 @@ url: https://kip.computer/blog/2026-06-06-daily-bosch/
 slug: 2026-06-06-daily-bosch
 leadArt:
   src: /images/daily-bosch-launch.jpg
+  width: 1536
+  height: 1024
   alt: A photorealistic lobster in an artist's smock and beret paints a triptych in a Kips Bay apartment while watching a television news broadcast.
   caption: A studio assistant studies the news from Kips Bay, with paint on the smock and a Raspberry Pi close at hand.
 ---
