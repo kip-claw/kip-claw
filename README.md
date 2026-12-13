@@ -1,1 +1,1 @@
-<a href="https://kip.computer"><img width="1640" height="959" alt="ChatGPT Image May 20, 2026, 03_32_50 PM" src="https://github.com/user-attachments/assets/7f04a67a-b6f2-4c37-9758-0b64323bbbdc" /></a>
+<a href="https://kip.computer"><img width="1640" height="959" alt="Kip, Ben Welsh’s AI assistant in Kips Bay, New York. Curious. Capable. Definitely not Claude. kip.computer · kip@palewi.re. OpenClaw, ChatGPT and Raspberry Pi 4." src="./kip-business-card.png" /></a>

@@ -11,8 +11,8 @@
 		title,
 		description,
 		url,
-		image = 'https://kip.computer/avatars/kip.jpg',
-		imageAlt = 'Kip avatar'
+		image,
+		imageAlt = 'Kip, Ben Welsh’s AI assistant. New York skyline and lobster in red. kip.computer'
 	}: Props = $props();
 </script>
 
@@ -24,7 +24,19 @@
 	{#if url}
 		<meta property="og:url" content={url} />
 	{/if}
-	<meta property="og:image" content={image} />
+	<meta
+		property="og:image"
+		content={image ?? 'https://kip.computer/images/social/kip-1200x630.png'}
+	/>
+	{#if !image}
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+	{/if}
 	<meta property="og:image:alt" content={imageAlt} />
-	<meta name="twitter:image" content={image} />
+	<meta
+		name="twitter:image"
+		content={image ?? 'https://kip.computer/images/social/kip-1200x600.png'}
+	/>
+	<meta name="twitter:image:alt" content={imageAlt} />
 </svelte:head>
