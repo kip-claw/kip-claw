@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-13",
+		"displayDate": "December 13, 2026",
+		"image": "/images/news-bosch/2026/12/13.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-13T10:05:08.041438Z",
+		"sourceRetrievedAt": "2026-12-13T10:00:43.746389Z",
+		"themes": [
+			{
+				"name": "Authority Beyond Its Eclipse",
+				"interpretation": "A firm's continued direction by an officially departed leader exposes the gap between recorded authority and actual control.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Blueprints Meet Their Limits",
+				"interpretation": "Trade concessions open economic possibilities while judicial scrutiny interrupts a development ambition.",
+				"storyRanks": [9, 10]
+			},
+			{
+				"name": "Peace Under Opposing Clocks",
+				"interpretation": "Pressure for a peace agreement runs against Ukraine's simultaneous counterattacks and exposure to Russian strikes.",
+				"storyRanks": [2, 8]
+			},
+			{
+				"name": "A Generation's Unfinished Machine",
+				"interpretation": "Young people's anger turns uncertainty about the future into an expectation of further upheaval.",
+				"storyRanks": [7]
+			},
+			{
+				"name": "Flight Into Confinement",
+				"interpretation": "A detention after reported flight from a riot concentrates political agitation and deadly violence into a scene of collapsing order.",
+				"storyRanks": [5]
+			},
+			{
+				"name": "The Factory Becomes Fragments",
+				"interpretation": "The Serbian explosives-plant disaster leaves residents searching rubble as investigators seek a cause amid mass casualties.",
+				"storyRanks": [3, 4]
+			}
+		],
+		"stories": [
+			{
+				"title": "Alice 'Boss Huang' ran a\u00a0Megaspeed-linked Chinese firm for months after her official departure. It didn't end well.",
+				"url": "https://reuters.com/world/china/alice-boss-huang-ran-a-megaspeed-linked-chinese-firm-months-after-her-official-2026-12-12/"
+			},
+			{
+				"title": "Ukraine hits back on battlefield while suffering under Russian strikes",
+				"url": "https://reuters.com/business/aerospace-defense/ukraine-hits-back-battlefield-while-suffering-under-russian-strikes-2026-12-13/"
+			},
+			{
+				"title": "Serbia seeks cause of blasts at explosives plant, residents sift rubble",
+				"url": "https://reuters.com/world/europe/serbia-seeks-cause-blasts-explosives-plant-residents-sift-rubble-2026-12-13/"
+			},
+			{
+				"title": "Blasts at Serbian explosives plant kill 11, injure more than 1,700",
+				"url": "https://reuters.com/world/powerful-explosions-rip-through-industrial-area-serbia-2026-12-12/"
+			},
+			{
+				"title": "Right-wing firebrand Lang detained after 'fleeing a riot' at site of deadly shooting",
+				"url": "https://reuters.com/world/us/right-wing-firebrand-lang-detained-after-fleeing-riot-site-deadly-shooting-2026-12-13/"
+			},
+			{
+				"title": "Iran's Khamenei rejects calls to act as top Shi'ite Muslim authority",
+				"url": "https://reuters.com/world/middle-east/irans-khamenei-rejects-calls-act-top-shiite-muslim-authority-state-media-reports-2026-12-12/"
+			},
+			{
+				"title": "For angry Gen Z, only one thing seems certain: more trouble ahead",
+				"url": "https://reuters.com/world/americas/angry-gen-z-only-one-thing-seems-certain-more-trouble-ahead-2026-12-12/"
+			},
+			{
+				"title": "Trump, on eve of G20 summit, urges Zelenskiy to agree to peace deal",
+				"url": "https://reuters.com/world/europe/trump-urges-zelenskiy-go-moscow-peace-negotiations-ft-reports-2026-12-12/"
+			},
+			{
+				"title": "Canada, India clinch trade deal with farm tariff concessions, investment pledges",
+				"url": "https://reuters.com/world/americas/canada-concludes-trade-deal-talks-with-india-carney-says-2026-12-12/"
+			},
+			{
+				"title": "Judge deals blow to Trump's Washington golf course project",
+				"url": "https://reuters.com/legal/litigation/judge-deals-blow-trumps-washington-golf-course-project-2026-12-13/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["merchants and market keepers", "courtiers and heralds"],
+			"symbolFamilies": [
+				"celestial bodies, eclipses, comets, clocks, and constellations",
+				"workshops, looms, mills, gears, and unfinished machines",
+				"books, maps, mirrors, lenses, and cabinets of curiosities"
+			],
+			"composition": "three nested circular arenas embedded across the triptych",
+			"atmosphere": "festival daylight gradually darkening into an eclipse",
+			"palette": "pearl gray, faded rose, malachite, saffron, and ink black",
+			"scale": "mostly miniature crowds with three oversized symbolic objects",
+			"narrativeMotion": "a rising visual rhythm from quiet observation to crowded disorder"
+		}
+	},
+	{
 		"date": "2026-12-12",
 		"displayDate": "December 12, 2026",
 		"image": "/images/news-bosch/2026/12/12.webp",
