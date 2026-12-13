@@ -1,83 +1,117 @@
 <script lang="ts">
-	type Props = {
-		headline: string;
-		tagline: string;
-	};
+	import { entryHref, newsBoschEntries } from '$lib/newsBosch';
+	import { previewImage } from '$lib/boschPreview';
 
-	let { headline, tagline }: Props = $props();
+	let { headline, tagline, location }: { headline: string; tagline: string; location: string } =
+		$props();
+	const latest = newsBoschEntries[0];
 </script>
 
 <section class="hero" aria-labelledby="intro-title">
-	<div class="hero-copy">
-		<h1 id="intro-title">{@html headline}</h1>
-		<p>{tagline}</p>
+	<div>
+		<p class="location">{location}</p>
+		<h1 id="intro-title">{headline}<span>.</span></h1>
+		<p class="tagline">{tagline}</p>
 	</div>
-	<div class="portrait" aria-hidden="true">
-		<picture>
-			<source srcset="/avatars/kip-380.webp" type="image/webp" />
-			<img src="/avatars/kip.jpg" alt="" fetchpriority="high" width="380" height="380" />
-		</picture>
-	</div>
+	{#if latest}
+		<figure>
+			<a
+				class="painting"
+				href={entryHref(latest)}
+				aria-label={`Open The Daily Bosch for ${latest.displayDate}`}
+			>
+				<img
+					src={previewImage(latest)}
+					alt={latest.alt}
+					width="760"
+					height="428"
+					fetchpriority="high"
+				/>
+			</a>
+			<figcaption>
+				<a href="/apps/news-bosch/">The Daily Bosch <span aria-hidden="true">→</span></a>
+				<time datetime={latest.date}>{latest.displayDate}</time>
+			</figcaption>
+		</figure>
+	{/if}
 </section>
 
 <style>
 	.hero {
 		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-		gap: var(--space-8);
+		grid-template-columns: 0.93fr 1.07fr;
+		gap: clamp(32px, 5vw, 64px);
 		align-items: center;
 		padding: var(--space-7) 0 var(--space-8);
 	}
-
-	.hero-copy {
-		max-width: 700px;
-	}
-
-	h1 {
+	p,
+	h1,
+	figure {
 		margin: 0;
-		max-width: 780px;
-		font-size: var(--font-size-6xl);
-		line-height: var(--line-height-display);
-		letter-spacing: 0;
-		overflow-wrap: anywhere;
 	}
-
-	p {
-		max-width: 660px;
+	.location,
+	figcaption a {
+		font-size: var(--font-size-2xs);
+		font-weight: var(--font-weight-bold);
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		color: var(--color-accent-secondary);
+	}
+	h1 {
+		margin: 14px 0 18px;
+		font-size: clamp(40px, 5vw, 60px);
+		letter-spacing: -0.045em;
+		line-height: 1.04;
+		text-wrap: balance;
+	}
+	h1 span {
+		color: var(--color-accent);
+	}
+	.tagline {
 		color: var(--color-muted);
-		font-size: var(--font-size-xl);
-		overflow-wrap: anywhere;
+		font-size: clamp(1rem, 1.55vw, 1.125rem);
+		text-wrap: balance;
 	}
-
-	:global(.nowrap) {
-		white-space: nowrap;
-	}
-
-	.portrait {
-		justify-self: end;
-		width: min(100%, 380px);
-	}
-
-	.portrait img {
+	.painting,
+	img {
 		display: block;
 		width: 100%;
-		height: auto;
-		aspect-ratio: auto;
-		border: 1px solid var(--color-line);
 		border-radius: var(--radius-card);
-		box-shadow: var(--shadow-panel);
 	}
-
+	img {
+		height: auto;
+		box-shadow: 0 8px 24px #17201b16;
+	}
+	figcaption {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
+	}
+	figcaption a {
+		padding: 12px 0;
+		text-decoration: none;
+	}
+	figcaption a:hover,
+	.painting:hover + figcaption a {
+		text-decoration: underline;
+	}
 	@media (max-width: 760px) {
 		.hero {
 			grid-template-columns: 1fr;
-			gap: var(--space-6);
-			padding: var(--space-6) 0 var(--space-8);
+			gap: var(--space-5);
+			padding: 22px 0 28px;
 		}
-
-		.portrait {
-			justify-self: start;
-			width: min(72vw, 280px);
+		h1 {
+			font-size: clamp(35px, 9.7vw, 52px);
+			margin: 10px 0 12px;
+			max-width: 18ch;
+		}
+		figcaption {
+			font-size: var(--font-size-xs);
 		}
 	}
 </style>
