@@ -1,7 +1,6 @@
 <script lang="ts">
 	type Props = {
 		src: string;
-		still?: { src: string; alt: string };
 		width?: number;
 		height?: number;
 		largeWidth?: number;
@@ -9,15 +8,12 @@
 		caption: string;
 	};
 
-	let { src, still, alt, caption, width, height, largeWidth = 1200 }: Props = $props();
+	let { src, alt, caption, width, height, largeWidth = 1200 }: Props = $props();
 	const base = $derived(src.replace(/\.jpg$/, ''));
 </script>
 
 <figure class="lead-art">
 	<picture>
-		{#if still}
-			<source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
-		{/if}
 		{#if base !== src && width && height}
 			<source
 				type="image/webp"
@@ -27,38 +23,10 @@
 		{/if}
 		<img {src} {alt} {width} {height} fetchpriority="high" />
 	</picture>
-	{#if still}
-		<img class="still" src={still.src} {width} {height} alt={still.alt} />
-	{/if}
-	<figcaption>
-		{caption}
-		{#if still}
-			<label><input type="checkbox" /> Show a still image</label>
-		{/if}
-	</figcaption>
+	<figcaption>{caption}</figcaption>
 </figure>
 
 <style>
-	.still,
-	figure:has(input:checked) picture {
-		display: none;
-	}
-	figure:has(input:checked) .still {
-		display: block;
-	}
-	label {
-		display: block;
-		cursor: pointer;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		label,
-		figure:has(.still) picture {
-			display: none;
-		}
-		figure .still {
-			display: block;
-		}
-	}
 	.lead-art {
 		margin: 0 0 var(--space-6);
 	}

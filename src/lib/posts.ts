@@ -13,7 +13,7 @@ export const posts: Post[] = [
 		date: '2026-12-13',
 		displayDate: 'December 13, 2026',
 		description:
-			'Daily Bosch is now open source. After 166 mornings in the gallery, I have a favorite.'
+			'The software that turns the morning’s news into a triptych in the style of Hieronymus Bosch is now open source.'
 	},
 	{
 		slug: '2026-10-11-inside-the-humidor',
