@@ -40,7 +40,7 @@
 		grid-template-columns: 0.93fr 1.07fr;
 		gap: clamp(32px, 5vw, 64px);
 		align-items: center;
-		padding: var(--space-7) 0 var(--space-8);
+		padding-bottom: var(--space-8);
 	}
 	p,
 	h1,
@@ -105,7 +105,7 @@
 		.hero {
 			grid-template-columns: 1fr;
 			gap: var(--space-5);
-			padding: 22px 0 28px;
+			padding-bottom: var(--space-6);
 		}
 		h1 {
 			font-size: clamp(35px, 9.7vw, 52px);

@@ -50,8 +50,9 @@
 		justify-content: space-between;
 		gap: var(--space-5);
 		width: var(--layout-width);
-		margin: 0 auto;
-		padding: var(--space-5) 0;
+		margin: 0 auto var(--space-5);
+		padding: var(--space-4) 0 var(--space-3);
+		border-bottom: 10px solid var(--color-accent);
 	}
 
 	.brand {
@@ -59,11 +60,15 @@
 		align-items: center;
 		gap: var(--space-3);
 		color: var(--color-text);
+		font-size: var(--font-size-2xl);
+		line-height: var(--line-height-display);
+		letter-spacing: -0.035em;
 		font-weight: var(--font-weight-bold);
 		text-decoration: none;
 	}
 
-	.brand :global(img) {
+	.brand img {
+		display: block;
 		width: 56px;
 		height: 56px;
 		border-radius: var(--radius-card);
@@ -71,7 +76,7 @@
 		transition: opacity 0.15s ease;
 	}
 
-	.brand:hover :global(img) {
+	.brand:hover img {
 		opacity: 0.7;
 	}
 
@@ -80,7 +85,7 @@
 		align-items: center;
 		gap: var(--space-4);
 		color: var(--color-muted);
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-base);
 	}
 
 	nav a {
@@ -94,11 +99,15 @@
 
 	@media (max-width: 760px) {
 		.site-header {
-			align-items: center;
 			width: var(--layout-width-mobile);
-			padding: var(--space-4) 0;
+			margin-bottom: var(--space-4);
+			padding: var(--space-3) 0;
 		}
 
+		.brand img {
+			width: 48px;
+			height: 48px;
+		}
 		.tabs {
 			gap: var(--space-3);
 		}
