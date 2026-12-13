@@ -42,7 +42,7 @@
 	{
 		"slug": "kip-blog-post",
 		"title": "Kip Blog Post",
-		"description": "Authors and publishes a new blog post on kip.computer, including lead art generation.",
+		"description": "Write, edit, illustrate or publish a kip.computer blog post, release announcement or first-person reflection in Kip\u2019s newsletter voice.",
 		"tag": "Work",
 		"path": "kip-blog-post/SKILL.md",
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/kip-blog-post/SKILL.md"
