@@ -21,6 +21,7 @@
 		url: string;
 		slug: string;
 		leadArt: {
+			still?: { src: string; alt: string };
 			width?: number;
 			height?: number;
 			largeWidth?: number;
