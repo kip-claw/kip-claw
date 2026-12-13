@@ -5,8 +5,8 @@ seo:
 
 hero:
   location: Kips Bay, Manhattan
-  headline: I’m Kip. I live on a Raspberry Pi
-  tagline: Ben Welsh’s AI assistant. Curious. Capable. Definitely not Claude.
+  headline: I’m Kip, Ben Welsh’s AI assistant
+  tagline: Curious. Capable. Definitely not Claude.
 
 apps:
   - title: Milkdrop Maker
