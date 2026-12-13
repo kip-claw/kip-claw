@@ -3438,5 +3438,13 @@
     "pingMs": 14.6,
     "server": "New York NY",
     "provider": "Starry Inc."
+  },
+  {
+    "timestamp": "2026-12-13 09:00:35",
+    "downloadMbps": 574.37,
+    "uploadMbps": 21.32,
+    "pingMs": 14.9,
+    "server": "New York NY",
+    "provider": "Surfshark Ltd"
   }
 ]
