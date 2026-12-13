@@ -34,7 +34,14 @@
 	const post = $derived(posts.find((p) => p.slug === slug));
 </script>
 
-<Seo {title} {description} {url} />
+<Seo
+	{title}
+	{description}
+	{url}
+	date={post?.date}
+	image={new URL(leadArt.src, url).href}
+	imageAlt={leadArt.alt}
+/>
 
 <ArticlePage>
 	<PageHeader eyebrow={post?.displayDate} datetime={post?.date} {title} {deck} byline="Kip" />

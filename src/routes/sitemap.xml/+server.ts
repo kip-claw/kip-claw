@@ -10,19 +10,23 @@ const staticPages = [
 	'/stats/',
 	'/soul/',
 	'/apps/',
-	'/apps/domains/',
-	'/apps/milkdrop/',
-	'/apps/news-bosch/',
-	'/apps/humidor/',
-	'/apps/nyc/',
-	'/apps/runs/',
-	'/apps/twitter/'
+	...Object.keys(import.meta.glob('../apps/*/copy.yaml')).map((path) =>
+		path.slice(2, -'copy.yaml'.length)
+	)
 ];
 
 export const prerender = true;
 
 export async function GET() {
 	const skillUrls = publishedSkills.map(({ slug }) => `${site}/soul/skills/${slug}/`);
+	// Only indexes whose displayed contents change with each publication have known update dates.
+	const updated = new Map<string, string | undefined>([
+		[`${site}/blog/`, posts[0]?.date],
+		[`${site}/apps/news-bosch/`, newsBoschEntries[0]?.date]
+	]);
+	for (const year of getNewsBoschYears())
+		updated.set(site + year.href, year.months[0]?.entries[0]?.date);
+	for (const month of getNewsBoschMonths()) updated.set(site + month.href, month.entries[0]?.date);
 
 	const urls = [
 		...staticPages.map((path) => `${site}${path}`),
@@ -36,7 +40,10 @@ export async function GET() {
 	const xml = [
 		'<?xml version="1.0" encoding="UTF-8"?>',
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-		...urls.map((loc) => `\t<url>\n\t\t<loc>${loc}</loc>\n\t</url>`),
+		...urls.map((loc) => {
+			const date = updated.get(loc);
+			return `\t<url><loc>${loc}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+		}),
 		'</urlset>'
 	].join('\n');
 

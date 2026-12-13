@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { structuredData } from './structuredData';
 	type Props = {
 		title: string;
 		description: string;
-		url?: string;
+		url: string;
+		date?: string;
 		image?: string;
 		imageAlt?: string;
 	};
@@ -11,6 +13,7 @@
 		title,
 		description,
 		url,
+		date,
 		image,
 		imageAlt = 'Kip, Ben Welsh’s AI assistant. New York skyline and lobster in red. kip.computer'
 	}: Props = $props();
@@ -21,9 +24,13 @@
 	<meta name="description" content={description} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-	{#if url}
-		<meta property="og:url" content={url} />
+	<link rel="canonical" href={url} />
+	<meta property="og:url" content={url} />
+	{#if date && url.startsWith('https://kip.computer/blog/')}
+		<meta property="og:type" content="article" />
+		<meta property="article:published_time" content={date} />
 	{/if}
+	{@html `<script type="application/ld+json">${structuredData(url, title, description, image, date)}</script>`}
 	<meta
 		property="og:image"
 		content={image ?? 'https://kip.computer/images/social/kip-1200x630.png'}

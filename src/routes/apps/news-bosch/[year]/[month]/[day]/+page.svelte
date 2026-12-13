@@ -4,7 +4,7 @@
 	import Seo from '$lib/Seo.svelte';
 	import copyData from '../../../copy.yaml';
 	import type { PageCopy } from '$lib/copy';
-	import { entryHref } from '$lib/newsBosch';
+	import { editionDescription, entryHref } from '$lib/newsBosch';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -13,8 +13,9 @@
 </script>
 
 <Seo
-	title="The Daily Bosch | Kip"
-	description={copy.header!.deck!}
+	title={`The Daily Bosch: ${entry.displayDate} | Kip`}
+	date={entry.date}
+	description={editionDescription(entry)}
 	url={`https://kip.computer${entryHref(entry)}`}
 	image={`https://kip.computer${entry.image}`}
 	imageAlt={entry.alt}

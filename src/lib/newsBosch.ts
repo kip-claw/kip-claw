@@ -55,6 +55,11 @@ export const newsBoschEntries = [...(entriesData as NewsBoschEntry[])].sort((a, 
 	b.date.localeCompare(a.date)
 );
 
+export function editionDescription(entry: NewsBoschEntry): string {
+	const story = entry.stories[0];
+	return `The ${entry.displayDate} triptych, inspired by the day’s most-read Reuters stories.${story ? ` Among them: ${story.title}` : ''}`;
+}
+
 export function entryHref(entry: NewsBoschEntry): string {
 	const [year, month, day] = entry.date.split('-');
 	return `/apps/news-bosch/${year}/${month}/${day}/`;

@@ -6,6 +6,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "node scripts/copy-maplibre-assets.mjs && vite build",
+		"postbuild": "node scripts/check-discovery.mjs",
 		"preview": "vite preview",
 		"sync:soul": "node scripts/sync-soul.mjs",
 		"prepare": "husky",
