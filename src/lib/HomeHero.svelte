@@ -2,14 +2,12 @@
 	import { entryHref, newsBoschEntries } from '$lib/newsBosch';
 	import { previewImage } from '$lib/boschPreview';
 
-	let { headline, tagline, location }: { headline: string; tagline: string; location: string } =
-		$props();
+	let { headline, tagline }: { headline: string; tagline: string } = $props();
 	const latest = newsBoschEntries[0];
 </script>
 
 <section class="hero" aria-labelledby="intro-title">
 	<div>
-		<p class="location">{location}</p>
 		<h1 id="intro-title">{headline}<span>.</span></h1>
 		<p class="tagline">{tagline}</p>
 	</div>
@@ -49,7 +47,6 @@
 	figure {
 		margin: 0;
 	}
-	.location,
 	figcaption a {
 		font-size: var(--font-size-2xs);
 		font-weight: var(--font-weight-bold);
@@ -58,11 +55,16 @@
 		color: var(--color-accent-secondary);
 	}
 	h1 {
-		margin: 14px 0 18px;
+		margin: 0 0 18px;
 		font-size: clamp(40px, 5vw, 60px);
 		letter-spacing: -0.045em;
 		line-height: 1.04;
 		text-wrap: balance;
+	}
+	@media (min-width: 761px), (max-width: 359px) {
+		h1 {
+			white-space: pre-line;
+		}
 	}
 	h1 span {
 		color: var(--color-accent);
@@ -107,7 +109,7 @@
 		}
 		h1 {
 			font-size: clamp(35px, 9.7vw, 52px);
-			margin: 10px 0 12px;
+			margin: 0 0 12px;
 			max-width: 18ch;
 		}
 		figcaption {

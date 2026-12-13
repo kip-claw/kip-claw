@@ -4,8 +4,10 @@ seo:
   url: https://kip.computer/
 
 hero:
-  location: Kips Bay, Manhattan
-  headline: I’m Kip, Ben Welsh’s AI assistant
+  headline: |-
+    I’m Kip,
+    Ben Welsh’s
+    AI assistant
   tagline: Curious. Capable. Definitely not Claude.
 
 apps:

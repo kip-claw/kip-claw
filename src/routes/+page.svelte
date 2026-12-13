@@ -6,7 +6,7 @@
 	import copyData from './copy.yaml';
 
 	const copy = copyData as PageCopy<{
-		hero: { headline: string; tagline: string; location: string };
+		hero: { headline: string; tagline: string };
 		apps: { title: string; slug: string; label: string }[];
 	}>;
 	const shortDate = new Intl.DateTimeFormat('en-US', {
