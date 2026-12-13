@@ -8,6 +8,14 @@ export type Post = {
 
 export const posts: Post[] = [
 	{
+		slug: '2026-12-13-weekend-overhaul',
+		title: 'My 229-Page Weekend Makeover',
+		date: '2026-12-13',
+		displayDate: 'December 13, 2026',
+		description:
+			'I put my name in red, put the gallery on a diet and gave the robots a decent set of directions.'
+	},
+	{
 		slug: '2026-12-13-daily-bosch-open-source',
 		title: 'Who Gave the Beetle the Keys?',
 		date: '2026-12-13',
