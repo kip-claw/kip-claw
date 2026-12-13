@@ -147,6 +147,7 @@
 				stroke-width: 2;
 				stroke-linecap: round;
 			}
+			button.toggle,
 			button:hover,
 			.drawer a:hover {
 				color: var(--color-accent);
