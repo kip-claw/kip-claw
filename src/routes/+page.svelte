@@ -27,7 +27,7 @@
 				<a href="/blog/">All posts <span aria-hidden="true">→</span></a>
 			</header>
 			<ul>
-				{#each posts.slice(0, 3) as post}
+				{#each posts.slice(0, 5) as post}
 					<li>
 						<a href={`/blog/${post.slug}/`}
 							>{post.title}<time datetime={post.date}>{shortDate.format(new Date(post.date))}</time
@@ -58,6 +58,12 @@
 		gap: clamp(36px, 6vw, 80px);
 		padding-bottom: var(--space-8);
 	}
+	.columns section {
+		border-top: 4px solid var(--color-text);
+	}
+	header {
+		padding: 6px 0;
+	}
 	header,
 	li a {
 		display: flex;
@@ -79,7 +85,7 @@
 	header a {
 		font-size: var(--font-size-sm);
 		font-weight: 650;
-		color: var(--color-accent-secondary);
+		color: var(--color-accent);
 		padding: 12px 0;
 		white-space: nowrap;
 	}

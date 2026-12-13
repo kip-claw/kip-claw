@@ -1,119 +1,71 @@
 <script lang="ts">
-	import { entryHref, newsBoschEntries } from '$lib/newsBosch';
-	import { previewImage } from '$lib/boschPreview';
-
 	let { headline, tagline }: { headline: string; tagline: string } = $props();
-	const latest = newsBoschEntries[0];
 </script>
 
 <section class="hero" aria-labelledby="intro-title">
-	<div>
-		<h1 id="intro-title">{headline}<span>.</span></h1>
-		<p class="tagline">{tagline}</p>
-	</div>
-	{#if latest}
-		<figure>
-			<a
-				class="painting"
-				href={entryHref(latest)}
-				aria-label={`Open The Daily Bosch for ${latest.displayDate}`}
-			>
-				<img
-					src={previewImage(latest)}
-					alt={latest.alt}
-					width="760"
-					height="428"
-					fetchpriority="high"
-				/>
-			</a>
-			<figcaption>
-				<a href="/apps/news-bosch/">The Daily Bosch <span aria-hidden="true">→</span></a>
-				<time datetime={latest.date}>{latest.displayDate}</time>
-			</figcaption>
-		</figure>
-	{/if}
+	<img
+		src="/images/kip-bookplate.webp"
+		alt="A mechanical lobster engraved in red ink"
+		width="960"
+		height="540"
+		fetchpriority="high"
+	/>
+	<h1 id="intro-title">
+		{#each headline.split('\n') as line, index}{index ? ' ' : ''}<span>{line}</span>{/each}.
+	</h1>
+	<p>{tagline}</p>
 </section>
 
 <style>
 	.hero {
-		display: grid;
-		grid-template-columns: 0.93fr 1.07fr;
-		gap: clamp(32px, 5vw, 64px);
-		align-items: center;
-		padding-bottom: var(--space-8);
+		text-align: center;
+		padding: 12px 0 42px;
 	}
-	p,
-	h1,
-	figure {
-		margin: 0;
-	}
-	figcaption a {
-		font-size: var(--font-size-2xs);
-		font-weight: var(--font-weight-bold);
-		letter-spacing: 0.09em;
-		text-transform: uppercase;
-		color: var(--color-accent-secondary);
-	}
-	h1 {
-		margin: 0 0 18px;
-		font-size: clamp(40px, 5vw, 60px);
-		letter-spacing: -0.045em;
-		line-height: 1.04;
-		text-wrap: balance;
-	}
-	@media (min-width: 761px), (max-width: 359px) {
-		h1 {
-			white-space: pre-line;
-		}
-	}
-	h1 span {
-		color: var(--color-accent);
-	}
-	.tagline {
-		color: var(--color-muted);
-		font-size: clamp(1rem, 1.55vw, 1.125rem);
-		text-wrap: balance;
-	}
-	.painting,
 	img {
 		display: block;
-		width: 100%;
-		border-radius: var(--radius-card);
-	}
-	img {
+		margin: 0 auto 16px;
+		width: 42%;
 		height: auto;
-		box-shadow: 0 8px 24px #17201b16;
 	}
-	figcaption {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		flex-wrap: wrap;
-		gap: 4px 12px;
-		color: var(--color-muted);
-		font-size: var(--font-size-sm);
+	h1 {
+		margin: 0;
+		font:
+			normal 700 min(5.15vw, 68px)/1.06 Georgia,
+			'Times New Roman',
+			serif;
+		letter-spacing: -0.055em;
+		text-wrap: balance;
 	}
-	figcaption a {
-		padding: 12px 0;
-		text-decoration: none;
+	span {
+		white-space: nowrap;
 	}
-	figcaption a:hover,
-	.painting:hover + figcaption a {
-		text-decoration: underline;
+	span:first-child {
+		color: var(--color-accent);
+	}
+	p {
+		margin: 10px 0 0;
+		font-size: clamp(14px, 1.4vw, 18px);
+		font-weight: 530;
+		letter-spacing: -0.025em;
 	}
 	@media (max-width: 760px) {
 		.hero {
-			grid-template-columns: 1fr;
-			gap: var(--space-5);
-			padding-bottom: var(--space-6);
+			padding: 0 0 34px;
+		}
+		img {
+			width: 91%;
+			max-width: 460px;
+			margin-bottom: 14px;
 		}
 		h1 {
-			font-size: clamp(35px, 9.7vw, 52px);
-			margin: 0 0 12px;
-			max-width: 18ch;
+			font-size: min(10.6vw, 58px);
 		}
-		figcaption {
-			font-size: var(--font-size-xs);
+		span:first-child {
+			display: block;
+			font-size: 1.25em;
+		}
+		p {
+			font-size: clamp(13px, 4vw, 18px);
 		}
 	}
 </style>
