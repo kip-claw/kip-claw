@@ -1,3 +1,4 @@
+import { median } from 'd3-array';
 export type DomainCheckStatus = 'ok' | 'warn' | 'fail';
 
 export type CloudflareDomainCheck = {
@@ -102,13 +103,6 @@ const parseCheck = (value: unknown): CloudflareDomainCheck | null => {
 	};
 };
 
-const fallbackSummary: CloudflareDomainSummary = {
-	total: 0,
-	ok: 0,
-	warn: 0,
-	fail: 0
-};
-
 export const parseCloudflareDomainData = (raw: unknown): CloudflareDomainData => {
 	const data = (raw ?? {}) as Partial<CloudflareDomainData>;
 	const domains = Array.isArray(data.domains)
@@ -121,76 +115,52 @@ export const parseCloudflareDomainData = (raw: unknown): CloudflareDomainData =>
 	return {
 		generatedAt: typeof data.generatedAt === 'string' ? data.generatedAt : '',
 		summary: {
-			total: typeof data.summary?.total === 'number' ? data.summary.total : domains.length,
-			ok: typeof data.summary?.ok === 'number' ? data.summary.ok : fallbackSummary.ok,
-			warn: typeof data.summary?.warn === 'number' ? data.summary.warn : fallbackSummary.warn,
-			fail: typeof data.summary?.fail === 'number' ? data.summary.fail : fallbackSummary.fail
+			total: domains.length,
+			ok: domains.filter((d) => d.status === 'ok').length,
+			warn: domains.filter((d) => d.status === 'warn').length,
+			fail: domains.filter((d) => d.status === 'fail').length
 		},
 		domains,
 		history
 	};
 };
+export type DomainRunSummary = { timestamp: string; medianMs: number | null };
 
-export const parseDomainCheckDate = (timestamp: string) => new Date(timestamp);
-
-const domainRunBucket = (timestamp: string) => {
-	const date = parseDomainCheckDate(timestamp);
-	date.setUTCMinutes(0, 0, 0);
-	return date.toISOString().replace('.000Z', 'Z');
-};
-
-export type DomainRunSummary = {
-	timestamp: string;
-	total: number;
-	ok: number;
-	warn: number;
-	fail: number;
-	minResponseMs: number;
-	averageResponseMs: number;
-	maxResponseMs: number;
-};
-
-export const getDomainRunSummaries = (history: CloudflareDomainCheck[]): DomainRunSummary[] => {
-	const grouped = new Map<string, CloudflareDomainCheck[]>();
+export function getDomainRunSummaries(history: CloudflareDomainCheck[]): DomainRunSummary[] {
+	const groups = new Map<number, CloudflareDomainCheck[]>();
 	for (const row of history) {
-		const bucket = domainRunBucket(row.timestamp);
-		const group = grouped.get(bucket) ?? [];
+		const time = Date.parse(row.timestamp);
+		if (!Number.isFinite(time)) continue;
+		const group = groups.get(time) ?? [];
 		group.push(row);
-		grouped.set(bucket, group);
+		groups.set(time, group);
 	}
-
-	return [...grouped.entries()]
-		.map(([timestamp, rows]) => {
-			const responseRows = rows.filter((row) => typeof row.responseMs === 'number');
-			const responseTotal = responseRows.reduce((total, row) => total + (row.responseMs ?? 0), 0);
-			const responseValues = responseRows.map((row) => row.responseMs ?? 0);
-			return {
-				timestamp,
-				total: rows.length,
-				ok: rows.filter((row) => row.status === 'ok').length,
-				warn: rows.filter((row) => row.status === 'warn').length,
-				fail: rows.filter((row) => row.status === 'fail').length,
-				minResponseMs: responseValues.length > 0 ? Math.min(...responseValues) : 0,
-				averageResponseMs: responseRows.length > 0 ? responseTotal / responseRows.length : 0,
-				maxResponseMs: responseValues.length > 0 ? Math.max(...responseValues) : 0
-			};
-		})
-		.sort((a, b) => +parseDomainCheckDate(a.timestamp) - +parseDomainCheckDate(b.timestamp));
-};
-
-export const getWeakestTlsDomain = (
-	domains: CloudflareDomainCheck[]
-): CloudflareDomainCheck | undefined =>
-	[...domains]
-		.filter((domain) => typeof domain.tlsDaysLeft === 'number')
-		.sort((a, b) => (a.tlsDaysLeft ?? Infinity) - (b.tlsDaysLeft ?? Infinity))[0];
-
-const domainDateTime = new Intl.DateTimeFormat('en-US', {
+	const batches = [...groups].sort(([a], [b]) => a - b);
+	// The feed keeps a fixed number of rows and can cut through the oldest batch.
+	if (batches.length > 1 && batches[0][1].length < batches[1][1].length) batches.shift();
+	const day = 86400000;
+	return batches.map(([time, checks], i) => {
+		let first = i;
+		while (first > 0 && batches[first - 1][0] > time - day) first--;
+		const values = batches
+			.slice(first, i + 1)
+			.flatMap(([, batch]) => batch.filter(validResponse).map((row) => row.responseMs!));
+		return {
+			timestamp: new Date(time).toISOString(),
+			medianMs: checks.some(validResponse) ? (median(values) ?? null) : null
+		};
+	});
+}
+export const validResponse = (check: CloudflareDomainCheck) =>
+	check.httpsOk && check.responseMs !== null && check.responseMs >= 0;
+const eastern = new Intl.DateTimeFormat('en-US', {
+	timeZone: 'America/New_York',
 	month: 'short',
 	day: 'numeric',
 	year: 'numeric',
 	hour: 'numeric',
-	minute: '2-digit'
+	minute: '2-digit',
+	timeZoneName: 'short'
 });
-export const formatDomainDateTime = (timestamp: string) =>
-	domainDateTime.format(parseDomainCheckDate(timestamp));
+export const formatDomainDateTime = (stamp: string) =>
+	Number.isFinite(Date.parse(stamp)) ? eastern.format(new Date(stamp)) : 'Time unavailable';

@@ -1,16 +1,8 @@
 seo:
   title: Domain Monitor | Kip
-  description: Status checks for Ben's monitored domains across providers
+  description: Website availability, response times and certificate checks for the URLs Kip monitors.
   url: https://kip.computer/apps/domains/
-
 header:
   eyebrow: Apps
   title: Domain Monitor
-  deck: How Ben's websites are holding up
-
-overviewHeading: Current status
-labels:
-  total: Domains
-  healthy: Healthy
-  issues: Issues
-  lowestTls: Lowest TLS
+  deck: Website availability and response times

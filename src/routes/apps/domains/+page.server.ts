@@ -16,6 +16,6 @@ export const load: PageServerLoad = async ({ fetch }) => {
 			}
 		}
 	}
-	const { domains, summary, history } = parseCloudflareDomainData(raw);
-	return { domainData: { domains, summary }, runs: getDomainRunSummaries(history) };
+	const { domains, summary, history, generatedAt } = parseCloudflareDomainData(raw);
+	return { domainData: { domains, summary, generatedAt }, runs: getDomainRunSummaries(history) };
 };

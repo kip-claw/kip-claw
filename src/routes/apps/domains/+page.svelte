@@ -6,48 +6,53 @@
 	import Seo from '$lib/Seo.svelte';
 	import StatGrid from '$lib/StatGrid.svelte';
 	import StatItem from '$lib/StatItem.svelte';
+	import { formatDomainDateTime } from '$lib/cloudflareDomains';
 	import type { PageCopy } from '$lib/copy';
-	import { getWeakestTlsDomain } from '$lib/cloudflareDomains';
 	import copyData from './copy.yaml';
 	import type { PageData } from './$types';
-
-	type Props = {
-		data: PageData;
-	};
-
-	let { data }: Props = $props();
-
-	const copy = copyData as PageCopy<{
-		overviewHeading: string;
-		labels: { total: string; healthy: string; issues: string; lowestTls: string };
-	}>;
-
-	const runs = $derived(data.runs);
-	const weakestTls = $derived(getWeakestTlsDomain(data.domainData.domains));
-	const issueCount = $derived(data.domainData.summary.warn + data.domainData.summary.fail);
+	let { data }: { data: PageData } = $props();
+	const copy = copyData as PageCopy;
+	const summary = $derived(data.domainData.summary);
 </script>
 
 <Seo {...copy.seo} />
-
 <ArticlePage wide>
 	<PageHeader {...copy.header!} />
-
-	<h2 class="stats-section">{copy.overviewHeading}</h2>
-
-	<StatGrid label="Domain monitor summary">
-		<StatItem label={copy.labels.total} value={data.domainData.summary.total} />
-		<StatItem label={copy.labels.healthy} value={data.domainData.summary.ok} />
-		<StatItem label={copy.labels.issues} value={issueCount} />
-		<StatItem
-			label={copy.labels.lowestTls}
-			value={weakestTls?.tlsDaysLeft === null ? '—' : (weakestTls?.tlsDaysLeft ?? '—')}
-			unit={weakestTls?.tlsDaysLeft === null || !weakestTls ? undefined : 'days'}
-		/>
-	</StatGrid>
-
-	{#if runs.length > 0}
-		<CloudflareDomainChart {runs} />
-	{/if}
-
-	<CloudflareDomainTable domains={data.domainData.domains} />
+	{#if summary.total}
+		<div class="snapshot">
+			<h2>Latest check</h2>
+			<span>{formatDomainDateTime(data.domainData.generatedAt)}</span>
+		</div>
+		<StatGrid label="Latest check">
+			<StatItem label="URLs checked" value={summary.total} />
+			<StatItem label="Healthy" value={summary.ok} />
+			<StatItem label="Warnings" value={summary.warn} />
+			<div class:failed={summary.fail > 0}><StatItem label="Failed" value={summary.fail} /></div>
+		</StatGrid>
+		{#if data.runs.length}<CloudflareDomainChart runs={data.runs} />{/if}
+		<CloudflareDomainTable domains={data.domainData.domains} />
+	{:else}<p>No website checks are available.</p>{/if}
 </ArticlePage>
+
+<style>
+	.failed :global(.stat-item .value) {
+		color: var(--color-accent);
+	}
+	.snapshot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-1) var(--space-4);
+		margin-bottom: var(--space-3);
+	}
+	.snapshot h2 {
+		margin: 0;
+		font-size: var(--font-size-xl);
+	}
+	.snapshot span {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+		font-variant-numeric: tabular-nums;
+	}
+</style>

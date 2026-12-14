@@ -1,74 +1,117 @@
 <script lang="ts">
 	import ChartFrame from './ChartFrame.svelte';
 	import { buildCloudflareDomainChart } from './cloudflareDomainChart';
-	import type { DomainRunSummary } from './cloudflareDomains';
+	import { formatDomainDateTime, type DomainRunSummary } from './cloudflareDomains';
 	import { createContainerWidth } from './useContainerWidth.svelte';
-
-	type Props = {
-		runs: DomainRunSummary[];
-	};
-
-	let { runs }: Props = $props();
-
+	let { runs }: { runs: DomainRunSummary[] } = $props();
 	const container = createContainerWidth();
 	const chart = $derived(
-		container.width > 0 ? buildCloudflareDomainChart(runs, container.width) : null
+		container.width > 0 ? buildCloudflareDomainChart(runs, Math.round(container.width)) : null
 	);
+	let selected = $state<number | null>(null);
+	const point = $derived(chart?.points.at(selected ?? -1));
+	const value = $derived(point?.medianMs == null ? 'No data' : `${Math.round(point.medianMs)} ms`);
+	function inspect(event: PointerEvent) {
+		if (!chart) return;
+		const left = (event.currentTarget as HTMLElement).getBoundingClientRect().left;
+		const x = event.clientX - left;
+		selected = chart.points.reduce(
+			(best, p, i) => (Math.abs(p.x - x) < Math.abs(chart!.points[best].x - x) ? i : best),
+			0
+		);
+	}
 </script>
 
-<div use:container.action class="chart-container">
-	{#if chart}
+<div class="trend" use:container.action>
+	{#if chart && point}
 		<ChartFrame
 			{chart}
 			chartId="domain-response-chart"
-			heading="Response trend"
-			title="HTTPS response time range across monitored domains"
-			desc="The line is a 1-day rolling average of HTTPS response time. The shaded band shows the daily range across monitored domains, capped at 1,500 ms."
+			heading="Response time"
+			title="Median successful HTTPS response time"
+			desc="Each point shows the median time for successful responses in the preceding 24 hours. Gaps indicate missing checks or no successful responses."
 			axisTitle="Milliseconds"
 		>
-			{#snippet legend()}
-				<span><i class="band"></i> Range</span>
-				<span><i class="line average"></i> 1-day average</span>
-			{/snippet}
-
-			<path class="response-band" d={chart.bandPath} />
-			<path class="response-line" d={chart.averageLinePath} />
+			{#snippet legend()}<span>24-hour median <strong>{value}</strong></span>{/snippet}
+			<path class="trend-line" d={chart.path} />
+			{#each chart.points as p}{#if p.y !== null}<circle cx={p.x} cy={p.y} r="1.7" />{/if}{/each}
+			{#if point.y !== null}<circle
+					cx={point.x}
+					cy={point.y}
+					r="5"
+					stroke="var(--color-background)"
+					stroke-width="2"
+				/>{/if}
 		</ChartFrame>
-	{/if}
+		<input
+			type="range"
+			min="0"
+			max={chart.points.length - 1}
+			value={selected ?? chart.points.length - 1}
+			aria-label="Explore response times by check"
+			aria-valuetext={`${formatDomainDateTime(point.timestamp)}: ${value}`}
+			oninput={(e) => (selected = e.currentTarget.valueAsNumber)}
+			onpointermove={inspect}
+			onpointerdown={inspect}
+			onpointerleave={(e) => {
+				if (e.pointerType === 'mouse' && !e.currentTarget.matches(':focus-visible'))
+					selected = null;
+			}}
+			onblur={() => (selected = null)}
+			style:height={`${chart.height - chart.margin.bottom - chart.margin.top}px`}
+			style:left={`${chart.margin.left}px`}
+			style:width={`${chart.width - chart.margin.left - chart.margin.right}px`}
+			style:bottom={`${chart.margin.bottom + 9}px`}
+		/>
+		<div class="note">
+			{selected === null
+				? 'Successful HTTPS requests only.'
+				: formatDomainDateTime(point.timestamp) + ' · ' + value}
+		</div>
+	{:else if container.width > 0}<p>No successful responses to chart.</p>{/if}
 </div>
 
 <style>
-	.chart-container {
-		min-height: 360px;
+	.trend {
+		--axis-size: 12px;
+		position: relative;
+		margin-bottom: var(--space-6);
+		font-size: var(--font-size-xs);
 	}
-
-	.line {
-		width: 24px;
-		height: 2px;
-		background: var(--color-text);
+	.trend :global(.chart-section) {
+		margin-bottom: 0;
 	}
-
-	.line.average {
-		height: 3px;
-	}
-
-	.band {
-		width: 24px;
-		height: 10px;
-		border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
-		background: color-mix(in srgb, var(--color-accent) 14%, transparent);
-	}
-
-	.response-band {
-		fill: color-mix(in srgb, var(--color-accent) 13%, transparent);
-		stroke: none;
-	}
-
-	.response-line {
+	.trend-line {
 		fill: none;
-		stroke: var(--color-text);
-		stroke-width: 3.5;
-		stroke-linecap: round;
+		stroke: var(--color-accent);
+		stroke-width: 2.5;
 		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+	circle {
+		fill: var(--color-accent);
+	}
+	strong {
+		color: var(--color-accent);
+		font-size: var(--font-size-lg);
+		font-variant-numeric: tabular-nums;
+	}
+	input {
+		position: absolute;
+		margin: 0;
+		width: auto;
+		opacity: 0;
+		cursor: crosshair;
+		touch-action: pan-y;
+	}
+	.trend:has(input:focus-visible) :global(svg) {
+		outline: 2px solid var(--color-text);
+	}
+	.note {
+		color: var(--color-muted);
+		position: absolute;
+		top: 100%;
+		padding-top: var(--space-1);
+		font-variant-numeric: tabular-nums;
 	}
 </style>
