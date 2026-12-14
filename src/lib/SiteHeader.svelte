@@ -52,7 +52,6 @@
 		width: var(--layout-width);
 		margin: 0 auto var(--space-5);
 		padding: var(--space-4) 0 var(--space-3);
-		border-bottom: 10px solid var(--color-accent);
 	}
 
 	.brand {
