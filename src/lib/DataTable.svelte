@@ -20,7 +20,7 @@
 		initialSortDirection?: 'asc' | 'desc';
 		onRowClick?: (row: T) => void;
 		rowClass?: (row: T) => string | undefined;
-		controls?: Snippet;
+		controls?: Snippet<[string | undefined, 'asc' | 'desc', (column: DataTableColumn<T>) => void]>;
 		row: Snippet<[T]>;
 	};
 
@@ -89,7 +89,7 @@
 
 	{#if controls}
 		<div class="controls">
-			{@render controls()}
+			{@render controls(sortKey, sortDirection, sortBy)}
 		</div>
 	{/if}
 

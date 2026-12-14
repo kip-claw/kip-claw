@@ -1,86 +1,109 @@
-import { extent, max, min } from 'd3-array';
+import { max, min } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
-import { area, line } from 'd3-shape';
+import { line } from 'd3-shape';
 import { timeFormat } from 'd3-time-format';
 import type { ChartFrameModel } from './chartShared';
-import type { HumidityReading } from './humidor';
-import { parseHumidityDate } from './humidor';
-
-type DatedReading = HumidityReading & {
-	parsedDate: Date;
-	rhValue: number;
-};
+import { parseHumidityDate, type BovedaChange, type HumidityReading } from './humidor';
+import { rollingMeans } from './rollingMeans';
+import { dateTicks, formatDay, margin, recentStart } from './statsChart';
 
 export type HumidityChartModel = ChartFrameModel & {
-	linePath: string;
-	targetBandPath: string;
+	averagePath: string;
+	points: { x: number; y: number; title: string; outside: boolean }[];
+	changes: { x: number; title: string }[];
+	targetTop: number;
+	targetHeight: number;
 	targetMin: number;
 	targetMax: number;
 };
 
 const height = 360;
-const margin = { top: 26, right: 20, bottom: 52, left: 54 };
-const formatDate = timeFormat('%b %-d');
-
-const TARGET_RH_MIN = 65;
-const TARGET_RH_MAX = 72;
+const stamp = timeFormat('%b %-d, %-I:%M %p');
+const targetMin = 65;
+const targetMax = 72;
+const hour = 3600000;
+const day = 24 * hour;
 
 export const buildHumidityChart = (
 	readings: HumidityReading[],
-	width: number
+	width: number,
+	bovedaChanges: BovedaChange[] = []
 ): HumidityChartModel => {
-	const dated: DatedReading[] = readings
+	const all = readings
 		.map((r) => ({
 			...r,
-			parsedDate: parseHumidityDate(r.date, r.time || undefined),
-			rhValue: parseFloat(r.rh)
+			date: parseHumidityDate(r.date, r.time || '00:00'),
+			rh: parseFloat(r.rh)
 		}))
-		.filter((r) => !isNaN(r.rhValue))
-		.sort((a, b) => +a.parsedDate - +b.parsedDate);
+		.filter((r) => Number.isFinite(+r.date) && Number.isFinite(r.rh))
+		.sort((a, b) => +a.date - +b.date);
 
-	const dateExtent = extent(dated, (r) => r.parsedDate);
-	const maxRh = max(dated, (r) => r.rhValue) ?? 75;
-	const minRh = min(dated, (r) => r.rhValue) ?? TARGET_RH_MIN;
-	const yMin = Math.min(TARGET_RH_MIN - 5, minRh - 2);
-	const yMax = Math.max(maxRh, TARGET_RH_MAX) + 5;
-
-	const xScale = scaleTime()
-		.domain([dateExtent[0] ?? new Date(), dateExtent[1] ?? new Date()])
+	// rollingMeans includes both endpoints. Exclude the hour exactly one day ago.
+	const averages = rollingMeans(
+		all,
+		(r) => r.date,
+		(r) => r.rh,
+		day - 1
+	);
+	const start = recentStart(all);
+	let segmentStart = 0;
+	const dated = all
+		.map((r, i) => {
+			if (i && +r.date - +all[i - 1].date > 3 * hour) segmentStart = i;
+			// Require a day's history and at least 18 hourly samples. Restart after outages.
+			const ready =
+				i - segmentStart >= 17 &&
+				+r.date - +all[segmentStart].date >= day &&
+				+r.date - +all[i - 17].date < day;
+			return { ...r, average: ready ? averages[i] : null };
+		})
+		.slice(start);
+	const first = dated[0]?.date ?? new Date(0);
+	const last = dated.at(-1)?.date ?? first;
+	const x = scaleTime()
+		.domain([first, last])
 		.range([margin.left, width - margin.right]);
-
-	const yScale = scaleLinear()
-		.domain([yMin, yMax])
+	const low = min(dated, (r) => Math.min(r.rh, r.average ?? r.rh)) ?? targetMin;
+	const high = max(dated, (r) => Math.max(r.rh, r.average ?? r.rh)) ?? targetMax;
+	const y = scaleLinear()
+		.domain([Math.min(low, targetMin) - 1, Math.max(high, targetMax) + 1])
 		.nice()
 		.range([height - margin.bottom, margin.top]);
-
-	// Target band area path
-	const bandPath =
-		area<Date>()
-			.x((d) => xScale(d))
-			.y0(() => yScale(TARGET_RH_MIN))
-			.y1(() => yScale(TARGET_RH_MAX))([
-			dateExtent[0] ?? new Date(),
-			dateExtent[1] ?? new Date()
-		]) ?? '';
 
 	return {
 		width,
 		height,
 		margin,
-		targetMin: TARGET_RH_MIN,
-		targetMax: TARGET_RH_MAX,
-		yTicks: yScale.ticks(5).map((tick) => ({
-			y: yScale(tick),
-			label: Math.round(tick).toString()
+		targetMin,
+		targetMax,
+		targetTop: y(targetMax),
+		targetHeight: y(targetMin) - y(targetMax),
+		yTicks: y.ticks(5).map((tick) => ({ y: y(tick), label: String(tick) })),
+		xTicks: dateTicks(x),
+		averagePath:
+			line<(typeof dated)[number]>()
+				.defined((r) => r.average !== null)
+				.x((r) => x(r.date))
+				.y((r) => y(r.average!))(dated) ?? '',
+		points: dated.map((r) => ({
+			x: x(r.date),
+			y: y(r.rh),
+			outside: r.rh < targetMin || r.rh > targetMax,
+			title: [
+				`${stamp(r.date)}: ${r.rh}% RH`,
+				r.average !== null && `24-hour average: ${r.average.toFixed(1)}%`,
+				r.temperatureF && `${r.temperatureF}°F`,
+				r.notes
+			]
+				.filter(Boolean)
+				.join(' · ')
 		})),
-		xTicks: xScale.ticks(4).map((tick) => ({
-			x: xScale(tick),
-			label: formatDate(tick)
-		})),
-		linePath:
-			line<DatedReading>()
-				.x((r) => xScale(r.parsedDate))
-				.y((r) => yScale(r.rhValue))(dated) ?? '',
-		targetBandPath: bandPath
+		changes: bovedaChanges
+			.map((change) => ({ ...change, date: parseHumidityDate(change.dateChanged, '00:00') }))
+			.filter(({ date }) => date >= first && date <= last)
+			.map((change) => ({
+				x: x(change.date),
+				title: `${formatDay(change.date)}: ${change.notes || 'Boveda packs changed'}`
+			}))
 	};
 };

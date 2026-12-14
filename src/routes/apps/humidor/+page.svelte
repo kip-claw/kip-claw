@@ -7,7 +7,8 @@
 	import StatGrid from '$lib/StatGrid.svelte';
 	import StatItem from '$lib/StatItem.svelte';
 	import type { PageCopy } from '$lib/copy';
-	import { getHumidorSummary } from '$lib/humidor';
+	import { onMount, untrack } from 'svelte';
+	import { getHumidorSummary, newYorkDay } from '$lib/humidor';
 	import copyData from './copy.yaml';
 	import type { PageData } from './$types';
 
@@ -22,7 +23,16 @@
 		labels: { latestRh: string; averageRh: string; cigars: string; bovedaAge: string };
 	}>;
 
-	const summary = $derived(getHumidorSummary(data.humidor));
+	let today = $state(untrack(() => data.today));
+	onMount(() => {
+		const refresh = () => {
+			today = newYorkDay();
+		};
+		refresh();
+		const timer = setInterval(refresh, 60_000);
+		return () => clearInterval(timer);
+	});
+	const summary = $derived(getHumidorSummary(data.humidor, today));
 </script>
 
 <Seo {...copy.seo} />
@@ -52,8 +62,11 @@
 	</StatGrid>
 
 	{#if summary.sortedReadings.length > 0}
-		<HumidityChart readings={data.humidor.humidityReadings} />
+		<HumidityChart
+			readings={data.humidor.humidityReadings}
+			bovedaChanges={data.humidor.bovedaChanges}
+		/>
 	{/if}
 
-	<CigarTable cigars={data.humidor.cigars} />
+	<CigarTable {today} cigars={data.humidor.cigars} />
 </ArticlePage>
