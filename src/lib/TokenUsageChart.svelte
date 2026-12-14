@@ -48,7 +48,7 @@
 	.swatch {
 		display: inline-block;
 		width: 12px;
-		height: 12px;
+		height: 10px;
 		border-radius: 2px;
 	}
 	.swatch.input,
@@ -58,9 +58,10 @@
 	}
 	.swatch.output,
 	.bar.output {
-		fill: #2b6cb0;
-		background: #2b6cb0;
+		fill: var(--series-blue);
+		background: var(--series-blue);
 	}
+	.swatch,
 	.bar {
 		opacity: 0.85;
 	}

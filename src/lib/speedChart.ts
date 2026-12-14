@@ -2,7 +2,7 @@ import { rollingMeans } from './rollingMeans';
 import { extent, max } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
 import { line } from 'd3-shape';
-import { timeFormat } from 'd3-time-format';
+import { dateTicks, margin } from './statsChart';
 import type { ChartFrameModel } from './chartShared';
 import type { SpeedTest } from './speedTests';
 import { parseSpeedTestDate } from './speedTests';
@@ -25,11 +25,9 @@ export type SpeedChartModel = ChartFrameModel & {
 const height = 360;
 
 type SpeedMetric = 'download' | 'upload';
-const margin = { top: 26, right: 20, bottom: 52, left: 54 };
 const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
 const minimumYMax = 1;
 
-const formatDate = timeFormat('%b %-d');
 const formatTimestamp = new Intl.DateTimeFormat('en-US', {
 	month: 'short',
 	day: 'numeric',
@@ -79,12 +77,9 @@ export const buildSpeedChart = (
 		margin,
 		yTicks: yScale.ticks(5).map((tick) => ({
 			y: yScale(tick),
-			label: Math.round(tick).toString()
+			label: tick.toLocaleString('en-US')
 		})),
-		xTicks: xScale.ticks(4).map((tick) => ({
-			x: xScale(tick),
-			label: formatDate(tick)
-		})),
+		xTicks: dateTicks(xScale),
 		points: datedTests.map((test) => ({
 			x: xScale(test.date),
 			y: yScale(getMbps(test, metric)),

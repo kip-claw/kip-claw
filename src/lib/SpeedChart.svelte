@@ -57,20 +57,20 @@
 	}
 
 	.line {
-		width: 24px;
+		width: 20px;
 		height: 2px;
 		background: var(--color-text);
 	}
 
 	.test-dot {
 		fill: var(--color-accent);
-		fill-opacity: 0.35;
+		opacity: 0.35;
 	}
 
 	.average-line {
 		fill: none;
 		stroke: var(--color-text);
-		stroke-width: 4;
+		stroke-width: 2.5;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}

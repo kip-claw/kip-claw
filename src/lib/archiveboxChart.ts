@@ -1,7 +1,7 @@
 import { extent, max } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
 import { line } from 'd3-shape';
-import { timeFormat } from 'd3-time-format';
+import { dateTicks, margin } from './statsChart';
 import type { ChartFrameModel } from './chartShared';
 import type { ArchiveBoxDay } from './archiveboxStats';
 
@@ -9,8 +9,6 @@ export type ArchiveBoxChartModel = ChartFrameModel & {
 	path: string;
 };
 const height = 360;
-const margin = { top: 26, right: 20, bottom: 52, left: 54 };
-const formatDate = timeFormat('%b %-d');
 
 export const buildArchiveBoxChart = (
 	rows: ArchiveBoxDay[],
@@ -32,8 +30,11 @@ export const buildArchiveBoxChart = (
 		width,
 		height,
 		margin,
-		yTicks: y.ticks(5).map((value) => ({ y: y(value), label: Math.round(value).toLocaleString() })),
-		xTicks: x.ticks(4).map((value) => ({ x: x(value), label: formatDate(value) })),
+		yTicks: y
+			.ticks(5)
+			.filter(Number.isInteger)
+			.map((value) => ({ y: y(value), label: value.toLocaleString('en-US') })),
+		xTicks: dateTicks(x),
 		path:
 			line<(typeof dated)[number]>()
 				.x((row) => x(row.date))

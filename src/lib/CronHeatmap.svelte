@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { formatDay } from './statsChart';
 	import type { CronHeatmapRow } from './cronJobs';
 
 	type Props = {
@@ -8,13 +9,7 @@
 
 	let { rows, dates }: Props = $props();
 
-	const formatDate = (d: string) => {
-		const [, month, day] = d.split('-');
-		return `${parseInt(month)}/${parseInt(day)}`;
-	};
-
-	// Show a subset of date labels to avoid crowding
-	const labelInterval = $derived(Math.max(1, Math.ceil(dates.length / 7)));
+	const formatDate = (date: string) => formatDay(new Date(date + 'T00:00:00'));
 </script>
 
 <section class="heatmap-section" aria-labelledby="cron-heatmap-heading">
@@ -30,7 +25,7 @@
 				<div class="job-name-col"></div>
 				<div class="dates-row" aria-hidden="true">
 					{#each dates as date, i}
-						<span class="date-label" class:visible={i % labelInterval === 0}>
+						<span class="date-label" class:visible={i % 7 === 0}>
 							{formatDate(date)}
 						</span>
 					{/each}
@@ -60,6 +55,8 @@
 	}
 
 	h3 {
+		font-size: var(--font-size-xl);
+		line-height: var(--line-height-snug);
 		margin: 0 0 var(--space-3);
 	}
 
@@ -72,7 +69,6 @@
 		--job-col: 180px;
 		--cell-size: 18px;
 		--row-gap: 3px;
-		min-width: 600px;
 	}
 
 	.heatmap-header,
@@ -102,12 +98,20 @@
 
 	.date-label {
 		text-align: center;
-		font-size: 10px;
+		font-size: 12px;
+		white-space: nowrap;
+		justify-self: center;
+		font-variant-numeric: tabular-nums;
 		color: var(--color-muted);
 		visibility: hidden;
-		min-width: 0;
 	}
 
+	.date-label:first-child {
+		justify-self: start;
+	}
+	.date-label:nth-last-child(-n + 3) {
+		justify-self: end;
+	}
 	.date-label.visible {
 		visibility: visible;
 	}
@@ -132,7 +136,7 @@
 	}
 
 	.cell[data-status='ok'] {
-		background: #28a745;
+		background: var(--color-accent-secondary);
 	}
 
 	.cell[data-status='error'] {
@@ -155,7 +159,7 @@
 	.legend span {
 		display: flex;
 		align-items: center;
-		gap: 4px;
+		gap: var(--space-2);
 	}
 
 	.dot-legend {
@@ -166,7 +170,7 @@
 	}
 
 	.dot-legend[data-status='ok'] {
-		background: #28a745;
+		background: var(--color-accent-secondary);
 	}
 
 	.dot-legend[data-status='error'] {
@@ -177,10 +181,26 @@
 		background: var(--color-line);
 	}
 
+	@media (max-width: 480px) {
+		.date-label.visible:nth-child(even) {
+			visibility: hidden;
+		}
+		.job-name {
+			white-space: normal;
+			overflow-wrap: anywhere;
+			font-size: 12px;
+		}
+		.heatmap-row {
+			align-items: stretch;
+		}
+		.cells-row {
+			align-self: center;
+		}
+	}
 	@media (max-width: 600px) {
 		.heatmap-grid {
 			--cell-size: 10px;
-			min-width: 450px;
+			--job-col: 36%;
 		}
 	}
 </style>

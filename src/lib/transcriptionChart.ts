@@ -1,7 +1,7 @@
 import { extent } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
 import { line } from 'd3-shape';
-import { timeFormat } from 'd3-time-format';
+import { dateTicks, margin } from './statsChart';
 import type { ChartFrameModel } from './chartShared';
 import { parseTranscriptionDate, type TranscriptionRequest } from './transcriptionDiagnostics';
 
@@ -14,8 +14,6 @@ export type TranscriptionChartModel = ChartFrameModel & {
 };
 
 const height = 360;
-const margin = { top: 26, right: 20, bottom: 52, left: 54 };
-const formatDate = timeFormat('%b %-d');
 const formatTimestamp = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
 const percentile = (values: number[], p: number) => {
 	return values[Math.min(values.length - 1, Math.floor((values.length - 1) * p))] ?? 0;
@@ -68,8 +66,8 @@ export const buildTranscriptionChart = (
 		width,
 		height,
 		margin,
-		yTicks: yScale.ticks(5).map((tick) => ({ y: yScale(tick), label: `${tick.toFixed(2)}×` })),
-		xTicks: xScale.ticks(4).map((tick) => ({ x: xScale(tick), label: formatDate(tick) })),
+		yTicks: yScale.ticks(5).map((tick) => ({ y: yScale(tick), label: `${tick}×` })),
+		xTicks: dateTicks(xScale),
 		medianPath: buildPath((row) => row.median),
 		p95Path: buildPath((row) => row.p95),
 		points: daily.map((row) => ({

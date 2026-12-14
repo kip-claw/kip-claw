@@ -25,7 +25,7 @@
 		>
 			{#snippet legend()}
 				<span><i class="line median"></i> Daily median</span>
-				<span><i class="line p95"></i> Daily p95</span>
+				<span><i class="line p95"></i> 95th percentile</span>
 			{/snippet}
 			<path class="p95-line" d={chart.p95Path} />
 			<path class="median-line" d={chart.medianPath} />
@@ -42,7 +42,7 @@
 	}
 	.line {
 		display: inline-block;
-		width: 14px;
+		width: 20px;
 		height: 0;
 		border-top: 2px solid;
 	}
@@ -53,13 +53,13 @@
 	}
 	.line.p95,
 	.p95-line {
-		border-color: #2b6cb0;
-		stroke: #2b6cb0;
+		border-color: var(--series-blue);
+		stroke: var(--series-blue);
 	}
 	.median-line,
 	.p95-line {
 		fill: none;
-		stroke-width: 1.75;
+		stroke-width: 2;
 	}
 	circle {
 		fill: var(--color-accent);

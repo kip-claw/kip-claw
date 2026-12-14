@@ -127,7 +127,8 @@
 	.axis-label,
 	.axis-title {
 		fill: var(--color-muted);
-		font-size: 11px;
+		font-size: var(--axis-size, 11px);
+		font-variant-numeric: tabular-nums;
 	}
 
 	.y-label {

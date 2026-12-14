@@ -29,18 +29,16 @@
 			{#snippet legend()}
 				<span><i class="line cpu"></i> CPU</span>
 				<span><i class="line gpu"></i> GPU</span>
-				<span><i class="line threshold"></i> 80°C throttle</span>
+				<span><i class="line threshold"></i> {chart.threshold.label}</span>
 			{/snippet}
 
-			{#snippet background()}
-				<line
-					class="threshold-line"
-					x1={chart.margin.left}
-					x2={chart.width - chart.margin.right}
-					y1={chart.threshold.y}
-					y2={chart.threshold.y}
-				/>
-			{/snippet}
+			<line
+				class="threshold-line"
+				x1={chart.margin.left}
+				x2={chart.width - chart.margin.right}
+				y1={chart.threshold.y}
+				y2={chart.threshold.y}
+			/>
 
 			<path class="gpu-line" d={chart.gpuPath} />
 			<path class="cpu-line" d={chart.cpuPath} />
@@ -55,7 +53,7 @@
 
 	.line {
 		display: inline-block;
-		width: 14px;
+		width: 20px;
 		height: 0;
 		border-top-width: 2px;
 		border-top-style: solid;
@@ -66,28 +64,28 @@
 	}
 
 	.line.gpu {
-		border-top-color: #2b6cb0;
+		border-top-color: var(--series-blue);
 	}
 
 	.line.threshold {
 		border-top-style: dashed;
-		border-top-color: #d97706;
+		border-top-color: var(--threshold);
 	}
 
 	.cpu-line {
 		fill: none;
 		stroke: var(--color-accent);
-		stroke-width: 1.75;
+		stroke-width: 2;
 	}
 
 	.gpu-line {
 		fill: none;
-		stroke: #2b6cb0;
-		stroke-width: 1.75;
+		stroke: var(--series-blue);
+		stroke-width: 2;
 	}
 
 	.threshold-line {
-		stroke: #d97706;
+		stroke: var(--threshold);
 		stroke-width: 1.3;
 		stroke-dasharray: 5 4;
 	}

@@ -37,7 +37,7 @@
 
 	.swatch {
 		display: inline-block;
-		width: 14px;
+		width: 12px;
 		height: 10px;
 	}
 
@@ -45,13 +45,13 @@
 	.used-area {
 		background: var(--color-accent);
 		fill: var(--color-accent);
-		fill-opacity: 0.82;
+		opacity: 0.82;
 	}
 
 	.swatch.free,
 	.free-area {
 		background: var(--color-line);
 		fill: var(--color-line);
-		fill-opacity: 0.7;
+		opacity: 0.7;
 	}
 </style>

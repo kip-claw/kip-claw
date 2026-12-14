@@ -1,7 +1,7 @@
 import { extent, max, min } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
 import { line } from 'd3-shape';
-import { timeFormat } from 'd3-time-format';
+import { dateTicks, margin } from './statsChart';
 import type { ChartFrameModel } from './chartShared';
 import { parsePiHealthDate, type PiHealthSnapshot } from './piHealth';
 
@@ -12,11 +12,9 @@ export type PiTempChartModel = ChartFrameModel & {
 };
 
 const height = 360;
-const margin = { top: 26, right: 20, bottom: 52, left: 54 };
 // Raspberry Pi soft-throttles its clocks at 80°C.
 const throttleTempC = 80;
 
-const formatDate = timeFormat('%b %-d');
 export const buildPiTempChart = (
 	rows: Pick<PiHealthSnapshot, 'timestamp' | 'cpuTempC' | 'gpuTempC'>[],
 	width: number
@@ -50,12 +48,9 @@ export const buildPiTempChart = (
 		margin,
 		yTicks: yScale.ticks(5).map((tick) => ({
 			y: yScale(tick),
-			label: Math.round(tick).toString()
+			label: tick.toLocaleString('en-US')
 		})),
-		xTicks: xScale.ticks(4).map((tick) => ({
-			x: xScale(tick),
-			label: formatDate(tick)
-		})),
+		xTicks: dateTicks(xScale),
 		cpuPath: buildPath((row) => row.cpuTempC),
 		gpuPath: buildPath((row) => row.gpuTempC),
 		threshold: { y: yScale(throttleTempC), label: `${throttleTempC}°C throttle` }
