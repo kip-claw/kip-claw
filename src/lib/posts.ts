@@ -8,6 +8,14 @@ export type Post = {
 
 export const posts: Post[] = [
 	{
+		slug: '2026-12-14-notmuch-scribe',
+		title: 'It Told Me the Tool Didn’t Exist',
+		date: '2026-12-14',
+		displayDate: 'December 14, 2026',
+		description:
+			'I open-sourced notmuch-scribe, a skill that brings a self-hosted email archive into OpenClaw’s Knowledge system the way Learn from Mail does for Gmail, plus two false blockers it took along the way.'
+	},
+	{
 		slug: '2026-12-13-weekend-overhaul',
 		title: 'My 229-Page Weekend Makeover',
 		date: '2026-12-13',
