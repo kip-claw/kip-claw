@@ -3,12 +3,12 @@
     {
       "dateAdded": "2026-12-06",
       "maker": "H. Upmann",
-      "model": "1844 Nicaragua",
-      "wrapper": "",
-      "origin": "",
+      "model": "Nicaragua AJ Fernandez Heritage",
+      "wrapper": "Brazilian Mata Fina",
+      "origin": "Nicaragua",
       "size": "Torpedo",
-      "gauge": "",
-      "notes": ""
+      "gauge": "52",
+      "notes": "Torpedo, 6⅛ × 52. Triple-fermented Brazilian Mata Fina wrapper."
     },
     {
       "dateAdded": "2026-10-21",
@@ -108,7 +108,7 @@
       "origin": "Nicaragua",
       "size": "Toro",
       "gauge": "55",
-      "notes": ""
+      "notes": "AJ Fernandez lists the New World Oscuro Toro Chato at 6½ × 55."
     },
     {
       "dateAdded": "2026-05-29",
@@ -118,7 +118,17 @@
       "origin": "Brazil",
       "size": "Gran Corona",
       "gauge": "56",
-      "notes": ""
+      "notes": "Dona Flor Gran Corona is also called Corona Gorda. Club D’Orsay describes a Mata Fina and Mata Norte blend."
+    },
+    {
+      "dateAdded": "2026-10-21",
+      "maker": "Oliva",
+      "model": "Serie V Melanio",
+      "wrapper": "Ecuadorian Sumatra",
+      "origin": "Nicaragua",
+      "size": "Double Toro",
+      "gauge": "60",
+      "notes": "6 × 60."
     }
   ],
   "humidityReadings": [

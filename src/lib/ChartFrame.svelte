@@ -9,7 +9,7 @@
 		title: string;
 		desc: string;
 		axisTitle: string;
-		legend: Snippet;
+		legend?: Snippet;
 		background?: Snippet;
 		children: Snippet;
 	};
@@ -23,9 +23,11 @@
 		<div>
 			<h3 id={`${chartId}-heading`}>{heading}</h3>
 		</div>
-		<div class="legend" aria-label="Chart legend">
-			{@render legend()}
-		</div>
+		{#if legend}
+			<div class="legend" aria-label="Chart legend">
+				{@render legend()}
+			</div>
+		{/if}
 	</div>
 
 	<div class="chart-frame">

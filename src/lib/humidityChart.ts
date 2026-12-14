@@ -5,19 +5,21 @@ import { timeFormat } from 'd3-time-format';
 import type { ChartFrameModel } from './chartShared';
 import { parseHumidityDate, type BovedaChange, type HumidityReading } from './humidor';
 import { rollingMeans } from './rollingMeans';
-import { dateTicks, formatDay, margin, recentStart } from './statsChart';
+import { dateTicks, formatDay, margin as baseMargin, recentStart } from './statsChart';
 
 export type HumidityChartModel = ChartFrameModel & {
 	averagePath: string;
-	points: { x: number; y: number; title: string; outside: boolean }[];
-	changes: { x: number; title: string }[];
+	bridgePath: string;
+	points: { x: number; y: number; title: string; label: string }[];
+	changes: { x: number; title: string; label: string }[];
 	targetTop: number;
 	targetHeight: number;
 	targetMin: number;
 	targetMax: number;
 };
 
-const height = 360;
+const margin = { ...baseMargin, left: 38, right: 58 };
+const height = 320;
 const stamp = timeFormat('%b %-d, %-I:%M %p');
 const targetMin = 65;
 const targetMax = 72;
@@ -46,30 +48,33 @@ export const buildHumidityChart = (
 		day - 1
 	);
 	const start = recentStart(all);
-	let segmentStart = 0;
-	const dated = all
-		.map((r, i) => {
-			if (i && +r.date - +all[i - 1].date > 3 * hour) segmentStart = i;
-			// Require a day's history and at least 18 hourly samples. Restart after outages.
-			const ready =
-				i - segmentStart >= 17 &&
-				+r.date - +all[segmentStart].date >= day &&
-				+r.date - +all[i - 17].date < day;
-			return { ...r, average: ready ? averages[i] : null };
-		})
-		.slice(start);
+	// Use available readings without restarting the window after a missed hour.
+	const dated = all.map((r, i) => ({ ...r, average: averages[i] })).slice(start);
 	const first = dated[0]?.date ?? new Date(0);
 	const last = dated.at(-1)?.date ?? first;
 	const x = scaleTime()
 		.domain([first, last])
 		.range([margin.left, width - margin.right]);
-	const low = min(dated, (r) => Math.min(r.rh, r.average ?? r.rh)) ?? targetMin;
-	const high = max(dated, (r) => Math.max(r.rh, r.average ?? r.rh)) ?? targetMax;
+	const low = min(dated, (r) => r.average) ?? targetMin;
+	const high = max(dated, (r) => r.average) ?? targetMax;
 	const y = scaleLinear()
 		.domain([Math.min(low, targetMin) - 1, Math.max(high, targetMax) + 1])
 		.nice()
 		.range([height - margin.bottom, margin.top]);
 
+	const trend = line<(typeof dated)[number]>()
+		.x((r) => x(r.date))
+		.y((r) => y(r.average));
+	const segments: string[] = [];
+	const bridges: string[] = [];
+	let from = 0;
+	for (let i = 1; i < dated.length; i++) {
+		if (+dated[i].date - +dated[i - 1].date < day) continue;
+		segments.push(trend(dated.slice(from, i)) ?? '');
+		bridges.push(trend([dated[i - 1], dated[i]]) ?? '');
+		from = i;
+	}
+	segments.push(trend(dated.slice(from)) ?? '');
 	return {
 		width,
 		height,
@@ -78,20 +83,17 @@ export const buildHumidityChart = (
 		targetMax,
 		targetTop: y(targetMax),
 		targetHeight: y(targetMin) - y(targetMax),
-		yTicks: y.ticks(5).map((tick) => ({ y: y(tick), label: String(tick) })),
+		yTicks: y.ticks(3).map((tick) => ({ y: y(tick), label: String(tick) })),
 		xTicks: dateTicks(x),
-		averagePath:
-			line<(typeof dated)[number]>()
-				.defined((r) => r.average !== null)
-				.x((r) => x(r.date))
-				.y((r) => y(r.average!))(dated) ?? '',
+		averagePath: segments.join(''),
+		bridgePath: bridges.join(''),
 		points: dated.map((r) => ({
 			x: x(r.date),
-			y: y(r.rh),
-			outside: r.rh < targetMin || r.rh > targetMax,
+			y: y(r.average),
+			label: `${+r.average.toFixed(1)}%`,
 			title: [
 				`${stamp(r.date)}: ${r.rh}% RH`,
-				r.average !== null && `24-hour average: ${r.average.toFixed(1)}%`,
+				`24-hour average: ${r.average.toFixed(1)}%`,
 				r.temperatureF && `${r.temperatureF}°F`,
 				r.notes
 			]
@@ -103,6 +105,7 @@ export const buildHumidityChart = (
 			.filter(({ date }) => date >= first && date <= last)
 			.map((change) => ({
 				x: x(change.date),
+				label: formatDay(change.date),
 				title: `${formatDay(change.date)}: ${change.notes || 'Boveda packs changed'}`
 			}))
 	};
