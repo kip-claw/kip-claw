@@ -17,7 +17,6 @@
 				fetchpriority="high"
 			/></picture
 		>
-		<label><input type="checkbox" aria-label="Pause lobster animation" /></label>
 		<div class="parts" aria-hidden="true">
 			<i class="left"></i><i class="right"></i><i class="jaw"></i><i class="wheel"></i>
 		</div>
@@ -84,48 +83,7 @@
 		width: 100%;
 		height: auto;
 	}
-	label {
-		display: none;
-	}
 	@media (prefers-reduced-motion: no-preference) {
-		label {
-			display: grid;
-			place-items: center;
-			position: absolute;
-			right: 0;
-			bottom: 0;
-			width: 40px;
-			height: 40px;
-			cursor: pointer;
-			color: var(--color-muted);
-			transform: translate(25%, 25%);
-		}
-		input {
-			position: absolute;
-			opacity: 0;
-		}
-		label::before {
-			content: '';
-			width: 4px;
-			height: 12px;
-			border-inline: 3px solid currentColor;
-			box-sizing: content-box;
-		}
-		label:has(:checked)::before {
-			width: 0;
-			height: 0;
-			border: 7px solid transparent;
-			border-left: 11px solid currentColor;
-			border-right: 0;
-		}
-		label:hover,
-		label:focus-within {
-			color: var(--color-accent);
-		}
-		label:focus-within {
-			outline: 2px solid currentColor;
-			border-radius: 50%;
-		}
 		.parts {
 			pointer-events: none;
 		}
@@ -133,9 +91,6 @@
 			position: absolute;
 			inset: 0;
 			background-size: 100% 100%;
-		}
-		label:has(:checked) + .parts i {
-			animation-play-state: paused;
 		}
 		.left {
 			background-image: url(/images/clockwork-left.webp);
