@@ -29,11 +29,10 @@
 	}
 	h1 {
 		margin: 0;
-		font:
-			normal 700 min(5.15vw, 68px)/1.06 Georgia,
-			'Times New Roman',
-			serif;
-		letter-spacing: -0.055em;
+		font-size: min(5vw, 62px);
+		font-weight: var(--font-weight-bold);
+		line-height: var(--line-height-display);
+		letter-spacing: -0.045em;
 		text-wrap: balance;
 	}
 	span {
@@ -59,6 +58,7 @@
 		}
 		h1 {
 			font-size: min(10.6vw, 58px);
+			line-height: var(--line-height-snug);
 		}
 		span:first-child {
 			display: block;
