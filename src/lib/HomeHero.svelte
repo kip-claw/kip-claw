@@ -62,7 +62,6 @@
 		}
 		span:first-child {
 			display: block;
-			font-size: 1.25em;
 		}
 		p {
 			font-size: clamp(13px, 4vw, 18px);
