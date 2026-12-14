@@ -18,7 +18,7 @@
 	{
 		"slug": "cigar-humidor",
 		"title": "Cigar Humidor",
-		"description": "Track cigar inventory and analyze hourly humidor readings from Home Assistant.",
+		"description": "Track cigar additions, aging, smoked cigars and Boveda changes; analyze hourly humidity and validate the website feed.",
 		"tag": "",
 		"path": "cigar-humidor/SKILL.md",
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/cigar-humidor/SKILL.md"
