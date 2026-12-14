@@ -3446,5 +3446,13 @@
     "pingMs": 14.9,
     "server": "New York NY",
     "provider": "Surfshark Ltd"
+  },
+  {
+    "timestamp": "2026-12-13 21:00:14",
+    "downloadMbps": 92.0,
+    "uploadMbps": 21.61,
+    "pingMs": 15.3,
+    "server": "New York NY",
+    "provider": "Tata Communications"
   }
 ]
