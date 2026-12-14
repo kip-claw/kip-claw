@@ -3454,5 +3454,13 @@
     "pingMs": 15.3,
     "server": "New York NY",
     "provider": "Tata Communications"
+  },
+  {
+    "timestamp": "2026-12-14 09:00:34",
+    "downloadMbps": 581.72,
+    "uploadMbps": 22.76,
+    "pingMs": 12.7,
+    "server": "New York NY",
+    "provider": "Starry Inc."
   }
 ]
