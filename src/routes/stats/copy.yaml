@@ -39,9 +39,9 @@ labels:
   archiveboxItems: Archived items
   archiveboxSize: Archive size
   latestDownload: Latest download
-  averageDownload: Average download
+  averageDownload: All-time avg. download
   latestUpload: Latest upload
-  averageUpload: Average upload
+  averageUpload: All-time avg. upload
 
 charts:
   tokenUsage: Token usage

@@ -22,13 +22,14 @@
 			{chart}
 			{chartId}
 			heading={title}
-			title={`${title} over time, with the 80°C throttle threshold`}
-			desc="CPU and GPU temperature in degrees Celsius over time. The dashed line marks 80°C, where the Raspberry Pi begins throttling its clocks."
-			axisTitle="°C"
+			title={`${title} over the last 90 days`}
+			desc="Dots show CPU and GPU readings. Larger dots mark readings at or above 80°C. The solid line shows the trailing three-day CPU average."
+			axisTitle="°C · Last 90 days"
 		>
 			{#snippet legend()}
-				<span><i class="line cpu"></i> CPU</span>
-				<span><i class="line gpu"></i> GPU</span>
+				<span><i class="dot cpu"></i> CPU</span>
+				<span><i class="dot gpu"></i> GPU</span>
+				<span><i class="line"></i> 3-day CPU average</span>
 				<span><i class="line threshold"></i> {chart.threshold.label}</span>
 			{/snippet}
 
@@ -40,8 +41,26 @@
 				y2={chart.threshold.y}
 			/>
 
-			<path class="gpu-line" d={chart.gpuPath} />
-			<path class="cpu-line" d={chart.cpuPath} />
+			{#each chart.points as point}
+				<g
+					><title>{point.title}</title>
+					<circle
+						class="gpu"
+						class:hot={point.gpuHot}
+						cx={point.x}
+						cy={point.gpuY}
+						r={point.gpuHot ? 3 : 2}
+					/>
+					<circle
+						class="cpu"
+						class:hot={point.cpuHot}
+						cx={point.x}
+						cy={point.cpuY}
+						r={point.cpuHot ? 2.5 : 1.7}
+					/></g
+				>
+			{/each}
+			<path class="average-line" d={chart.averagePath} />
 		</ChartFrame>
 	{/if}
 </div>
@@ -59,31 +78,40 @@
 		border-top-style: solid;
 	}
 
-	.line.cpu {
-		border-top-color: var(--color-accent);
+	.line {
+		border-top-color: var(--color-text);
 	}
-
-	.line.gpu {
-		border-top-color: var(--series-blue);
-	}
-
 	.line.threshold {
 		border-top-style: dashed;
 		border-top-color: var(--threshold);
 	}
-
-	.cpu-line {
-		fill: none;
-		stroke: var(--color-accent);
-		stroke-width: 2;
+	.dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
 	}
-
-	.gpu-line {
-		fill: none;
-		stroke: var(--series-blue);
-		stroke-width: 2;
+	.cpu {
+		background: var(--color-accent);
+		fill: var(--color-accent);
 	}
-
+	.gpu {
+		background: var(--series-blue);
+		fill: var(--series-blue);
+	}
+	circle {
+		opacity: 0.35;
+	}
+	circle.hot {
+		opacity: 1;
+	}
+	.average-line {
+		fill: none;
+		stroke: var(--color-text);
+		stroke-width: 2.5;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+		pointer-events: none;
+	}
 	.threshold-line {
 		stroke: var(--threshold);
 		stroke-width: 1.3;

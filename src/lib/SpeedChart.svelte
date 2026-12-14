@@ -25,8 +25,8 @@
 			{chartId}
 			heading={title}
 			title={`${title} results and 7-day rolling average`}
-			desc="Every speed test is plotted as a dot in megabits per second. The line shows the 7-day rolling average."
-			axisTitle="Mbps"
+			desc="Each test in the last 90 days is plotted as a dot in megabits per second. The line shows the 7-day rolling average."
+			axisTitle="Mbps · Last 90 days"
 		>
 			{#snippet legend()}
 				<span><i class="dot"></i> Test</span>

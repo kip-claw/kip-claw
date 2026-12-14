@@ -1,3 +1,4 @@
+import { timeDay } from 'd3-time';
 import { extent } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
 import { line } from 'd3-shape';
@@ -10,7 +11,7 @@ type DailyPoint = { date: Date; median: number; p95: number; count: number };
 export type TranscriptionChartModel = ChartFrameModel & {
 	medianPath: string;
 	p95Path: string;
-	points: Array<{ x: number; y: number; title: string }>;
+	points: Array<{ x: number; y: number; p95Y: number; title: string }>;
 };
 
 const height = 360;
@@ -24,10 +25,10 @@ export const groupTranscriptions = (rows: TranscriptionRequest[]): DailyPoint[] 
 		.filter((row) => row.outcome === 'success' && row.realTimeFactor > 0)
 		.map((row) => ({ ...row, date: parseTranscriptionDate(row.timestamp) }))
 		.filter((row) => Number.isFinite(+row.date));
-	const groups = new Map<string, { date: Date; values: number[] }>();
+	const groups = new Map<number, { date: Date; values: number[] }>();
 	for (const row of datedRows) {
-		const key = row.date.toISOString().slice(0, 10);
-		const group = groups.get(key) ?? { date: row.date, values: [] };
+		const key = +timeDay.floor(row.date);
+		const group = groups.get(key) ?? { date: new Date(key), values: [] };
 		group.values.push(row.realTimeFactor);
 		groups.set(key, group);
 	}
@@ -57,10 +58,22 @@ export const buildTranscriptionChart = (
 		.domain([0, maximum * 1.15])
 		.nice()
 		.range([height - margin.bottom, margin.top]);
+	// Only join consecutive days. Isolated measurements still get dots.
+	const runs: DailyPoint[][] = [];
+	for (const row of daily) {
+		const run = runs.at(-1);
+		if (!run || timeDay.count(run[run.length - 1].date, row.date) > 1) runs.push([row]);
+		else run.push(row);
+	}
 	const buildPath = (accessor: (row: DailyPoint) => number) =>
-		line<DailyPoint>()
-			.x((row) => xScale(row.date))
-			.y((row) => yScale(accessor(row)))(daily) ?? '';
+		runs
+			.map(
+				(run) =>
+					line<DailyPoint>()
+						.x((row) => xScale(row.date))
+						.y((row) => yScale(accessor(row)))(run) ?? ''
+			)
+			.join('');
 
 	return {
 		width,
@@ -73,6 +86,7 @@ export const buildTranscriptionChart = (
 		points: daily.map((row) => ({
 			x: xScale(row.date),
 			y: yScale(row.median),
+			p95Y: yScale(row.p95),
 			title: `${formatTimestamp.format(row.date)}: median ${row.median.toFixed(2)}×, p95 ${row.p95.toFixed(2)}× (${row.count} request${row.count === 1 ? '' : 's'})`
 		}))
 	};

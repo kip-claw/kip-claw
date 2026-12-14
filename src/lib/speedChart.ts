@@ -2,7 +2,7 @@ import { rollingMeans } from './rollingMeans';
 import { extent, max } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
 import { line } from 'd3-shape';
-import { dateTicks, margin } from './statsChart';
+import { dateTicks, margin, recentStart } from './statsChart';
 import type { ChartFrameModel } from './chartShared';
 import type { SpeedTest } from './speedTests';
 import { parseSpeedTestDate } from './speedTests';
@@ -53,14 +53,18 @@ export const prepareSpeedSeries = (tests: SpeedTest[], metric: SpeedMetric) => {
 		date,
 		average: +date - +datedTests[0].date < sevenDaysMs ? null : averages[i]
 	}));
-	return { datedTests, averagePoints, metric };
+	const start = recentStart(datedTests);
+	return { datedTests: datedTests.slice(start), averagePoints: averagePoints.slice(start), metric };
 };
 export const buildSpeedChart = (
 	{ datedTests, averagePoints, metric }: ReturnType<typeof prepareSpeedSeries>,
 	width: number
 ): SpeedChartModel => {
 	const dateExtent = extent(datedTests, (test) => test.date);
-	const maxMbps = max(datedTests, (test) => getMbps(test, metric)) ?? 0;
+	const maxMbps = Math.max(
+		max(datedTests, (test) => getMbps(test, metric)) ?? 0,
+		max(averagePoints, (p) => p.average ?? 0) ?? 0
+	);
 	const yMax = Math.max(maxMbps, minimumYMax) * 1.25; // Add padding to the top of the chart
 
 	const xScale = scaleTime()

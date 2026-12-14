@@ -34,3 +34,11 @@ export function dateTicks(scale: ScaleTime<number, number>) {
 					: month(date)
 		}));
 }
+
+// Anchor to the latest observation, not the viewer's clock. Keep prior samples for rolling means.
+export function recentStart(rows: { date: Date }[]) {
+	const latest = rows.at(-1)?.date;
+	if (!latest) return 0;
+	const cutoff = timeDay.offset(timeDay.floor(latest), -89);
+	return rows.findIndex((row) => row.date >= cutoff);
+}

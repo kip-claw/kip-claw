@@ -1,6 +1,6 @@
 import { extent, max } from 'd3-array';
 import { scaleLinear, scaleTime } from 'd3-scale';
-import { line } from 'd3-shape';
+import { curveStepAfter, line } from 'd3-shape';
 import { dateTicks, margin } from './statsChart';
 import type { ChartFrameModel } from './chartShared';
 import type { ArchiveBoxDay } from './archiveboxStats';
@@ -37,6 +37,7 @@ export const buildArchiveBoxChart = (
 		xTicks: dateTicks(x),
 		path:
 			line<(typeof dated)[number]>()
+				.curve(curveStepAfter)
 				.x((row) => x(row.date))
 				.y((row) => y(row.items))(dated) ?? ''
 	};

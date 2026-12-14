@@ -20,7 +20,7 @@
 			{chartId}
 			heading={title}
 			title={`${title} over time`}
-			desc="Daily median and p95 real-time factor for successful voice transcriptions. A value of 0.10× means one minute of audio took six seconds to transcribe."
+			desc="Daily median and p95 real-time factor for successful voice transcriptions. Gaps mark days without successful measurements. A value of 0.10× means one minute of audio took six seconds to transcribe."
 			axisTitle="Real-time factor"
 		>
 			{#snippet legend()}
@@ -30,6 +30,8 @@
 			<path class="p95-line" d={chart.p95Path} />
 			<path class="median-line" d={chart.medianPath} />
 			{#each chart.points as point}
+				<circle class="high" cx={point.x} cy={point.p95Y} r="3"><title>{point.title}</title></circle
+				>
 				<circle cx={point.x} cy={point.y} r="2.5"><title>{point.title}</title></circle>
 			{/each}
 		</ChartFrame>
@@ -63,6 +65,9 @@
 	}
 	circle {
 		fill: var(--color-accent);
-		opacity: 0.55;
+		opacity: 0.8;
+	}
+	circle.high {
+		fill: var(--series-blue);
 	}
 </style>
