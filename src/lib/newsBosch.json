@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-14",
+		"displayDate": "December 14, 2026",
+		"image": "/images/news-bosch/2026/12/14.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-14T10:05:13.069889Z",
+		"sourceRetrievedAt": "2026-12-14T10:00:44.050038Z",
+		"themes": [
+			{
+				"name": "Procession Toward the Summit",
+				"interpretation": "The south Florida G20 gathering places international diplomacy at the head of a procession repeatedly interrupted by crises elsewhere.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Beyond the Winner's Circle",
+				"interpretation": "A rejection of zero-sum Israeli-Palestinian relations offers a cooperative path while violence following a protest underscores competing political currents.",
+				"storyRanks": [2, 7]
+			},
+			{
+				"name": "The Interrupted Digital Relay",
+				"interpretation": "Recovering social platforms and hundreds of disrupted Indian flights reveal how technical failures interrupt both communication and physical movement.",
+				"storyRanks": [3, 4]
+			},
+			{
+				"name": "Ground Beneath the Procession",
+				"interpretation": "China's deadly earthquake and Ukrainian farmers' looming difficulties expose the fragile foundations of shelter and livelihood.",
+				"storyRanks": [5, 9]
+			},
+			{
+				"name": "Pressure Through Hidden Chambers",
+				"interpretation": "Europe's agreement on another Russia sanctions package accompanies a UK allegation of Russian responsibility for an energy cyberattack, pairing visible pressure with suspected covert disruption.",
+				"storyRanks": [6, 10]
+			},
+			{
+				"name": "The Unstoppered Trade Countercurrent",
+				"interpretation": "The release of around a million litres of Scotch whisky after an India tariff dispute turns a trade barrier into a sudden commercial flow.",
+				"storyRanks": [8]
+			}
+		],
+		"stories": [
+			{
+				"title": "Trump gathers world leaders in south Florida for G20 summit",
+				"url": "https://reuters.com/world/us/trump-gathers-world-leaders-south-florida-g20-summit-2026-12-14/"
+			},
+			{
+				"title": "Israel's new foreign minister says relations with the Palestinians not a 'zero-sum game'",
+				"url": "https://reuters.com/world/middle-east/israels-new-foreign-minister-says-relations-with-palestinians-not-zero-sum-game-2026-12-13/"
+			},
+			{
+				"title": "Meta's Instagram, Facebook, WhatsApp recover after outage hits thousands of users",
+				"url": "https://reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/"
+			},
+			{
+				"title": "Microsoft outage hits India's IndiGo, disrupting hundreds of flights",
+				"url": "https://reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/"
+			},
+			{
+				"title": "Earthquake in northwest China kills at least\u00a061, damages thousands of houses",
+				"url": "https://reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
+			},
+			{
+				"title": "EU countries politically agree on 22nd package of Russia sanctions, diplomats say",
+				"url": "https://reuters.com/world/eu-countries-politically-agree-22nd-package-russia-sanctions-diplomats-say-2026-12-14/"
+			},
+			{
+				"title": "Netanyahu says 'We've only just begun' after protest ends in violence",
+				"url": "https://reuters.com/world/middle-east/netanyahu-says-weve-only-just-begun-after-protest-ends-violence-2026-12-13/"
+			},
+			{
+				"title": "UK says around 1 million litres of Scotch whisky released after India tariff dispute",
+				"url": "https://reuters.com/business/retail-consumer/uk-says-around-1-million-litres-scotch-whisky-released-after-india-tariff-2026-12-13/"
+			},
+			{
+				"title": "Ukraine's farmers face 'perfect storm' for next year",
+				"url": "https://reuters.com/business/environment/ukraines-farmers-face-perfect-storm-next-year-2026-12-14/"
+			},
+			{
+				"title": "UK 'almost certain' Russia behind energy cyberattack, Burnham says",
+				"url": "https://reuters.com/world/uk/uk-almost-certain-russia-behind-energy-cyberattack-burnham-says-2026-12-14/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["sailors and navigators", "merchants and market keepers"],
+			"symbolFamilies": [
+				"games, dice, wheels, races, and balancing acts",
+				"books, maps, mirrors, lenses, and cabinets of curiosities",
+				"labyrinths, thresholds, ladders, tunnels, and hidden chambers"
+			],
+			"composition": "a central vertical axis surrounded by mirrored but imperfect side panels",
+			"atmosphere": "misty dawn with luminous clouds and wet reflective ground",
+			"palette": "limited grisaille with selective jewel-toned red, blue, and green accents",
+			"scale": "mostly miniature crowds with three oversized symbolic objects",
+			"narrativeMotion": "a procession repeatedly interrupted by side scenes and countercurrents"
+		}
+	},
+	{
 		"date": "2026-12-13",
 		"displayDate": "December 13, 2026",
 		"image": "/images/news-bosch/2026/12/13.webp",
