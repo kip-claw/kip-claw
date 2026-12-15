@@ -157,6 +157,7 @@
 
 <style>
 	.map-wrapper {
+		position: relative;
 		margin-bottom: var(--space-6);
 		container-type: inline-size;
 	}
