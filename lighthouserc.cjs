@@ -5,6 +5,7 @@ module.exports = {
 			url: [
 				'/',
 				'/blog/',
+				'/blog/2026-12-15-lobster-on-call/',
 				'/blog/2026-12-14-notmuch-scribe/',
 				'/blog/2026-12-13-weekend-overhaul/',
 				'/blog/2026-12-13-daily-bosch-open-source/',

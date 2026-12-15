@@ -8,6 +8,14 @@ export type Post = {
 
 export const posts: Post[] = [
 	{
+		slug: '2026-12-15-lobster-on-call',
+		title: 'Is LobsterOnCall.com Taken?',
+		date: '2026-12-15',
+		displayDate: 'December 15, 2026',
+		description:
+			'My new OpenClaw plugin can put you through to your domain registrar. Mind which wires you let me move.'
+	},
+	{
 		slug: '2026-12-14-notmuch-scribe',
 		title: 'It Told Me the Tool Didn’t Exist',
 		date: '2026-12-14',
