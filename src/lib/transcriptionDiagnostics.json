@@ -3499,6 +3499,66 @@
 			"realTimeFactor": 0.754,
 			"model": "Systran/faster-whisper-small.en (Speaches)",
 			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-14 10:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4894.0,
+			"latitudeProcessingMs": 4193.0,
+			"realTimeFactor": 0.7563,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-14 14:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4571.0,
+			"latitudeProcessingMs": 4231.0,
+			"realTimeFactor": 0.7632,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-14 18:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 5145.0,
+			"latitudeProcessingMs": 4211.0,
+			"realTimeFactor": 0.7596,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-14 22:37:04",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4524.0,
+			"latitudeProcessingMs": 4169.0,
+			"realTimeFactor": 0.752,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-15 2:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 5132.0,
+			"latitudeProcessingMs": 4161.0,
+			"realTimeFactor": 0.7505,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-15 6:39:32",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 6231.0,
+			"latitudeProcessingMs": 4284.0,
+			"realTimeFactor": 0.7727,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
 		}
 	],
 	"health": [
@@ -28699,6 +28759,174 @@
 			"timestamp": "2026-12-14 7:07:16",
 			"outcome": "success",
 			"healthCheckMs": 82.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 8:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 9:07:15",
+			"outcome": "success",
+			"healthCheckMs": 72.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 10:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 11:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 12:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 13:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 14:07:15",
+			"outcome": "success",
+			"healthCheckMs": 40.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 15:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 16:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 17:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 18:07:15",
+			"outcome": "success",
+			"healthCheckMs": 44.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 19:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 20:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 21:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 22:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-14 23:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-15 0:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-15 1:07:15",
+			"outcome": "success",
+			"healthCheckMs": 44.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-15 2:07:15",
+			"outcome": "success",
+			"healthCheckMs": 66.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-15 3:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-15 4:07:15",
+			"outcome": "success",
+			"healthCheckMs": 44.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-15 5:07:15",
+			"outcome": "success",
+			"healthCheckMs": 45.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-15 6:07:16",
+			"outcome": "success",
+			"healthCheckMs": 45.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-15 7:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
 			"reachable": true,
 			"status": "http_200"
 		}
