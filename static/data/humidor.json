@@ -10232,6 +10232,174 @@
       "rh": "68",
       "temperatureF": "72.2",
       "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "05:00:00",
+      "rh": "68",
+      "temperatureF": "71.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "06:00:00",
+      "rh": "68",
+      "temperatureF": "72.5",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "07:00:00",
+      "rh": "68",
+      "temperatureF": "72.7",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "08:00:00",
+      "rh": "68",
+      "temperatureF": "72.7",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "09:00:00",
+      "rh": "68",
+      "temperatureF": "72.7",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "10:00:00",
+      "rh": "68",
+      "temperatureF": "73.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "11:00:00",
+      "rh": "68",
+      "temperatureF": "73.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "12:00:00",
+      "rh": "68",
+      "temperatureF": "73.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "13:00:00",
+      "rh": "69",
+      "temperatureF": "73.8",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "14:00:00",
+      "rh": "69",
+      "temperatureF": "74.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "15:00:00",
+      "rh": "69",
+      "temperatureF": "74.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "16:00:00",
+      "rh": "69",
+      "temperatureF": "74.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "17:00:00",
+      "rh": "68",
+      "temperatureF": "74.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "18:00:00",
+      "rh": "68",
+      "temperatureF": "74",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "19:00:00",
+      "rh": "68",
+      "temperatureF": "74",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "20:00:00",
+      "rh": "68",
+      "temperatureF": "75.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "21:00:00",
+      "rh": "69",
+      "temperatureF": "75.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "22:00:00",
+      "rh": "69",
+      "temperatureF": "75.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-14",
+      "time": "23:00:00",
+      "rh": "69",
+      "temperatureF": "75.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-15",
+      "time": "00:00:00",
+      "rh": "69",
+      "temperatureF": "75.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-15",
+      "time": "01:00:00",
+      "rh": "69",
+      "temperatureF": "75.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-15",
+      "time": "02:00:00",
+      "rh": "69",
+      "temperatureF": "75.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-15",
+      "time": "03:00:00",
+      "rh": "69",
+      "temperatureF": "75.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-15",
+      "time": "04:00:00",
+      "rh": "69",
+      "temperatureF": "74.8",
+      "notes": ""
     }
   ],
   "bovedaChanges": [
@@ -10244,35 +10412,35 @@
     },
     {
       "dateChanged": "2026-04-08",
-      "packType": "72\u00b0",
-      "rh": "2",
-      "packCount": "",
-      "notes": "Yesterday - loaded two new 72\u00b0 Boveda packs"
+      "packType": "72% RH",
+      "rh": "72",
+      "packCount": "2",
+      "notes": "Yesterday - loaded two new 72° Boveda packs"
     },
     {
       "dateChanged": "2026-05-17",
-      "packType": "72\u00b0",
+      "packType": "72% RH",
       "rh": "72",
       "packCount": "3",
       "notes": "Removed 2 old packs and added 3 new ones"
     },
     {
       "dateChanged": "2026-07-25",
-      "packType": "72\u00b0",
+      "packType": "72% RH",
       "rh": "72",
       "packCount": "2",
       "notes": "Replaced packets"
     },
     {
       "dateChanged": "2026-08-19",
-      "packType": "72\u00b0",
+      "packType": "72% RH",
       "rh": "72",
       "packCount": "3",
       "notes": ""
     },
     {
       "dateChanged": "2026-12-08",
-      "packType": "72\u00b0",
+      "packType": "72% RH",
       "rh": "72",
       "packCount": "2",
       "notes": "Changed Boveda packs; two 72% packs now in humidor."
