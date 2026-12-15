@@ -67,4 +67,9 @@
 	.article-page :global(code) {
 		font-family: var(--font-family-mono);
 	}
+	.article-page :global(h2.stats-section) {
+		font-size: var(--font-size-xl);
+		line-height: var(--line-height-snug);
+		margin: var(--space-6) 0 var(--space-3);
+	}
 </style>

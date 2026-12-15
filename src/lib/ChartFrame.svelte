@@ -76,6 +76,7 @@
 	}
 
 	.chart-heading {
+		flex-wrap: wrap;
 		display: flex;
 		align-items: flex-end;
 		justify-content: space-between;
@@ -129,7 +130,7 @@
 	.axis-label,
 	.axis-title {
 		fill: var(--color-muted);
-		font-size: var(--axis-size, 11px);
+		font-size: var(--axis-size, var(--chart-axis));
 		font-variant-numeric: tabular-nums;
 	}
 

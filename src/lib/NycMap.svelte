@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { NycPlace } from './nycList';
-	import { getPlaceTier, tierColors, isYes } from './nycList';
+	import { getPlaceTier, tierColors, isYes, tiers } from './nycList';
 
 	type Props = {
 		places: NycPlace[];
@@ -11,12 +11,16 @@
 
 	let { places, selectedPlace = null, onPlaceSelect }: Props = $props();
 	let mapContainer: HTMLDivElement;
-	let map: any;
+	let map: import('maplibre-gl').Map;
+	let unavailable = $state(false);
 	let library = $state.raw<typeof import('maplibre-gl')>();
 	const markers = new Map<NycPlace, import('maplibre-gl').Marker>();
 
 	onMount(() => {
 		let cleanedUp = false;
+		const timer = setTimeout(() => {
+			if (!library) unavailable = true;
+		}, 12000);
 
 		(async () => {
 			const [maplibregl, { Protocol }] = await Promise.all([
@@ -46,13 +50,23 @@
 
 			map.addControl(new maplibregl.NavigationControl(), 'top-right');
 
+			map.on('error', (e) => {
+				if ('sourceId' in e && e.sourceId === 'openmaptiles') unavailable = true;
+			});
+			map.on('sourcedata', (e) => {
+				if (e.sourceId === 'openmaptiles' && e.sourceDataType === 'content') unavailable = false;
+			});
 			map.on('load', () => {
+				clearTimeout(timer);
 				if (!cleanedUp) library = maplibregl;
 			});
-		})();
+		})().catch(() => {
+			if (!cleanedUp) unavailable = true;
+		});
 
 		return () => {
 			cleanedUp = true;
+			clearTimeout(timer);
 			markers.forEach((m) => m.remove());
 			markers.clear();
 			map?.remove();
@@ -77,6 +91,7 @@
 
 			const el = document.createElement('div');
 			el.className = 'nyc-marker';
+			el.setAttribute('aria-label', place.name + ', ' + tier);
 			el.style.width = '14px';
 			el.style.height = '14px';
 			el.style.borderRadius = '50%';
@@ -92,7 +107,9 @@
 					`<strong>${escapeHtml(place.name)}</strong>` +
 						(closed ? ' <em>(closed)</em>' : '') +
 						`<br><small>${escapeHtml(place.address)}</small>` +
-						(place.notes ? `<br><span style="color:#666">${escapeHtml(place.notes)}</span>` : '')
+						(place.notes
+							? `<br><span style="color:var(--color-muted)">${escapeHtml(place.notes)}</span>`
+							: '')
 				);
 			});
 
@@ -116,7 +133,13 @@
 	}
 
 	$effect(() => {
-		if (library && selectedPlace?.lat != null && selectedPlace?.lng != null) {
+		if (
+			library &&
+			selectedPlace &&
+			places.includes(selectedPlace) &&
+			selectedPlace.lat != null &&
+			selectedPlace.lng != null
+		) {
 			map.flyTo({ center: [selectedPlace.lng, selectedPlace.lat], zoom: 15, duration: 800 });
 			const marker = markers.get(selectedPlace);
 			if (marker && !marker.getPopup()?.isOpen()) marker.togglePopup();
@@ -124,58 +147,58 @@
 	});
 </script>
 
-<div class="map-wrapper">
-	<div bind:this={mapContainer} class="map-container"></div>
-	<div class="map-legend">
-		<span><i class="legend-dot" style="background:{tierColors.elite}"></i> Elite</span>
-		<span><i class="legend-dot" style="background:{tierColors.recommended}"></i> Recommended</span>
-		<span><i class="legend-dot" style="background:{tierColors.decent}"></i> Decent</span>
-		<span><i class="legend-dot" style="background:{tierColors.meh}"></i> Meh</span>
+<section class="map-wrapper" aria-label="Map of places">
+	{#if unavailable}<div role="status">Map unavailable. Search the places below.</div>{/if}
+	<div class="map-legend" hidden={unavailable}>
+		{#each tiers as tier}<span><i style:background={tier.color}></i>{tier.label}</span>{/each}
 	</div>
-</div>
+	<div bind:this={mapContainer} class="map-container" class:unavailable></div>
+</section>
 
 <style>
 	.map-wrapper {
 		margin-bottom: var(--space-6);
+		container-type: inline-size;
 	}
-
 	.map-container {
 		width: 100%;
-		height: 500px;
-		border-radius: var(--radius-card, 8px);
+		height: clamp(320px, 58cqw, 500px);
 		border: 1px solid var(--color-line);
 	}
-
 	.map-legend {
 		display: flex;
-		gap: var(--space-4);
-		margin-top: var(--space-3);
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-4);
+		margin-bottom: var(--space-3);
 		color: var(--color-muted);
 		font-size: var(--font-size-xs);
 	}
-
 	.map-legend span {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
 	}
-
-	.legend-dot {
-		display: inline-block;
+	i {
 		width: 10px;
 		height: 10px;
 		border-radius: 50%;
-		border: 1.5px solid white;
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 	}
-
-	@media (max-width: 760px) {
-		.map-container {
-			height: 350px;
-		}
-
+	@container (max-width:380px) {
 		.map-legend {
-			flex-wrap: wrap;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
 		}
+	}
+	.map-legend[hidden] {
+		display: none;
+	}
+	.map-container.unavailable {
+		position: absolute;
+		visibility: hidden;
+		pointer-events: none;
+	}
+	[role='status'] {
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
 	}
 </style>

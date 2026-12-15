@@ -1,7 +1,7 @@
 <script lang="ts">
 	import DataTable, { type DataTableColumn } from './DataTable.svelte';
 	import type { Run } from './runs';
-	import { parseRunDate } from './runs';
+	import { parseRunDate, parseDistanceMiles } from './runs';
 
 	type Props = {
 		runs: Run[];
@@ -16,7 +16,13 @@
 			sortable: true,
 			sortValue: (r) => +parseRunDate(r.date)
 		},
-		{ key: 'distance', label: 'Distance', sortable: true },
+		{
+			key: 'distance',
+			label: 'Distance',
+			sortable: true,
+			numeric: true,
+			sortValue: (r) => parseDistanceMiles(r.distance)
+		},
 		{ key: 'route', label: 'Route', sortable: true }
 	];
 
@@ -29,6 +35,7 @@
 
 <DataTable
 	rows={runs}
+	compactRows
 	{columns}
 	heading="Activity"
 	headingId="runs-table-title"
@@ -37,8 +44,10 @@
 	initialSortDirection="desc"
 >
 	{#snippet row(run: Run)}
-		<td class="no-wrap">{formatDate.format(parseRunDate(run.date))}</td>
-		<td class="no-wrap">{run.distance}</td>
-		<td>{run.route}</td>
+		<td data-label="Date" class="no-wrap">{formatDate.format(parseRunDate(run.date))}</td>
+		<td data-label="Distance" class="numeric no-wrap"
+			>{+parseDistanceMiles(run.distance).toFixed(2)} mi</td
+		>
+		<td data-label="Route">{run.route}</td>
 	{/snippet}
 </DataTable>

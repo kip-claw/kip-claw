@@ -107,7 +107,7 @@
 	.average-line {
 		fill: none;
 		stroke: var(--color-text);
-		stroke-width: 2.5;
+		stroke-width: var(--chart-stroke);
 		stroke-linejoin: round;
 		stroke-linecap: round;
 		pointer-events: none;

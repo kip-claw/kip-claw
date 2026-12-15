@@ -32,7 +32,7 @@ export const parseDistanceMiles = (distance: string): number => {
 	const value = parseFloat(match[1]);
 	if (isNaN(value)) return 0;
 	const unit = match[2].trim().toLowerCase();
-	if (unit.startsWith('km') || unit.startsWith('kilo')) {
+	if (unit === 'k' || unit.startsWith('km') || unit.startsWith('kilo')) {
 		return value * 0.621371;
 	}
 	return value;

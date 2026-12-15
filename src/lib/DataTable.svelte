@@ -16,6 +16,7 @@
 		headingId: string;
 		countText?: string;
 		constrainBodyHeight?: boolean;
+		compactRows?: boolean;
 		initialSortKey?: string;
 		initialSortDirection?: 'asc' | 'desc';
 		onRowClick?: (row: T) => void;
@@ -31,6 +32,7 @@
 		headingId,
 		countText,
 		constrainBodyHeight = true,
+		compactRows = false,
 		initialSortKey,
 		initialSortDirection = 'asc',
 		onRowClick,
@@ -79,7 +81,7 @@
 	};
 </script>
 
-<section class="table-section" aria-labelledby={headingId}>
+<section class="table-section" class:compact={compactRows} aria-labelledby={headingId}>
 	<div class="table-heading">
 		<h3 id={headingId}>{heading}</h3>
 		{#if countText}
@@ -93,6 +95,28 @@
 		</div>
 	{/if}
 
+	{#if compactRows}
+		<div class="sort-controls">
+			<label
+				>Sort by <select
+					value={sortKey}
+					onchange={(e) => {
+						const col = columnByKey.get(e.currentTarget.value);
+						if (col && col.key !== sortKey) sortBy(col);
+					}}
+				>
+					{#each columns.filter((c) => c.sortable) as col}<option value={col.key}
+							>{col.label}</option
+						>{/each}
+				</select></label
+			>
+			<button
+				type="button"
+				onclick={() => (sortDirection = sortDirection === 'asc' ? 'desc' : 'asc')}
+				>{sortDirection === 'asc' ? 'Ascending ↑' : 'Descending ↓'}</button
+			>
+		</div>
+	{/if}
 	<div class="table-frame" class:table-frame--unconstrained={!constrainBodyHeight}>
 		<table>
 			<thead>
@@ -241,6 +265,76 @@
 			align-items: flex-start;
 			flex-direction: column;
 			gap: var(--space-1);
+		}
+	}
+
+	.compact {
+		container-type: inline-size;
+	}
+	.compact :global(td) {
+		overflow-wrap: anywhere;
+	}
+	.sort-controls {
+		display: none;
+	}
+	@container (max-width: 680px) {
+		.compact .sort-controls {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: var(--space-2);
+			font-size: var(--font-size-xs);
+			margin-bottom: var(--space-3);
+		}
+		.sort-controls select,
+		.sort-controls button {
+			font: inherit;
+			color: var(--color-text);
+			background: var(--color-background);
+			border: 1px solid var(--color-line);
+			padding: var(--space-2);
+			min-height: 40px;
+			border-radius: var(--space-1);
+		}
+		.compact thead {
+			position: absolute;
+			clip-path: inset(50%);
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+		}
+		.compact th button {
+			visibility: hidden;
+		}
+		.compact table,
+		.compact tbody {
+			display: block;
+		}
+		.compact tr {
+			display: grid;
+			gap: var(--space-1);
+			border-bottom: 1px solid var(--color-line);
+			padding: var(--space-3) 0;
+		}
+		.compact tbody tr :global(td) {
+			display: grid;
+			grid-template-columns: 5rem minmax(0, 1fr);
+			align-items: baseline;
+			justify-items: start;
+			gap: var(--space-2);
+			padding: 0;
+			border: 0;
+			text-align: left;
+			white-space: normal;
+		}
+		.compact tbody tr :global(td:empty) {
+			display: none;
+		}
+		.compact tbody tr :global(td::before) {
+			content: attr(data-label);
+			font-size: var(--font-size-2xs);
+			color: var(--color-muted);
+			font-weight: 600;
 		}
 	}
 </style>

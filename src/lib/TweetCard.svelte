@@ -1,46 +1,44 @@
 <script lang="ts">
 	import type { TopTweet } from './twitterArchive';
-
-	type Props = {
-		tweets: TopTweet[];
-	};
-
-	let { tweets }: Props = $props();
-
+	let { tweets }: { tweets: TopTweet[] } = $props();
 	const formatDate = new Intl.DateTimeFormat('en-US', {
 		month: 'short',
 		day: 'numeric',
-		year: 'numeric'
+		year: 'numeric',
+		timeZone: 'America/New_York'
 	});
+	let failed = $state<Record<string, boolean>>({});
 </script>
 
 <section class="top-tweets" aria-labelledby="top-tweets-heading">
-	<h3 id="top-tweets-heading">Most popular tweets</h3>
-	<ol class="tweet-cards">
-		{#each tweets as tweet, i}
-			<li class="tweet-card">
+	<h3 id="top-tweets-heading">Most liked tweets</h3>
+	<ol role="list">
+		{#each tweets as tweet, i (tweet.id)}
+			{@const media = tweet.media.filter((url) => !failed[url])}
+			<li>
 				<a
-					class="tweet-link"
 					href="https://x.com/palewire/status/{tweet.id}"
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					<div class="tweet-rank">#{i + 1}</div>
-					<div class="tweet-body">
-						<p class="tweet-text">{tweet.text}</p>
-						{#if tweet.media.length > 0}
-							<div class="tweet-media">
-								{#each tweet.media as url}
-									<img src={url} alt="" loading="lazy" />
-								{/each}
-							</div>
-						{/if}
-						<div class="tweet-meta">
-							<span class="tweet-likes">{tweet.likeCount.toLocaleString()} likes</span>
-							<span class="tweet-date">{formatDate.format(new Date(tweet.createdAt))}</span>
-							{#if tweet.isReply}<span class="tweet-badge">Reply</span>{/if}
-						</div>
+					<div class="rank">
+						<b>#{i + 1}</b><strong>{tweet.likeCount.toLocaleString('en-US')} likes</strong>
 					</div>
+					<div class="body">
+						<div class="meta">
+							<time datetime={tweet.createdAt}>{formatDate.format(new Date(tweet.createdAt))}</time
+							>{#if tweet.isReply}
+								· Reply{/if} <span aria-hidden="true">↗</span>
+						</div>
+						<p class="text">{tweet.text}</p>
+					</div>
+					{#if media.length}
+						<div class="media" class:multiple={media.length > 1}>
+							{#each media as url}
+								<img src={url} alt="" loading="lazy" onerror={() => (failed[url] = true)} />
+							{/each}
+						</div>
+					{/if}
 				</a>
 			</li>
 		{/each}
@@ -49,96 +47,117 @@
 
 <style>
 	.top-tweets {
-		margin-top: var(--space-6);
+		container-type: inline-size;
+		margin-bottom: var(--space-8);
 	}
-
 	h3 {
-		margin: 0 0 var(--space-4);
+		font-size: var(--font-size-xl);
+		line-height: var(--line-height-snug);
+		margin: 0 0 var(--space-3);
 	}
-
-	.tweet-cards {
+	ol {
 		list-style: none;
-		padding: 0;
 		margin: 0;
-		display: grid;
-		grid-template-columns: 1fr;
-		gap: var(--space-3);
+		padding: 0;
+		border-top: 2px solid var(--color-text);
 	}
-
-	@media (min-width: 768px) {
-		.tweet-cards {
-			grid-template-columns: 1fr 1fr;
+	.top-tweets li {
+		margin: 0;
+		border-bottom: 1px solid var(--color-line);
+	}
+	a {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+		padding: var(--space-4) 0;
+		text-decoration: none;
+		color: var(--color-text);
+		align-items: start;
+	}
+	a:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+	.rank,
+	.meta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-2);
+		font-size: var(--font-size-xs);
+		font-variant-numeric: tabular-nums;
+	}
+	.rank {
+		color: var(--color-accent);
+	}
+	b {
+		font-size: var(--font-size-xl);
+		line-height: 1;
+		font-weight: var(--font-weight-bold);
+	}
+	.meta {
+		color: var(--color-muted);
+		margin-bottom: var(--space-1);
+	}
+	a:is(:hover, :focus-visible) .meta {
+		color: var(--color-accent);
+		text-decoration: underline;
+	}
+	.body {
+		max-width: 62ch;
+		min-width: 0;
+	}
+	.top-tweets .body p.text {
+		margin: 0;
+		font-size: var(--font-size-base);
+		line-height: var(--line-height-body);
+		color: var(--color-text);
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+	.media {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-1);
+		width: 100%;
+		max-width: 420px;
+	}
+	.multiple {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.top-tweets .media img {
+		width: 100%;
+		aspect-ratio: 16/10;
+		object-fit: contain;
+		background: color-mix(in srgb, var(--color-line) 32%, transparent);
+	}
+	.multiple img:last-child:nth-child(odd) {
+		grid-column: 1/-1;
+		max-width: 50%;
+		justify-self: center;
+	}
+	@container (min-width:480px) {
+		a {
+			grid-template-columns: 100px minmax(0, 1fr);
+			gap: var(--space-3);
+		}
+		.rank {
+			flex-direction: column;
+		}
+		.media {
+			grid-column: 2;
 		}
 	}
-
-	.tweet-card {
-		border: 2px solid var(--color-accent);
-		border-radius: 8px;
-		background: var(--color-bg);
-		overflow: hidden;
-	}
-
-	.tweet-link {
-		display: grid;
-		grid-template-columns: 44px 1fr;
-		gap: var(--space-3);
-		padding: var(--space-3) var(--space-4);
-		text-decoration: none;
-		color: inherit;
-		height: 100%;
-	}
-
-	.tweet-link:hover {
-		background: rgba(0, 0, 0, 0.02);
-	}
-
-	.tweet-rank {
-		font-size: var(--font-size-xl);
-		font-weight: 700;
-		color: var(--color-accent);
-		align-self: start;
-		padding-top: 2px;
-	}
-
-	.tweet-text {
-		margin: 0 0 var(--space-2);
-		font-size: var(--font-size-sm);
-		line-height: 1.5;
-		white-space: pre-wrap;
-		word-break: break-word;
-	}
-
-	.tweet-media {
-		display: flex;
-		gap: var(--space-2);
-		margin-bottom: var(--space-2);
-		overflow: hidden;
-		border-radius: 6px;
-	}
-
-	.tweet-media img {
-		width: 100%;
-		max-height: 200px;
-		object-fit: cover;
-		border-radius: 6px;
-	}
-
-	.tweet-meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-3);
-		font-size: var(--font-size-xs);
-		color: var(--color-muted);
-	}
-
-	.tweet-likes {
-		font-weight: 600;
-		color: var(--color-accent);
-	}
-
-	.tweet-badge {
-		background: var(--color-line);
-		padding: 0 6px;
-		border-radius: 4px;
+	@container (min-width:740px) {
+		a {
+			grid-template-columns: 108px minmax(0, 1fr) 28%;
+			gap: var(--space-5);
+			padding: var(--space-5) 0;
+		}
+		.media {
+			grid-column: 3;
+		}
+		.body:last-child {
+			grid-column: 2/-1;
+		}
 	}
 </style>

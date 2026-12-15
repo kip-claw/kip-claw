@@ -73,7 +73,7 @@
 	<h2 class="stats-section">{copy.overviewHeading}</h2>
 
 	<StatGrid label="NYC list summary">
-		<StatItem label={copy.labels.totalPlaces} value={data.places.length.toString()} />
+		<StatItem label={copy.labels.totalPlaces} value={openPlaces.length.toString()} />
 		<StatItem label={copy.labels.elite} value={eliteCount.toString()} />
 		<StatItem label={copy.labels.recommended} value={recommendedCount.toString()} />
 		<StatItem label={copy.labels.decent} value={decentCount.toString()} />

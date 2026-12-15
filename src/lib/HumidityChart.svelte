@@ -122,7 +122,6 @@
 <style>
 	.chart-container {
 		position: relative;
-		--axis-size: 12px;
 		min-height: 320px;
 		margin-bottom: var(--space-6);
 	}
@@ -149,8 +148,8 @@
 	}
 	.average-line {
 		fill: none;
-		stroke: var(--color-accent);
-		stroke-width: 2.5;
+		stroke: var(--chart-series);
+		stroke-width: var(--chart-stroke);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}

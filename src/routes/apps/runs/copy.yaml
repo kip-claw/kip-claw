@@ -12,5 +12,5 @@ summaryHeading: Summary
 labels:
   totalRuns: Total runs
   totalDistance: Total distance
-  averageDistance: Average distance
+  averageDistance: Average per run
   latestRun: Latest run

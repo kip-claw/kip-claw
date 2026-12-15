@@ -134,3 +134,13 @@ After pushing, verify the workflow and spot-check:
 - The repo may receive edits from GitHub's web UI while you are working. If push is rejected, fetch first, inspect the remote diff, and rebase carefully.
 - Do not overwrite Ben's remote edits.
 - Commit focused changes with clear messages.
+
+## Charts and app layouts
+
+- Use ArticlePage wide, PageHeader, h2.stats-section and StatGrid with StatItem. Keep each summary on one population and distinguish per-run from per-day figures.
+- Measure the plot container with createContainerWidth and recompute geometry on resize. Use ChartFrame for headings, accessible titles and descriptions, units, grid and labels. Use margin and dateTicks from statsChart.ts; prefer calendar boundaries and show the month alone on monthly ticks.
+- Use the chart tokens in src/styles.css: --chart-series for the primary trend, --chart-stroke for its weight, --chart-bar for context and --chart-axis for labels. Use tabular numbers. Keep categories labeled in text; NYC map keys, filters and rows share tiers from nycList.ts.
+- Use PeriodChart for daily mileage or monthly tweet counts. It pairs zero-based bars with a trailing mean and a pointer/keyboard readout. Supply local calendar dates. Days without a logged run count as zero; missing months break the average. Require seven days or twelve consecutive months before drawing a value. Keep irregular samples and medians in their own chart models.
+- For narrow tables opt into DataTable compactRows with an initial sort key and a data-label on each cell. Supply numeric sortValue functions for formatted quantities. At 680px of container width or less, rows stack and a separate sort control replaces header buttons.
+- Check at 320px, tablet and wide widths plus either side of container breakpoints. Inspect long links, missing images and four-photo tweets, keyboard inspection, numeric sorting, empty searches and map failures. Compare displayed averages against raw observations before release.
+- Run `TZ=America/New_York node scripts/check-period-charts.mjs` for unit conversion, daylight-saving boundaries, missing months and year tick spacing.

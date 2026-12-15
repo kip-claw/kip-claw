@@ -73,7 +73,6 @@
 
 <style>
 	.trend {
-		--axis-size: 12px;
 		position: relative;
 		margin-bottom: var(--space-6);
 		font-size: var(--font-size-xs);
@@ -83,8 +82,8 @@
 	}
 	.trend-line {
 		fill: none;
-		stroke: var(--color-accent);
-		stroke-width: 2.5;
+		stroke: var(--chart-series);
+		stroke-width: var(--chart-stroke);
 		stroke-linejoin: round;
 		stroke-linecap: round;
 	}

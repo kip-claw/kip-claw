@@ -30,9 +30,13 @@ export const getPlaceTier = (place: NycPlace): PlaceTier => {
 	return 'meh';
 };
 
-export const tierColors: Record<PlaceTier, string> = {
-	elite: '#FFD700',
-	recommended: '#4CAF50',
-	decent: '#2196F3',
-	meh: '#9E9E9E'
-};
+export const tiers = [
+	{ key: 'elite', label: 'Elite', color: 'var(--color-accent)' },
+	{ key: 'recommended', label: 'Recommended', color: 'var(--color-accent-secondary)' },
+	{ key: 'decent', label: 'Decent', color: 'var(--color-map-blue)' },
+	{ key: 'meh', label: 'Meh', color: 'var(--color-muted)' }
+] as const;
+export const tierColors = Object.fromEntries(tiers.map((t) => [t.key, t.color])) as Record<
+	PlaceTier,
+	string
+>;

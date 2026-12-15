@@ -8,9 +8,9 @@ header:
   title: NYC List
   deck: One reporter's opinion about places in New York City
 
-overviewHeading: Overview
+overviewHeading: Summary
 labels:
-  totalPlaces: Total places
+  totalPlaces: Open places
   elite: Elite
   recommended: Recommended
   decent: Decent

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import DataTable, { type DataTableColumn } from './DataTable.svelte';
 	import type { NycPlace } from './nycList';
-	import { isYes, getPlaceTier } from './nycList';
+	import { isYes, getPlaceTier, tiers, tierColors } from './nycList';
 
 	type Props = {
 		places: NycPlace[];
@@ -20,13 +20,6 @@
 		tierFilter = $bindable([]),
 		onPlaceSelect
 	}: Props = $props();
-
-	const tiers = [
-		{ key: 'elite', label: 'Elite' },
-		{ key: 'recommended', label: 'Recommended' },
-		{ key: 'decent', label: 'Decent' },
-		{ key: 'meh', label: 'Meh' }
-	] as const;
 
 	const columns: DataTableColumn<NycPlace>[] = [
 		{ key: 'name', label: 'Name', sortable: true },
@@ -49,6 +42,7 @@
 
 <DataTable
 	rows={places}
+	compactRows
 	{columns}
 	heading="Places"
 	headingId="nyc-table-title"
@@ -61,7 +55,8 @@
 	{#snippet controls()}
 		<input
 			type="search"
-			placeholder="Search by name, address, or notes…"
+			aria-label="Search by name, address or notes"
+			placeholder="Search places…"
 			bind:value={searchQuery}
 			class="search-input"
 		/>
@@ -71,10 +66,11 @@
 					<button
 						type="button"
 						class="filter-btn"
+						aria-pressed={tierFilter.includes(tier.key)}
 						class:active={tierFilter.includes(tier.key)}
 						onclick={() => toggleTier(tier.key)}
 					>
-						{tier.label}
+						<i style:background={tier.color}></i>{tier.label}
 					</button>
 				{/each}
 			</div>
@@ -86,10 +82,26 @@
 	{/snippet}
 
 	{#snippet row(place: NycPlace)}
-		<td class="no-wrap">{place.name}</td>
-		<td>{place.address}</td>
-		<td><span class="badge badge--{getPlaceTier(place)}">{getPlaceTier(place)}</span></td>
-		<td>{place.notes}</td>
+		<td data-label="Name"
+			><span
+				>{#if place.lat != null && place.lng != null}<button
+						class="place"
+						type="button"
+						onclick={(e) => {
+							e.stopPropagation();
+							onPlaceSelect?.(place);
+						}}>{place.name}</button
+					>{:else}{place.name}{/if}{#if isYes(place.isClosed)}
+					(closed){/if}</span
+			></td
+		>
+		<td data-label="Address">{place.address}</td>
+		<td data-label="Tier"
+			><span class="tier"
+				><i style:background={tierColors[getPlaceTier(place)]}></i>{getPlaceTier(place)}</span
+			></td
+		>
+		<td data-label="Notes">{place.notes}</td>
 	{/snippet}
 </DataTable>
 
@@ -99,7 +111,7 @@
 		padding: var(--space-3);
 		border: 1px solid var(--color-line);
 		border-radius: 4px;
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-base);
 		font-family: inherit;
 		background: var(--color-background);
 		color: var(--color-text);
@@ -120,11 +132,16 @@
 	}
 
 	.tier-filters {
+		flex-wrap: wrap;
 		display: flex;
 		gap: var(--space-2);
 	}
 
 	.filter-btn {
+		min-height: 40px;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
 		padding: var(--space-1) var(--space-3);
 		border: 1px solid var(--color-line);
 		border-radius: 999px;
@@ -150,41 +167,45 @@
 		cursor: pointer;
 	}
 
-	:global(.table-section tr.closed) {
-		opacity: 0.5;
-	}
-
-	:global(.table-section .badge) {
+	i {
 		display: inline-block;
-		padding: 1px 8px;
-		border-radius: 999px;
-		font-size: var(--font-size-2xs);
-		font-weight: var(--font-weight-bold);
-		text-transform: uppercase;
-		white-space: nowrap;
+		border-radius: 50%;
+		width: 10px;
+		height: 10px;
+		outline: 1px solid var(--color-background);
 	}
-
-	:global(.table-section .badge--elite) {
-		background: #fff8e1;
-		color: #f9a825;
+	.tier {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		text-transform: capitalize;
+		font-size: var(--font-size-xs);
 	}
-	:global(.table-section .badge--recommended) {
-		background: #e8f5e9;
-		color: #2e7d32;
+	.place {
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-weight: 650;
+		border: none;
+		padding: 0;
+		text-align: left;
+		cursor: pointer;
+		overflow-wrap: anywhere;
 	}
-	:global(.table-section .badge--decent) {
-		background: #e3f2fd;
-		color: #1565c0;
+	.place:hover,
+	.place:focus-visible {
+		color: var(--color-accent);
+		text-decoration: underline;
 	}
-	:global(.table-section .badge--meh) {
-		background: #f5f5f5;
-		color: #757575;
-	}
-
-	@media (max-width: 760px) {
-		.filter-row {
-			flex-direction: column;
-			align-items: flex-start;
+	@container (max-width: 440px) {
+		.tier-filters {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			width: 100%;
+		}
+		.filter-btn {
+			justify-content: center;
+			padding-inline: var(--space-1);
 		}
 	}
 </style>

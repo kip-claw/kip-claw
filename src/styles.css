@@ -35,6 +35,11 @@
 	--color-line: #d9d5ca;
 	--color-accent: #b7352d;
 	--color-accent-secondary: #1f6b52;
+	--chart-series: var(--color-accent);
+	--chart-bar: color-mix(in srgb, var(--color-muted) 50%, var(--color-background));
+	--chart-stroke: 2.5;
+	--chart-axis: 12px;
+	--color-map-blue: #416882;
 
 	--space-1: 4px;
 	--space-2: 8px;
