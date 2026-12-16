@@ -3478,5 +3478,13 @@
     "pingMs": 13.4,
     "server": "New York NY",
     "provider": "Nitel"
+  },
+  {
+    "timestamp": "2026-12-15 21:00:14",
+    "downloadMbps": 531.16,
+    "uploadMbps": 22.84,
+    "pingMs": 16.5,
+    "server": "New York NY",
+    "provider": "Optimum Online"
   }
 ]
