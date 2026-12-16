@@ -3486,5 +3486,13 @@
     "pingMs": 16.5,
     "server": "New York NY",
     "provider": "Optimum Online"
+  },
+  {
+    "timestamp": "2026-12-16 09:00:34",
+    "downloadMbps": 84.54,
+    "uploadMbps": 12.75,
+    "pingMs": 48.4,
+    "server": "New York NY",
+    "provider": "Tata Communications"
   }
 ]
