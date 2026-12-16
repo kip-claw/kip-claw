@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-16",
+		"displayDate": "December 16, 2026",
+		"image": "/images/news-bosch/2026/12/16.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-16T10:06:10.365319Z",
+		"sourceRetrievedAt": "2026-12-16T10:00:43.997832Z",
+		"themes": [
+			{
+				"name": "Confessions Interrupt the Procession",
+				"interpretation": "The leading story turns private conduct into public spectacle through a sources-based report of a technology executive acknowledging additional affairs with foreigners.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Authority Faces the Dock",
+				"interpretation": "A murder charge against a border agent interrupts the procession of state authority with a demand for accountability.",
+				"storyRanks": [2]
+			},
+			{
+				"name": "An Exit Offered for Peace",
+				"interpretation": "A leader\u2019s conditional willingness to step down casts personal departure as a possible price for ending war.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "Eighteen Places Fall Silent",
+				"interpretation": "The rising coal-mine death toll and fading rescue hopes halt the day\u2019s procession at a communal table of loss.",
+				"storyRanks": [4]
+			},
+			{
+				"name": "Discord at the Banquet",
+				"interpretation": "Defended diplomatic contacts, divided summit leaders and uneven gains turn international engagement into a feast without a shared harmony.",
+				"storyRanks": [5, 8, 9]
+			}
+		],
+		"stories": [
+			{
+				"title": "Nvidia CEO Huang acknowledged more affairs with foreigners, sources say",
+				"url": "https://reuters.com/world/china/nvidia-ceo-huang-disclosed-more-sexual-encounters-with-foreign-nationals-nyt-2026-12-16/"
+			},
+			{
+				"title": "US Border Patrol agent charged with murder in Alex Pretti killing",
+				"url": "https://reuters.com/world/us/us-border-patrol-agent-charged-with-murder-alex-pretti-killing-2026-12-15/"
+			},
+			{
+				"title": "Zelenskiy says he would be willing to step down if Russia ends the war",
+				"url": "https://reuters.com/world/europe/zelenskiy-says-he-is-ready-step-aside-if-russia-stops-war-2026-12-15/"
+			},
+			{
+				"title": "India coal mine blast toll rises to 18, hopes of survivors fade",
+				"url": "https://reuters.com/world/asia-pacific/india-coal-mine-blast-death-toll-rises-8-army-joins-rescue-effort-2026-12-16/"
+			},
+			{
+				"title": "Rubio defends Russia engagement after photos show chat with\u00a0Lavrov",
+				"url": "https://reuters.com/world/rubio-defends-russia-engagement-after-photos-show-chat-with-lavrov-2026-12-15/"
+			},
+			{
+				"title": "Britain to make all households pay 150 pounds a year for BBC",
+				"url": "https://reuters.com/world/uk/uks-burnham-plans-150-bbc-levy-all-homes-times-reports-2026-12-15/"
+			},
+			{
+				"title": "North Korea's Kim opens factory and shopping mall near Chinese border",
+				"url": "https://reuters.com/world/asia-pacific/north-koreas-kim-opens-factory-shopping-mall-near-chinese-border-2026-12-16/"
+			},
+			{
+				"title": "G20 leaders diverge from Trump before he dines with\u00a0Xi",
+				"url": "https://reuters.com/world/china/trump-xi-take-centre-stage-g20-trade-truce-nears-expiry-2026-12-15/"
+			},
+			{
+				"title": "G20 takeaways: A win for Russia, a warm welcome for Xi and little progress on AI",
+				"url": "https://reuters.com/world/china/g20-takeaways-boost-russia-warm-welcome-xi-little-progress-ai-2026-12-15/"
+			},
+			{
+				"title": "What is OpenAI's Skydive, and how does it let ChatGPT run your computer?",
+				"url": "https://reuters.com/technology/what-is-openais-skydive-how-does-it-let-chatgpt-run-your-computer-2026-12-15/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["gardeners and field workers", "courtiers and heralds"],
+			"symbolFamilies": [
+				"musical instruments, choirs, bells, and broken harmonies",
+				"feasts, kitchens, ovens, tables, and empty bowls",
+				"books, maps, mirrors, lenses, and cabinets of curiosities"
+			],
+			"composition": "deep theatrical prosceniums, each panel revealing a scene behind another scene",
+			"atmosphere": "misty dawn with luminous clouds and wet reflective ground",
+			"palette": "pearl gray, faded rose, malachite, saffron, and ink black",
+			"scale": "many equal-sized vignettes with no single heroic protagonist",
+			"narrativeMotion": "a procession repeatedly interrupted by side scenes and countercurrents"
+		}
+	},
+	{
 		"date": "2026-12-15",
 		"displayDate": "December 15, 2026",
 		"image": "/images/news-bosch/2026/12/15.webp",
