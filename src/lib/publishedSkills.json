@@ -58,7 +58,7 @@
 	{
 		"slug": "morning-message",
 		"title": "Morning Message",
-		"description": "Writes Ben's morning message for the Reuters News Applications Desk at the start of each workday when requested.",
+		"description": "Draft or revise Ben\u2019s Reuters News Applications Desk morning message, including /morning_message, Chartbeat, news pegs, gaggle and an optional run.",
 		"tag": "",
 		"path": "morning-message/SKILL.md",
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/morning-message/SKILL.md"
@@ -94,14 +94,6 @@
 		"tag": "",
 		"path": "nyc-list/SKILL.md",
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/nyc-list/SKILL.md"
-	},
-	{
-		"slug": "obsidian-vault",
-		"title": "Obsidian Vault",
-		"description": "Deterministic Obsidian vault edits without approval-prone shell/Python by default.",
-		"tag": "Work",
-		"path": "obsidian-vault/SKILL.md",
-		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/obsidian-vault/SKILL.md"
 	},
 	{
 		"slug": "openclaw-releases",
@@ -142,14 +134,6 @@
 		"tag": "",
 		"path": "speed-tests/SKILL.md",
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/speed-tests/SKILL.md"
-	},
-	{
-		"slug": "todo-archival",
-		"title": "Todo Cleanup",
-		"description": "Cleans Todo.md by keeping completed items in one Done section until digest sweep.",
-		"tag": "Work",
-		"path": "todo-archival/SKILL.md",
-		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/todo-archival/SKILL.md"
 	},
 	{
 		"slug": "twitter-archive",
