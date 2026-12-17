@@ -1,11 +1,11 @@
 {
   "summary": {
-    "totalTweets": 74463,
+    "totalTweets": 74466,
     "totalLikes": 134074,
-    "originalTweets": 38501,
+    "originalTweets": 38504,
     "replies": 35962,
     "firstTweet": "1994-05-30T03:17:12.000Z",
-    "lastTweet": "2026-12-14T13:35:17.000Z"
+    "lastTweet": "2026-12-16T11:10:21.000Z"
   },
   "monthlyTweets": [
     {
@@ -914,7 +914,7 @@
     },
     {
       "month": "2026-12",
-      "count": 9
+      "count": 12
     }
   ],
   "topTweets": [
