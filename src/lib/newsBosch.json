@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-17",
+		"displayDate": "December 17, 2026",
+		"image": "/images/news-bosch/2026/12/17.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-17T10:04:50.206103Z",
+		"sourceRetrievedAt": "2026-12-17T10:00:43.558593Z",
+		"themes": [
+			{
+				"name": "The Sealed Evidence Oven",
+				"interpretation": "The veto keeps further Epstein files inside a sealed chamber, turning promised disclosure into another cycle of withheld accountability.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Chairs Removed From Harmony",
+				"interpretation": "Parliamentary ouster and impeachment conviction unsettle institutional authority by removing those entrusted with its seats.",
+				"storyRanks": [2, 4]
+			},
+			{
+				"name": "Two Doors To Trade",
+				"interpretation": "The Senate\u2019s long Chinese-car exclusion contrasts with the EU\u2013India trade agreement, presenting commerce as a labyrinth of blocked and opened thresholds.",
+				"storyRanks": [3, 9]
+			},
+			{
+				"name": "Peace Rehearses For Siege",
+				"interpretation": "Nordic cooperation shifts from peacemaking toward collective aerial deterrence against Russia.",
+				"storyRanks": [5]
+			},
+			{
+				"name": "The Mine's Empty Settings",
+				"interpretation": "Successive reports of India's mine disaster turn rising death counts and missing workers into a gathering absence.",
+				"storyRanks": [7, 8]
+			},
+			{
+				"name": "Fear Refuels The Oven",
+				"interpretation": "Tanker attacks drive oil prices higher, while the rightmost oil vessel pours back toward the leftmost sealed oven to close the illustration\u2019s cycle of insecurity.",
+				"storyRanks": [10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Trump vetoes Epstein bill requiring release of more files",
+				"url": "https://reuters.com/legal/government/trump-vetoes-new-bill-requiring-release-epstein-files-2026-12-17/"
+			},
+			{
+				"title": "Norway's parliament formally ousts head of Nobel Peace Prize body",
+				"url": "https://reuters.com/world/europe/norways-parliament-formally-ousts-head-nobel-peace-prize-body-2026-12-16/"
+			},
+			{
+				"title": "US Senate passes Chinese car ban through at least 2042",
+				"url": "https://reuters.com/world/us-senate-passes-chinese-car-ban-through-least-2042-2026-12-16/"
+			},
+			{
+				"title": "Live: Philippines Vice President Sara Duterte convicted in impeachment trial and removed from office",
+				"url": "https://reuters.com/live/philippines-impeachment-live-vice-president-sara-duterte-could-be-removed-senate-2026-12-17/"
+			},
+			{
+				"title": "Peacemakers turned preppers, Nordics unite air power to deter Russia",
+				"url": "https://reuters.com/business/aerospace-defense/peacemakers-turned-preppers-nordics-unite-air-power-deter-russia-2026-12-17/"
+			},
+			{
+				"title": "UK's Burnham to unveil sweeping 10-year plan to reshape Britain",
+				"url": "https://reuters.com/world/uk/uks-burnham-unveil-sweeping-10-year-plan-reshape-britain-2026-12-17/"
+			},
+			{
+				"title": "India coal mine rescue grows grimmer; 33 dead, many missing",
+				"url": "https://reuters.com/world/india/india-coal-mine-rescue-hampered-by-toxic-gas-18-dead-dozens-still-missing-2026-12-17/"
+			},
+			{
+				"title": "India coal mine blast toll rises to 18, hopes of survivors fade",
+				"url": "https://reuters.com/world/asia-pacific/india-coal-mine-blast-death-toll-rises-8-army-joins-rescue-effort-2026-12-16/"
+			},
+			{
+				"title": "EU and India sign free trade agreement",
+				"url": "https://reuters.com/world/india/eu-india-sign-free-trade-agreement-2026-12-16/"
+			},
+			{
+				"title": "Oil prices extend gains as Middle East tanker attacks fan supply concerns",
+				"url": "https://reuters.com/business/energy/oil-prices-rise-middle-east-tanker-attacks-revive-supply-concerns-2026-12-17/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["players on a theatrical stage", "merchants and market keepers"],
+			"symbolFamilies": [
+				"feasts, kitchens, ovens, tables, and empty bowls",
+				"musical instruments, choirs, bells, and broken harmonies",
+				"labyrinths, thresholds, ladders, tunnels, and hidden chambers"
+			],
+			"composition": "three nested circular arenas embedded across the triptych",
+			"atmosphere": "dry ochre heat under a pale, nearly colorless sky",
+			"palette": "verdigris, lapis, ochre, parchment, burgundy, and restrained gold",
+			"scale": "monumental characters surrounded by miniature consequences",
+			"narrativeMotion": "a cycle in which the right panel visually feeds back into the left"
+		}
+	},
+	{
 		"date": "2026-12-16",
 		"displayDate": "December 16, 2026",
 		"image": "/images/news-bosch/2026/12/16.webp",
