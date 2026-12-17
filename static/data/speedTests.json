@@ -3502,5 +3502,13 @@
     "pingMs": 20.3,
     "server": "New York NY",
     "provider": "Optimum Online"
+  },
+  {
+    "timestamp": "2026-12-17 09:00:34",
+    "downloadMbps": 564.22,
+    "uploadMbps": 22.68,
+    "pingMs": 15.4,
+    "server": "New York NY",
+    "provider": "Spectrum"
   }
 ]
