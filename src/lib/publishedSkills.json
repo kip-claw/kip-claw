@@ -8,14 +8,6 @@
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/audiobook/SKILL.md"
 	},
 	{
-		"slug": "chartbeat",
-		"title": "Chartbeat",
-		"description": "Pulls real-time top headlines and traffic data from Chartbeat for reuters.com.",
-		"tag": "Work",
-		"path": "chartbeat/SKILL.md",
-		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/chartbeat/SKILL.md"
-	},
-	{
 		"slug": "cigar-humidor",
 		"title": "Cigar Humidor",
 		"description": "Track cigar additions, aging, smoked cigars and Boveda changes; analyze hourly humidity and validate the website feed.",
@@ -54,14 +46,6 @@
 		"tag": "Media",
 		"path": "milkdrop/SKILL.md",
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/milkdrop/SKILL.md"
-	},
-	{
-		"slug": "morning-message",
-		"title": "Morning Message",
-		"description": "Draft or revise Ben\u2019s Reuters News Applications Desk morning message, including /morning_message, Chartbeat, news pegs, gaggle and an optional run.",
-		"tag": "",
-		"path": "morning-message/SKILL.md",
-		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/morning-message/SKILL.md"
 	},
 	{
 		"slug": "movie-list",
