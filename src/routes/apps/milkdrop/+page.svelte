@@ -13,29 +13,14 @@
 		height: number;
 	};
 
-	type RecorderState = 'idle' | 'loading' | 'ready' | 'recording' | 'complete' | 'error';
-
-	type ButterchurnVisualizer = {
-		connectAudio: (node: AudioNode) => void;
-		loadPreset: (preset: unknown, blendTime?: number) => void;
-		render: () => void;
-		setRendererSize: (width: number, height: number) => void;
-	};
-
-	type ButterchurnModule = {
-		createVisualizer?: (
-			context: AudioContext,
-			canvas: HTMLCanvasElement,
-			options: Record<string, unknown>
-		) => ButterchurnVisualizer;
-		default?: ButterchurnModule;
-	};
-
-	type ButterchurnPresetsModule = {
-		getPresets?: () => Record<string, unknown>;
-		default?: ButterchurnPresetsModule;
-	};
-
+	import {
+		Studio,
+		linkedAudio,
+		getPresetCollection,
+		outputFile,
+		recordingType,
+		record
+	} from '$lib/milkdrop';
 	const copy = copyData as PageCopy;
 
 	const profiles: Profile[] = [
@@ -46,522 +31,514 @@
 
 	let canvasEl: HTMLCanvasElement;
 	let audioEl: HTMLAudioElement;
-	let audioContext: AudioContext | undefined;
-	let sourceNode: MediaElementAudioSourceNode | undefined;
-	let visualizer: ButterchurnVisualizer | undefined;
-	let animationFrame = 0;
-	let sourceObjectUrl = '';
-	let downloadUrl = $state('');
-	let downloadName = $state('milkdrop-social.webm');
-	let selectedFiles = $state<FileList>();
-	let selectedFileKey = '';
-	let fileName = $state('');
-	let outputName = $state('milkdrop-social.webm');
-	let presetNames = $state<string[]>([]);
-	let duration = $state(30);
-	let start = $state(0);
-	let fps = $state(30);
-	let profileKey = $state('square');
-	let preset = $state('random');
-	let status = $state<RecorderState>('idle');
-	let message = $state('Choose an audio file to start.');
-	let presetsCache: Record<string, unknown> | undefined;
-
-	const selectedProfile = $derived(profiles.find((p) => p.key === profileKey) ?? profiles[0]);
-	const canRecord = $derived(!!fileName && status !== 'loading' && status !== 'recording');
-	const canvasStyle = $derived(
-		`aspect-ratio: ${selectedProfile.width} / ${selectedProfile.height};`
-	);
-
-	$effect(() => {
-		const file = selectedFiles?.[0];
-		if (!file) return;
-		const fileKey = `${file.name}:${file.size}:${file.lastModified}`;
-		if (fileKey === selectedFileKey) return;
-		selectedFileKey = fileKey;
-		loadFile(file);
-	});
-
+	let studio: Studio | undefined;
+	let source = $state('File'),
+		link = $state(''),
+		title = $state(''),
+		message = $state(''),
+		problem = $state('');
+	let preset = $state('random'),
+		names = $state<string[]>([]),
+		profileKey = $state('square');
+	let start = $state(0),
+		duration = $state(30),
+		fps = $state(30),
+		output = $state('milkdrop-social');
+	let busy = $state(false),
+		ready = $state(false),
+		mime = $state(''),
+		canMic = $state(false);
+	let result = $state(''),
+		filename = $state(''),
+		show = $state(false);
+	let local = '',
+		mic: MediaStream | undefined,
+		controller: AbortController | undefined;
+	let loadingTimer: number | undefined;
+	const profile = $derived(profiles.find((p) => p.key === profileKey)!);
+	const live = $derived(source === 'Mic');
 	onMount(() => {
-		void loadPresetNames();
+		if (window.AudioContext && window.WebGL2RenderingContext) mime = recordingType();
+		canMic = !!navigator.mediaDevices?.getUserMedia;
+		void getPresetCollection()
+			.then((p) => (names = Object.keys(p).sort((a, b) => a.localeCompare(b))))
+			.catch(() => (problem = 'Presets could not load. Refresh to try again.'));
 	});
-
-	function getAudioContext() {
-		if (!audioContext) {
-			const audioWindow = window as Window & {
-				webkitAudioContext?: typeof AudioContext;
-			};
-			const AudioContextClass = window.AudioContext || audioWindow.webkitAudioContext;
-			if (!AudioContextClass) {
-				throw new Error('This browser does not support Web Audio.');
-			}
-			audioContext = new AudioContextClass();
-		}
-		return audioContext;
+	let pending: AbortController | undefined;
+	function clear() {
+		pending?.abort();
+		clearTimeout(loadingTimer);
+		audioEl.pause();
+		audioEl.removeAttribute('src');
+		audioEl.load();
+		if (local) URL.revokeObjectURL(local);
+		local = '';
+		ready = show = false;
+		title = problem = message = '';
+		start = 0;
+		if (result) URL.revokeObjectURL(result);
+		result = '';
 	}
-
-	function getCaptureStream(element: HTMLAudioElement): MediaStream {
-		const capturable = element as HTMLAudioElement & {
-			captureStream?: () => MediaStream;
-			mozCaptureStream?: () => MediaStream;
-		};
-		const stream = capturable.captureStream?.() ?? capturable.mozCaptureStream?.();
-		if (!stream) {
-			throw new Error('This browser cannot capture audio from the player.');
-		}
-		return stream;
-	}
-
-	function getRecordingMimeType() {
-		const candidates = [
-			'video/mp4;codecs=h264,aac',
-			'video/webm;codecs=vp9,opus',
-			'video/webm;codecs=vp8,opus',
-			'video/webm'
-		];
-		return candidates.find((candidate) => MediaRecorder.isTypeSupported(candidate)) ?? '';
-	}
-
-	function extensionForMimeType(mimeType: string) {
-		return mimeType.includes('mp4') ? 'mp4' : 'webm';
-	}
-
-	function cleanOutputName(extension: string) {
-		const trimmed = outputName.trim() || `milkdrop-social.${extension}`;
-		return trimmed.replace(/\.(mp4|webm)$/i, `.${extension}`);
-	}
-
-	async function loadPresetNames() {
+	async function load(item: File | string) {
+		clear();
+		pending = new AbortController();
+		const { signal } = pending;
+		message = 'Loading audio…';
+		loadingTimer = window.setTimeout(() => {
+			clear();
+			problem = 'Audio timed out. Try another file or link.';
+		}, 30000);
 		try {
-			const presets = await getPresetCollection();
-			presetNames = Object.keys(presets).sort((a, b) => a.localeCompare(b));
-		} catch (error) {
-			console.error(error);
+			const file = typeof item === 'string' ? await linkedAudio(item, signal) : item;
+			if (signal.aborted) return;
+			if (!file.size || file.type.startsWith('text/'))
+				throw new Error('Choose a nonempty audio or video file.');
+			title = typeof item === 'string' ? new URL(item).hostname : item.name;
+			audioEl.src = local = URL.createObjectURL(file);
+		} catch (e) {
+			if (signal.aborted) return;
+			clear();
+			problem =
+				e instanceof TypeError
+					? 'Could not fetch audio. Check the URL and the host’s cross-origin (CORS) policy.'
+					: (e as Error).message;
 		}
 	}
-
-	async function getPresetCollection() {
-		if (presetsCache) return presetsCache;
-		const { default: presetsModule } = (await import('butterchurn-presets')) as {
-			default: ButterchurnPresetsModule;
-		};
-		const butterchurnPresets =
-			presetsModule?.getPresets != null ? presetsModule : presetsModule.default;
-		if (!butterchurnPresets?.getPresets) {
-			throw new Error('Unable to load Butterchurn presets.');
-		}
-		presetsCache = butterchurnPresets.getPresets();
-		return presetsCache;
+	function release() {
+		mic?.getTracks().forEach((t) => t.stop());
+		mic = undefined;
 	}
-
-	function selectPreset(presets: Record<string, unknown>) {
-		const names = Object.keys(presets);
-		const selectedName =
-			preset.trim() === '' || preset.trim().toLowerCase() === 'random'
-				? names[Math.floor(Math.random() * names.length)]
-				: preset.trim();
-		const selectedPreset = presets[selectedName];
-		if (!selectedPreset) {
-			throw new Error(`Preset not found: ${preset}`);
-		}
-		return selectedPreset;
+	function cancel() {
+		controller?.abort();
+		release();
 	}
-
-	async function ensureVisualizer() {
-		status = 'loading';
-		message = 'Loading visualizer...';
-
-		const [{ default: butterchurnModule }, presets] = await Promise.all([
-			import('butterchurn') as Promise<{ default: ButterchurnModule }>,
-			getPresetCollection()
-		]);
-		const butterchurn =
-			butterchurnModule?.createVisualizer != null ? butterchurnModule : butterchurnModule.default;
-		if (!butterchurn?.createVisualizer) {
-			throw new Error('Unable to load Butterchurn.');
-		}
-		const context = getAudioContext();
-
-		if (!sourceNode) {
-			sourceNode = context.createMediaElementSource(audioEl);
-		}
-
-		if (!visualizer) {
-			visualizer = butterchurn.createVisualizer(context, canvasEl, {
-				width: selectedProfile.width,
-				height: selectedProfile.height,
-				pixelRatio: 1,
-				textureRatio: 1
-			}) as ButterchurnVisualizer;
-			visualizer.connectAudio(sourceNode);
-			sourceNode.connect(context.destination);
-		}
-
-		visualizer.setRendererSize(selectedProfile.width, selectedProfile.height);
-		visualizer.loadPreset(selectPreset(presets), 0);
-		status = 'ready';
-		message = 'Ready to record.';
-	}
-
-	function renderFrame() {
-		visualizer?.render();
-		animationFrame = requestAnimationFrame(renderFrame);
-	}
-
-	function stopRenderLoop() {
-		if (animationFrame) {
-			cancelAnimationFrame(animationFrame);
-			animationFrame = 0;
-		}
-	}
-
-	function downloadBlob(blob: Blob, mimeType: string) {
-		if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-		const extension = extensionForMimeType(mimeType);
-		downloadName = cleanOutputName(extension);
-		downloadUrl = URL.createObjectURL(blob);
-	}
-
-	function loadFile(file: File) {
-		if (sourceObjectUrl) URL.revokeObjectURL(sourceObjectUrl);
-		if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-		downloadUrl = '';
-		sourceObjectUrl = URL.createObjectURL(file);
-		audioEl.src = sourceObjectUrl;
-		fileName = file.name;
-		status = 'idle';
-		message = 'File loaded. Record when ready.';
-	}
-
-	async function waitForAudioMetadata() {
-		if (audioEl.readyState >= HTMLMediaElement.HAVE_METADATA) return;
-		await new Promise<void>((resolve, reject) => {
-			audioEl.onloadedmetadata = () => resolve();
-			audioEl.onerror = () => reject(new Error('Unable to load that audio file.'));
-			audioEl.load();
-		});
-	}
-
-	async function recordVideo() {
-		try {
-			if (!fileName) return;
-			await ensureVisualizer();
-
-			const context = getAudioContext();
-			await context.resume();
-			await waitForAudioMetadata();
-			audioEl.pause();
-			const maxStart = Number.isFinite(audioEl.duration) ? Math.max(audioEl.duration - 0.25, 0) : 0;
-			audioEl.currentTime = Math.min(start, maxStart);
-
-			const mimeType = getRecordingMimeType();
-			const canvasStream = canvasEl.captureStream(fps);
-			const audioStream = getCaptureStream(audioEl);
-			const stream = new MediaStream([
-				...canvasStream.getVideoTracks(),
-				...audioStream.getAudioTracks()
-			]);
-			const chunks: Blob[] = [];
-			const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-
-			recorder.ondataavailable = (recorderEvent) => {
-				if (recorderEvent.data.size > 0) chunks.push(recorderEvent.data);
-			};
-
-			const stopped = new Promise<void>((resolve) => {
-				recorder.onstop = () => resolve();
-			});
-
-			status = 'recording';
-			message = 'Recording...';
-			recorder.start(1000);
-			renderFrame();
-			await audioEl.play();
-			await new Promise((resolve) => setTimeout(resolve, duration * 1000));
-			audioEl.pause();
-			stopRenderLoop();
-			recorder.stop();
-			stream.getTracks().forEach((track) => track.stop());
-			await stopped;
-
-			const resolvedMimeType = mimeType || chunks[0]?.type || 'video/webm';
-			downloadBlob(new Blob(chunks, { type: resolvedMimeType }), resolvedMimeType);
-			status = 'complete';
-			message = 'Recording complete.';
-		} catch (error) {
-			stopRenderLoop();
-			status = 'error';
-			message = error instanceof Error ? error.message : 'Unable to record video.';
-		}
-	}
-
 	onDestroy(() => {
-		stopRenderLoop();
-		if (sourceObjectUrl) URL.revokeObjectURL(sourceObjectUrl);
-		if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-		void audioContext?.close();
+		cancel();
+		if (audioEl) clear();
+		studio?.close();
 	});
+	async function run() {
+		if (busy) return;
+		if (!live && (!ready || !Number.isFinite(audioEl.duration) || start >= audioEl.duration)) {
+			problem = 'Choose a start before the end of the track.';
+			return;
+		}
+		busy = true;
+		problem = '';
+		message = 'Preparing…';
+		audioEl.pause();
+		controller = new AbortController();
+		const signal = controller.signal;
+		try {
+			studio ??= new Studio(audioEl, canvasEl);
+			const resumed = studio.context.resume();
+			if (live) {
+				message = 'Waiting for microphone permission…';
+				const request = navigator.mediaDevices.getUserMedia({ audio: true });
+				void request.then(
+					(stream) => {
+						if (signal.aborted) stream.getTracks().forEach((t) => t.stop());
+					},
+					() => {}
+				);
+				mic = await Promise.race([
+					request,
+					new Promise<never>((_, reject) =>
+						signal.addEventListener('abort', () => reject(signal.reason), { once: true })
+					)
+				]);
+			}
+			await resumed;
+			signal.throwIfAborted();
+			await studio.prepare(profile.width, profile.height, preset);
+			signal.throwIfAborted();
+			if (!live) audioEl.currentTime = start;
+			message = 'Preparing video…';
+			show = true;
+			const blob = await record(studio, audioEl, mic, duration, fps, mime, signal, () => {
+				message = live ? 'Recording microphone…' : 'Recording…';
+			});
+			signal.throwIfAborted();
+			if (result) URL.revokeObjectURL(result);
+			result = URL.createObjectURL(blob);
+			filename = outputFile(output, blob.type);
+			message = 'Recording complete.';
+			const a = document.createElement('a');
+			a.href = result;
+			a.download = filename;
+			a.click();
+		} catch (e) {
+			show = false;
+			message = signal.aborted ? 'Recording canceled.' : '';
+			if (!signal.aborted)
+				problem =
+					e instanceof DOMException && e.name === 'NotAllowedError'
+						? 'Microphone access denied. Allow access or choose another source.'
+						: (e as Error).message;
+		} finally {
+			release();
+			busy = false;
+		}
+	}
 </script>
 
 <Seo {...copy.seo} />
-
 <ArticlePage wide>
 	<PageHeader {...copy.header!} />
-
-	<section class="maker" aria-label="MilkDrop recorder">
-		<div class="workspace">
-			<div class="preview" style={canvasStyle}>
+	<section aria-label="MilkDrop recorder">
+		<div class="stage">
+			<div class="screen">
 				<canvas
 					bind:this={canvasEl}
-					width={selectedProfile.width}
-					height={selectedProfile.height}
-					aria-label="MilkDrop preview"
+					width={profile.width}
+					height={profile.height}
+					aria-label="MilkDrop visualization"
+					class:hidden={!show}
 				></canvas>
-			</div>
-			<audio bind:this={audioEl} controls></audio>
-		</div>
-
-		<form aria-label="Recording controls" onsubmit={(event) => event.preventDefault()}>
-			<label>
-				<span>Audio file</span>
-				<input type="file" accept="audio/*,video/*" bind:files={selectedFiles} />
-			</label>
-
-			<div class="field-grid">
-				<label>
-					<span>Output file</span>
-					<input type="text" bind:value={outputName} />
-				</label>
-				<label>
-					<span>Preset</span>
-					<select bind:value={preset}>
-						<option value="random">Random</option>
-						{#each presetNames as presetName}
-							<option value={presetName}>{presetName}</option>
+				{#if !show}
+					<svg viewBox="0 0 440 180" aria-hidden="true">
+						{#each Array(31) as _, i}
+							<path
+								d={`M0 90 C100 90 110 ${-130 + i * 10} 220 ${65 + i * 2} S340 90 440 90`}
+								stroke={i < 16 ? '#f68c76' : '#90d5b4'}
+								fill="none"
+								opacity=".72"
+							/>
 						{/each}
-					</select>
-				</label>
+					</svg>
+				{/if}
 			</div>
-
-			<div class="field-grid field-grid--thirds">
-				<label>
-					<span>Duration</span>
-					<input type="number" min="5" max="180" step="1" bind:value={duration} />
-				</label>
-				<label>
-					<span>Start</span>
-					<input type="number" min="0" step="1" bind:value={start} />
-				</label>
-				<label>
-					<span>FPS</span>
-					<input type="number" min="15" max="60" step="1" bind:value={fps} />
-				</label>
+			<div class="meter">
+				<span
+					>{busy
+						? message.startsWith('Recording')
+							? '● REC'
+							: 'PREPARING'
+						: show
+							? 'LAST TAKE'
+							: 'MILKDROP'}</span
+				>{profile.width} × {profile.height}
 			</div>
-
-			<fieldset>
-				<legend>Frame</legend>
-				<div class="profile-options">
-					{#each profiles as profile}
-						<label class="profile-option" class:active={profile.key === profileKey}>
-							<input type="radio" bind:group={profileKey} value={profile.key} />
-							<span>{profile.label}</span>
-						</label>
+			<audio
+				bind:this={audioEl}
+				crossorigin="anonymous"
+				controls={!busy && ready && !live}
+				onloadedmetadata={() => {
+					if (!audioEl.hasAttribute('src')) return;
+					clearTimeout(loadingTimer);
+					message = '';
+					ready = Number.isFinite(audioEl.duration) && audioEl.duration > 0;
+					if (!ready) problem = 'Choose a track with a fixed duration.';
+				}}
+				onerror={() => {
+					if (audioEl.hasAttribute('src')) {
+						clear();
+						problem =
+							source === 'Link'
+								? 'Use a direct audio link. The host must allow cross-origin playback (CORS).'
+								: 'This browser could not play the file.';
+					}
+				}}
+			></audio>
+		</div>
+		<form
+			onsubmit={(e) => {
+				e.preventDefault();
+				void run();
+			}}
+		>
+			<fieldset disabled={busy}>
+				<legend>Audio source</legend>
+				<div class="choices">
+					{#each ['File', 'Link', 'Mic'] as mode}
+						<button
+							type="button"
+							aria-pressed={source === mode}
+							onclick={() => {
+								if (source !== mode) {
+									clear();
+									source = mode;
+								}
+							}}>{mode}</button
+						>
 					{/each}
 				</div>
-			</fieldset>
-
-			<div class="actions">
-				<button type="button" onclick={recordVideo} disabled={!canRecord}>
-					{status === 'recording' ? 'Recording' : 'Record video'}
-				</button>
-				{#if downloadUrl}
-					<a class="download-button" href={downloadUrl} download={downloadName}>Download video</a>
+				{#if live}
+					<small
+						>{canMic
+							? 'Mic access starts when you record and stops with the clip. No speaker playback.'
+							: 'Microphone unavailable. Use HTTPS and a supported browser.'}</small
+					>
+				{:else if source === 'File'}
+					<label
+						class="drop"
+						ondragover={(e) => e.preventDefault()}
+						ondrop={(e) => {
+							e.preventDefault();
+							if (!busy && e.dataTransfer?.files[0]) load(e.dataTransfer.files[0]);
+						}}
+					>
+						<input
+							type="file"
+							accept="audio/*,video/*"
+							onchange={(e) => {
+								const f = e.currentTarget.files?.[0];
+								if (f) load(f);
+								e.currentTarget.value = '';
+							}}
+						/>
+						{title || 'Drop a file or browse'}</label
+					>
+				{:else}
+					<div class="url">
+						<input
+							type="url"
+							aria-label="Direct HTTPS audio link"
+							placeholder="https://…/track.mp3"
+							bind:value={link}
+							oninput={() => clear()}
+							onkeydown={(e) => {
+								if (e.key === 'Enter') {
+									e.preventDefault();
+									load(link);
+								}
+							}}
+						/><button type="button" onclick={() => load(link)}>Load</button>
+					</div>
+					<small>Direct audio up to 100 MB. The host must allow cross-origin access.</small>
 				{/if}
-				<span class:status-error={status === 'error'}>{message}</span>
+				<label
+					>Preset<select bind:value={preset}
+						><option value="random">Random</option>{#each names as name}<option>{name}</option
+							>{/each}</select
+					></label
+				>
+				<div>Frame</div>
+				<div class="choices">
+					{#each profiles as p}
+						<button
+							type="button"
+							aria-pressed={profileKey === p.key}
+							onclick={() => {
+								profileKey = p.key;
+								show = false;
+							}}>{p.label}</button
+						>
+					{/each}
+				</div>
+				<div class="numbers">
+					<label
+						>Length (s)<input
+							type="number"
+							min="5"
+							max="180"
+							required
+							bind:value={duration}
+						/></label
+					>
+					{#if !live}<label
+							>Start (s)<input type="number" min="0" required bind:value={start} /></label
+						>{/if}
+				</div>
+				<details>
+					<summary>Export settings</summary><label
+						>FPS<input type="number" min="15" max="60" required bind:value={fps} /></label
+					>
+					<label>Output name<input bind:value={output} /></label>
+				</details>
+			</fieldset>
+			{#if busy}<button type="button" onclick={cancel}>Cancel</button>
+			{:else}<button class="record" disabled={!mime || !names.length || !(live ? canMic : ready)}
+					>Record video</button
+				>{/if}
+			<div role="status" class:error={!!problem}>
+				{!mime
+					? 'Recording requires Web Audio, WebGL 2, canvas capture and MediaRecorder.'
+					: problem || message}
 			</div>
+			{#if result}<a href={result} download={filename}>Download {filename}</a>{/if}
 		</form>
 	</section>
+	<small
+		>Files and recordings stay in your browser. Links load directly from the audio host. Use audio
+		you have permission to share.</small
+	>
 </ArticlePage>
 
 <style>
-	.maker {
+	summary {
+		cursor: pointer;
+		color: var(--color-accent-secondary);
+		padding: 6px 0;
+	}
+	details label {
+		margin-top: 8px;
+	}
+	form .numbers {
+		grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+	}
+	.screen {
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	}
+
+	section {
 		display: grid;
-		grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1fr);
-		gap: var(--space-7);
+		grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+		gap: clamp(20px, 4vw, 54px);
 		align-items: start;
-		margin-bottom: var(--space-8);
+		margin: 24px 0;
 	}
-
-	.workspace,
-	form {
-		border-top: 2px solid var(--color-text);
-		padding-top: var(--space-4);
-	}
-
-	.workspace {
-		display: grid;
-		gap: 0;
-	}
-
-	.preview {
+	.stage {
+		background: #101d19;
+		color: #f7f5ef;
+		padding: 16px;
+		border-radius: 12px;
 		overflow: hidden;
-		width: 100%;
-		max-height: min(70vh, 720px);
-		border: 1px solid var(--color-line);
-		background: #050505;
 	}
-
-	canvas {
-		display: block;
+	.screen {
+		aspect-ratio: 1;
+		display: grid;
+		place-items: center;
+		background: radial-gradient(ellipse, #203d33, #07120f 72%);
+		overflow: hidden;
+	}
+	canvas,
+	svg {
 		width: 100%;
 		height: 100%;
+		object-fit: contain;
+		min-width: 0;
+		min-height: 0;
 	}
-
-	audio {
-		display: block;
+	.hidden {
+		display: none;
+	}
+	.meter {
+		display: flex;
+		justify-content: space-between;
+		font: 12px var(--font-family-mono);
+		margin-top: 14px;
+		letter-spacing: 0.06em;
+	}
+	.meter span {
+		color: #ff9984;
+	}
+	audio[controls] {
 		width: 100%;
-		height: 44px;
+		margin-top: 15px;
+		display: block;
 	}
-
-	form {
+	form,
+	fieldset,
+	label {
 		display: grid;
-		gap: var(--space-4);
+		min-width: 0;
+		gap: 8px;
+		font: 600 14px var(--font-family-sans);
+		overflow-wrap: anywhere;
 	}
-
-	label,
 	fieldset {
-		display: grid;
-		gap: var(--space-2);
+		border: none;
+		padding: 0;
+		margin: 0;
+		gap: 13px;
+		grid-template-columns: minmax(0, 1fr);
 	}
-
-	label span,
 	legend {
-		color: var(--color-muted);
-		font-size: var(--font-size-xs);
-		font-weight: var(--font-weight-bold);
-		text-transform: uppercase;
+		padding: 0;
+		margin-bottom: 8px;
 	}
-
+	input,
+	button,
+	select,
+	.drop {
+		font: inherit;
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+		border: 1px solid #918f85;
+		color: inherit;
+		border-radius: 6px;
+		background: transparent;
+		padding: 10px 8px;
+		min-height: 44px;
+	}
 	input,
 	select {
-		width: 100%;
-		border: 1px solid var(--color-line);
-		border-radius: 4px;
-		background: var(--color-background);
-		color: var(--color-text);
-		font: inherit;
-		padding: var(--space-3);
+		font-weight: 400;
+		background: #fffdf8;
+		font-size: 16px;
 	}
-
-	input[type='file'],
-	select {
+	button,
+	.drop {
+		text-align: center;
 		cursor: pointer;
 	}
-
-	input:focus,
-	select:focus {
-		outline: 2px solid var(--color-accent);
-		outline-offset: -1px;
-	}
-
-	.field-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-4);
-	}
-
-	.field-grid--thirds {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	fieldset {
-		margin: 0;
-		padding: 0;
-		border: 0;
-	}
-
-	.profile-options {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-2);
-	}
-
-	.profile-option {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: 44px;
-		border: 1px solid var(--color-line);
-		border-radius: 4px;
-		padding: var(--space-2) var(--space-3);
-		cursor: pointer;
-	}
-
-	.profile-option.active {
+	button[aria-pressed='true'] {
+		color: white;
+		background: var(--color-text);
 		border-color: var(--color-text);
 	}
-
-	.profile-option input {
-		width: auto;
-		margin: 0;
-		accent-color: var(--color-accent);
+	.choices,
+	.numbers,
+	.url {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 6px;
 	}
-
-	.profile-option span {
-		color: var(--color-text);
-		font-size: var(--font-size-sm);
-		text-transform: none;
+	.choices button {
+		font-size: 13px;
+		padding: 6px 2px;
 	}
-
-	.actions {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: var(--space-3);
-		margin-bottom: var(--space-4);
+	.url {
+		grid-template-columns: 1fr auto;
 	}
-
-	button,
-	.download-button {
-		border: 1px solid var(--color-text);
-		border-radius: 4px;
-		background: var(--color-text);
-		color: var(--color-background);
-		font: inherit;
-		font-weight: var(--font-weight-bold);
-		padding: var(--space-2) var(--space-4);
-		text-decoration: none;
+	.drop {
+		position: relative;
+		border: dashed 1px var(--color-accent-secondary);
+		color: var(--color-accent-secondary);
+		padding: 18px;
+	}
+	.drop input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		height: 100%;
 		cursor: pointer;
 	}
-
+	.drop:focus-within,
+	button:hover:not(:disabled) {
+		outline: 2px solid var(--color-accent-secondary);
+		outline-offset: 2px;
+	}
+	.record {
+		background: var(--color-accent);
+		color: white;
+		border: none;
+		margin-top: 8px;
+		font-size: 16px;
+	}
 	button:disabled {
-		cursor: not-allowed;
-		opacity: 0.45;
+		opacity: 0.6;
+		cursor: default;
 	}
-
-	.actions span {
+	small,
+	[role='status'] {
+		font: 400 14px/1.45 var(--font-family-sans);
 		color: var(--color-muted);
-		font-size: var(--font-size-sm);
 	}
-
-	.actions .status-error {
+	.error {
 		color: var(--color-accent);
 	}
-
-	@media (max-width: 900px) {
-		.workspace {
-			order: 2;
+	@media (max-width: 800px) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
 		}
-
-		form {
-			order: 1;
+		.screen {
+			aspect-ratio: 16/9;
 		}
-
-		.maker,
-		.field-grid,
-		.field-grid--thirds,
-		.profile-options {
-			grid-template-columns: 1fr;
+		.stage {
+			padding: 10px;
 		}
 	}
 </style>

@@ -1,9 +1,9 @@
 seo:
   title: Milkdrop Maker | Kip
-  description: Record a shareable MilkDrop-style video from an uploaded audio file
+  description: Record a MilkDrop video from a file, a direct audio link or your microphone.
   url: https://kip.computer/apps/milkdrop/
 
 header:
   eyebrow: Apps
   title: Milkdrop Maker
-  deck: Turn any audio file into a ready-to-share data visualization
+  deck: Turn a track or your own voice into a music video
