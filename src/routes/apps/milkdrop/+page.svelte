@@ -359,10 +359,6 @@
 			{#if result}<a href={result} download={filename}>Download {filename}</a>{/if}
 		</form>
 	</section>
-	<small
-		>Files and recordings stay in your browser. Links load directly from the audio host. Use audio
-		you have permission to share.</small
-	>
 </ArticlePage>
 
 <style>
