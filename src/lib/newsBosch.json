@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-18",
+		"displayDate": "December 18, 2026",
+		"image": "/images/news-bosch/2026/12/18.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-18T10:06:01.545788Z",
+		"sourceRetrievedAt": "2026-12-18T10:00:42.745061Z",
+		"themes": [
+			{
+				"name": "The Descent Without Return",
+				"interpretation": "India's deadly mine blast turns the downward journey to work into an increasingly desperate search for survivors.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "The First Day Returns",
+				"interpretation": "Renewed European urgency and a reported attack on the Crimean Bridge make the war appear simultaneously to restart and advance.",
+				"storyRanks": [2, 8]
+			},
+			{
+				"name": "The Conductor Meets Refusal",
+				"interpretation": "Republican defiance reveals the limits of presidential command as followers become an opposing chorus.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "An Upper Chamber Unfinished",
+				"interpretation": "The push for consensus on a new British Senate places institutional reconstruction beneath the unusual pressure of royal intervention.",
+				"storyRanks": [4]
+			},
+			{
+				"name": "The Home Becomes Arsenal",
+				"interpretation": "Japan's largest postwar military buildup carries national defense preparations into the spaces of production and domestic life.",
+				"storyRanks": [5]
+			},
+			{
+				"name": "Protection And Price Discord",
+				"interpretation": "An American market shielded from Chinese cars and European disputes over inflation forecasts expose competing visions of economic security.",
+				"storyRanks": [6, 9]
+			}
+		],
+		"stories": [
+			{
+				"title": "India coal mine blast kills 42, few hopes left for trapped workers",
+				"url": "https://reuters.com/world/india/rescuers-battle-toxic-gases-survival-hopes-fade-india-coal-mine-36-killed-2026-12-18/"
+			},
+			{
+				"title": "Ukraine's Zelenskiy says European response this week was like first day of the war",
+				"url": "https://reuters.com/world/ukraines-zelenskiy-says-european-response-this-week-was-like-first-day-war-2026-12-17/"
+			},
+			{
+				"title": "A day of Republican defiance exposes the limits of Trump's power",
+				"url": "https://reuters.com/legal/government/day-republican-defiance-exposes-limits-trumps-power-2026-12-17/"
+			},
+			{
+				"title": "UK PM Burnham wants consensus on new Senate after rare intervention by King",
+				"url": "https://reuters.com/world/uk/uk-pm-burnham-wants-consensual-path-new-400-member-senate-2026-12-18/"
+			},
+			{
+				"title": "Japan's biggest postwar military buildup reaches factories and homes",
+				"url": "https://reuters.com/world/china/japans-biggest-postwar-military-buildup-reaches-factories-homes-2026-12-18/"
+			},
+			{
+				"title": "Ban on Chinese cars makes US auto market envy of the world",
+				"url": "https://reuters.com/legal/government/ban-chinese-cars-makes-us-auto-market-envy-world-2026-12-17/"
+			},
+			{
+				"title": "Two air traffic controllers who left work before New York crash not fired, union says",
+				"url": "https://reuters.com/world/us/two-air-traffic-controllers-who-left-work-before-new-york-crash-not-fired-union-2026-12-17/"
+			},
+			{
+				"title": "Ukraine attacks Crimean Bridge, Moscow-installed official says",
+				"url": "https://reuters.com/world/europe/ukraine-attacks-crimean-bridge-moscow-installed-official-says-2026-12-18/"
+			},
+			{
+				"title": "ECB policymakers sparred over higher inflation projections, sources say",
+				"url": "https://reuters.com/business/finance/ecb-policymakers-sparred-over-higher-inflation-projections-sources-say-2026-12-18/"
+			},
+			{
+				"title": "New Johannesburg mayor's ANC alliance complicates his campaign to fix the city",
+				"url": "https://reuters.com/world/africa/new-johannesburg-mayors-anc-alliance-complicates-his-campaign-fix-city-2026-12-17/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["artisans and instrument makers", "scholars and alchemists"],
+			"symbolFamilies": [
+				"books, maps, mirrors, lenses, and cabinets of curiosities",
+				"musical instruments, choirs, bells, and broken harmonies",
+				"ruins, scaffolds, towers, arches, and impossible dwellings"
+			],
+			"composition": "a continuous procession moving through all three panels",
+			"atmosphere": "clear winter light with long blue shadows",
+			"palette": "dry clay, straw yellow, olive, turquoise, and dark crimson",
+			"scale": "a gradual shift from human scale to cosmic scale across the panels",
+			"narrativeMotion": "mirrored actions whose meanings reverse from one panel to the next"
+		}
+	},
+	{
 		"date": "2026-12-17",
 		"displayDate": "December 17, 2026",
 		"image": "/images/news-bosch/2026/12/17.webp",
