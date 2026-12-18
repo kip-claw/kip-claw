@@ -175,6 +175,8 @@
 		outline: 1px solid var(--color-background);
 	}
 	.tier {
+		white-space: nowrap;
+		min-width: max-content;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
