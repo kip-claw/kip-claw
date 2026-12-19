@@ -3526,5 +3526,13 @@
     "pingMs": 10.0,
     "server": "New York NY",
     "provider": "Spectrum"
+  },
+  {
+    "timestamp": "2026-12-18 21:00:14",
+    "downloadMbps": 90.92,
+    "uploadMbps": 22.88,
+    "pingMs": 17.2,
+    "server": "New York NY",
+    "provider": "Tata Communications"
   }
 ]
