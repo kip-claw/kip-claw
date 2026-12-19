@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-19",
+		"displayDate": "December 19, 2026",
+		"image": "/images/news-bosch/2026/12/19.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-19T10:06:01.970469Z",
+		"sourceRetrievedAt": "2026-12-19T10:00:43.029384Z",
+		"themes": [
+			{
+				"name": "The Oven Becomes a Well",
+				"interpretation": "Rescuers reach into the mine to retrieve life, while deadly gas and rising water turn the same passage into a barrier.",
+				"storyRanks": [1, 4]
+			},
+			{
+				"name": "Thirty Five Frozen Harvests",
+				"interpretation": "A killing gives way to a prison sentence, turning the passage of years from a promise of growth into a measure of confinement.",
+				"storyRanks": [2]
+			},
+			{
+				"name": "The Table Withdraws Its Chairs",
+				"interpretation": "Young workers approach employment as an invitation to participate, while mounting evidence suggests AI is removing their places.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "The Gate Reverses Favor",
+				"interpretation": "Exclusion changes direction as a minister calls for hosts barring Russian athletes to lose events, while once-shunned Chinese brands become desirable luxury tenants.",
+				"storyRanks": [5, 8]
+			},
+			{
+				"name": "Vacant Seats Borrow Keepers",
+				"interpretation": "Institutional leadership becomes provisional as a university chancellor retreats amid allegations and a stalled UN succession points toward a caretaker.",
+				"storyRanks": [6, 9]
+			},
+			{
+				"name": "Authority Changes Table Sides",
+				"interpretation": "Legal authority reverses roles as a Republican-led state challenges the DOJ over Epstein and a DOJ advocate gains a judicial seat.",
+				"storyRanks": [7, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "India coal mine rescue resumes despite deadly gases, death toll hits 42",
+				"url": "https://reuters.com/world/india/rescuers-battle-toxic-gases-survival-hopes-fade-india-coal-mine-36-killed-2026-12-18/"
+			},
+			{
+				"title": "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO",
+				"url": "https://reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/"
+			},
+			{
+				"title": "Young people fear AI is taking their jobs. Mounting evidence suggests they're right",
+				"url": "https://reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/"
+			},
+			{
+				"title": "Hopes for India coal-mine blast survivors fade as flooding hampers rescue",
+				"url": "https://reuters.com/world/india/hopes-fade-survivors-india-coal-mine-blast-with-42-dead-2026-12-19/"
+			},
+			{
+				"title": "Countries barring Russian athletes should lose right to host events, says sports minister",
+				"url": "https://reuters.com/sports/athletics/countries-barring-russian-athletes-should-lose-right-host-events-says-sports-2026-12-18/"
+			},
+			{
+				"title": "Cambridge University chancellor steps back from duties over 'serious misconduct' allegations",
+				"url": "https://reuters.com/business/media-telecom/cambridge-university-chancellor-steps-back-duties-over-serious-misconduct-2026-12-19/"
+			},
+			{
+				"title": "Republican-led state becomes first to sue DOJ over Epstein after Trump veto override",
+				"url": "https://reuters.com/legal/government/republican-led-state-becomes-first-sue-doj-over-epstein-after-trump-veto-2026-12-18/"
+			},
+			{
+				"title": "Once shunned, Chinese brands become prized tenants at Shanghai's luxury malls",
+				"url": "https://reuters.com/business/retail-consumer/once-shunned-chinese-brands-become-prized-tenants-shanghais-luxury-malls-2026-12-19/"
+			},
+			{
+				"title": "UN to pick caretaker chief after no deal on secretary-general, diplomat says",
+				"url": "https://reuters.com/world/china/un-pick-caretaker-chief-after-no-deal-secretary-general-diplomat-says-2026-12-18/"
+			},
+			{
+				"title": "DOJ lawyer who defended Trump policies wins Senate confirmation for judgeship",
+				"url": "https://reuters.com/legal/government/doj-lawyer-who-defended-trump-policies-wins-senate-confirmation-judgeship-2026-12-18/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["hybrid human-machine attendants", "artisans and instrument makers"],
+			"symbolFamilies": [
+				"feasts, kitchens, ovens, tables, and empty bowls",
+				"gardens, seeds, roots, grafts, and strange fruit",
+				"celestial bodies, eclipses, comets, clocks, and constellations"
+			],
+			"composition": "a continuous procession moving through all three panels",
+			"atmosphere": "clear winter light with long blue shadows",
+			"palette": "moonlit indigo, silver, chalk white, ember orange, and muted violet",
+			"scale": "tiny figures navigating architecture that behaves like a living organism",
+			"narrativeMotion": "mirrored actions whose meanings reverse from one panel to the next"
+		}
+	},
+	{
 		"date": "2026-12-18",
 		"displayDate": "December 18, 2026",
 		"image": "/images/news-bosch/2026/12/18.webp",
