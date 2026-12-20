@@ -3542,5 +3542,13 @@
     "pingMs": 21.6,
     "server": "New York NY",
     "provider": "Tata Communications"
+  },
+  {
+    "timestamp": "2026-12-19 21:00:14",
+    "downloadMbps": 579.64,
+    "uploadMbps": 22.82,
+    "pingMs": 10.2,
+    "server": "New York NY",
+    "provider": "Nitel"
   }
 ]
