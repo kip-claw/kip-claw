@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-20",
+		"displayDate": "December 20, 2026",
+		"image": "/images/news-bosch/2026/12/20.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-20T10:05:57.271778Z",
+		"sourceRetrievedAt": "2026-12-20T10:00:42.858699Z",
+		"themes": [
+			{
+				"name": "The Nest Turns Inward",
+				"interpretation": "Calls to topple a government collide with renewed street violence, making political authority and public assembly parts of the same rupture.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Fifty Bells Below Ground",
+				"interpretation": "Rising mine deaths, hazardous rescue efforts and families preparing for loss converge in a struggle between hope and mourning.",
+				"storyRanks": [2, 5, 8]
+			},
+			{
+				"name": "Protected Gardens, Displaced Seedlings",
+				"interpretation": "Trade barriers shelter the American car market while evidence of AI-driven job displacement deepens young workers' insecurity.",
+				"storyRanks": [3, 9]
+			},
+			{
+				"name": "Defense Muted, Listening Renewed",
+				"interpretation": "The Senate's blocked defense bill and renewed surveillance authority create a discordant pairing of legislative restraint and expanded listening.",
+				"storyRanks": [4]
+			},
+			{
+				"name": "Rival Voices, Uncertain Chorus",
+				"interpretation": "A confrontation with hecklers and a prominently reported plenary speech place contested and choreographed political voices side by side.",
+				"storyRanks": [6, 7]
+			},
+			{
+				"name": "The Fuel Garden Stung",
+				"interpretation": "The coalition's report of a drone strike on a Jeddah gas company adds infrastructure vulnerability to the day's simultaneous political and economic shocks.",
+				"storyRanks": [10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent",
+				"url": "https://reuters.com/world/middle-east/netanyahu-calls-toppling-eisenkots-government-tel-aviv-protests-again-turn-2026-12-19/"
+			},
+			{
+				"title": "Grief and anger mount as death toll rises to 50 in India mine blast",
+				"url": "https://reuters.com/world/india/hopes-fade-survivors-india-coal-mine-blast-with-42-dead-2026-12-19/"
+			},
+			{
+				"title": "Ban on Chinese cars makes US auto market envy of the world",
+				"url": "https://reuters.com/legal/government/ban-chinese-cars-makes-us-auto-market-envy-world-2026-12-17/"
+			},
+			{
+				"title": "US Senate blocks defense policy bill; approves FISA renewal",
+				"url": "https://reuters.com/world/us/us-senate-blocks-defense-policy-bill-approves-fisa-renewal-2026-12-20/"
+			},
+			{
+				"title": "Families prepare for worst as India coal mine rescue enters final phase",
+				"url": "https://reuters.com/world/india/army-divers-join-india-coal-mine-rescue-scant-hope-survivors-week-2026-12-20/"
+			},
+			{
+				"title": "Vance calls out hecklers at key conservative event",
+				"url": "https://reuters.com/world/us/vance-tests-2028-message-with-young-conservatives-after-republican-midterm-2026-12-19/"
+			},
+			{
+				"title": "North Korean leader Kim makes 'important speech' at plenary meeting, KCNA reports",
+				"url": "https://reuters.com/world/asia-pacific/north-korean-leader-kim-makes-important-speech-plenary-meeting-kcna-reports-2026-12-19/"
+			},
+			{
+				"title": "India coal mine rescue resumes despite deadly gases, death toll hits 42",
+				"url": "https://reuters.com/world/india/rescuers-battle-toxic-gases-survival-hopes-fade-india-coal-mine-36-killed-2026-12-18/"
+			},
+			{
+				"title": "Young people fear AI is taking their jobs. Mounting evidence suggests they're right",
+				"url": "https://reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/"
+			},
+			{
+				"title": "Saudi-led coalition says Houthi drone struck gas company in Jeddah",
+				"url": "https://reuters.com/world/middle-east/saudi-led-coalition-says-houthi-drone-struck-gas-company-jeddah-2026-12-20/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["gardeners and field workers", "sailors and navigators"],
+			"symbolFamilies": [
+				"animals, insects, shells, nests, and migrating flocks",
+				"musical instruments, choirs, bells, and broken harmonies",
+				"gardens, seeds, roots, grafts, and strange fruit"
+			],
+			"composition": "three balanced panels with one recurring object crossing every boundary",
+			"atmosphere": "humid summer haze before a storm",
+			"palette": "deep forest green, plum, old gold, pale cyan, and soot",
+			"scale": "alternating intimate foreground vignettes and immense distant structures",
+			"narrativeMotion": "several stories colliding simultaneously rather than unfolding in sequence"
+		}
+	},
+	{
 		"date": "2026-12-19",
 		"displayDate": "December 19, 2026",
 		"image": "/images/news-bosch/2026/12/19.webp",
