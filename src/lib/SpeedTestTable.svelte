@@ -41,6 +41,7 @@
 <DataTable
 	rows={recentTests}
 	{columns}
+	compactRows
 	heading="Log"
 	headingId="speed-table-title"
 	countText="Showing {recentTests.length} most recent of {tests.length} tests logged"
@@ -48,11 +49,11 @@
 	initialSortDirection="desc"
 >
 	{#snippet row(test: SpeedTest)}
-		<td>{formatDateTime.format(parseSpeedTestDate(test.timestamp))}</td>
-		<td class="numeric">{test.downloadMbps.toFixed(2)}</td>
-		<td class="numeric">{test.uploadMbps.toFixed(2)}</td>
-		<td class="numeric">{test.pingMs.toFixed(1)}</td>
-		<td>{test.server}</td>
-		<td>{test.provider}</td>
+		<td data-label="Time">{formatDateTime.format(parseSpeedTestDate(test.timestamp))}</td>
+		<td data-label="Download" class="numeric">{test.downloadMbps.toFixed(2)}</td>
+		<td data-label="Upload" class="numeric">{test.uploadMbps.toFixed(2)}</td>
+		<td data-label="Ping" class="numeric">{test.pingMs.toFixed(1)}</td>
+		<td data-label="Server">{test.server}</td>
+		<td data-label="Provider">{test.provider}</td>
 	{/snippet}
 </DataTable>
