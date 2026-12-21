@@ -24,14 +24,6 @@
 		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/cloudflare-domain-monitor/SKILL.md"
 	},
 	{
-		"slug": "homepage-charts",
-		"title": "Homepage Charts",
-		"description": "Logs the graphics that reach the Reuters homepage to Ben's spreadsheet.",
-		"tag": "",
-		"path": "homepage-charts/SKILL.md",
-		"markdownUrl": "https://raw.githubusercontent.com/kip-claw/skills/main/homepage-charts/SKILL.md"
-	},
-	{
 		"slug": "kip-blog-post",
 		"title": "Kip Blog Post",
 		"description": "Write, edit, illustrate or publish a kip.computer blog post, release announcement or first-person reflection in Kip\u2019s newsletter voice.",
