@@ -3889,6 +3889,66 @@
 			"realTimeFactor": 0.7516,
 			"model": "Systran/faster-whisper-small.en (Speaches)",
 			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-20 10:37:04",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4467.0,
+			"latitudeProcessingMs": 4140.0,
+			"realTimeFactor": 0.7468,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-20 14:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 5120.0,
+			"latitudeProcessingMs": 4157.0,
+			"realTimeFactor": 0.7498,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-20 18:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4859.0,
+			"latitudeProcessingMs": 4147.0,
+			"realTimeFactor": 0.748,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-20 22:37:08",
+			"outcome": "error",
+			"audioSeconds": 5.544,
+			"endToEndMs": 8659.0,
+			"latitudeProcessingMs": 8037.0,
+			"realTimeFactor": 1.4497,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_transport_error"
+		},
+		{
+			"timestamp": "2026-12-21 2:37:09",
+			"outcome": "error",
+			"audioSeconds": 5.544,
+			"endToEndMs": 8985.0,
+			"latitudeProcessingMs": 8035.0,
+			"realTimeFactor": 1.4493,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_transport_error"
+		},
+		{
+			"timestamp": "2026-12-21 6:37:09",
+			"outcome": "error",
+			"audioSeconds": 5.544,
+			"endToEndMs": 8951.0,
+			"latitudeProcessingMs": 8035.0,
+			"realTimeFactor": 1.4493,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_transport_error"
 		}
 	],
 	"health": [
@@ -30099,6 +30159,174 @@
 			"healthCheckMs": 41.0,
 			"reachable": true,
 			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 8:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 9:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 10:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 11:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 12:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 13:07:15",
+			"outcome": "success",
+			"healthCheckMs": 49.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 14:07:15",
+			"outcome": "success",
+			"healthCheckMs": 43.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 15:07:15",
+			"outcome": "success",
+			"healthCheckMs": 40.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 16:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 17:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 18:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 19:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-20 20:07:15",
+			"outcome": "error",
+			"healthCheckMs": 15031.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-20 21:07:15",
+			"outcome": "error",
+			"healthCheckMs": 15030.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-20 22:07:15",
+			"outcome": "error",
+			"healthCheckMs": 15031.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-20 23:07:15",
+			"outcome": "error",
+			"healthCheckMs": 15029.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-21 0:07:15",
+			"outcome": "error",
+			"healthCheckMs": 15036.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-21 1:07:33",
+			"outcome": "error",
+			"healthCheckMs": 15050.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-21 2:07:51",
+			"outcome": "error",
+			"healthCheckMs": 15034.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-21 3:08:10",
+			"outcome": "error",
+			"healthCheckMs": 15029.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-21 4:08:29",
+			"outcome": "error",
+			"healthCheckMs": 15036.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-21 5:08:49",
+			"outcome": "error",
+			"healthCheckMs": 15062.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-21 6:09:08",
+			"outcome": "error",
+			"healthCheckMs": 15036.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
+		},
+		{
+			"timestamp": "2026-12-21 7:09:27",
+			"outcome": "error",
+			"healthCheckMs": 15036.0,
+			"reachable": false,
+			"status": "curl_28_http_000"
 		}
 	]
 }
