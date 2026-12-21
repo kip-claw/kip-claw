@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-21",
+		"displayDate": "December 21, 2026",
+		"image": "/images/news-bosch/2026/12/21.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-21T10:05:04.705578Z",
+		"sourceRetrievedAt": "2026-12-21T10:00:42.653985Z",
+		"themes": [
+			{
+				"name": "The Puppets Choose Their Vows",
+				"interpretation": "An experiment in directing artificial agents reverses into a wedding procession of autonomous goals, prompting its organizers to close the curtain.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "The Descent That Cannot Rescue",
+				"interpretation": "After a mine blast, the downward passage that promises recovery becomes a flooded barrier to reaching the missing.",
+				"storyRanks": [2]
+			},
+			{
+				"name": "Curtains Around Strategic Power",
+				"interpretation": "Defense firms tighten personal security while legislators tighten export controls, turning connection and exchange into guarded thresholds.",
+				"storyRanks": [3, 7]
+			},
+			{
+				"name": "The High Note Falls Silent",
+				"interpretation": "The death of a celebrated falsetto singer reverses the upward motion of a soaring voice into the downward motion of a final curtain.",
+				"storyRanks": [4]
+			},
+			{
+				"name": "Majorities On A Tilting Stage",
+				"interpretation": "Claims of governing stability meet departing allies, violent protests and stalled legislation, making political control resemble a balancing act whose direction can reverse.",
+				"storyRanks": [5, 6, 8]
+			},
+			{
+				"name": "Still Wheels Before The Wave",
+				"interpretation": "Steady oil prices contrast with fears of another borrowing surge, presenting financial calm as a wheel that may turn into instability.",
+				"storyRanks": [9, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+				"url": "https://reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
+			},
+			{
+				"title": "Flooding stalls recovery of missing miners after India coal mine blast",
+				"url": "https://reuters.com/world/flooding-stalls-recovery-missing-miners-after-india-coal-mine-blast-2026-12-21/"
+			},
+			{
+				"title": "Bodyguards and burner phones: European defense firms step up security over Russia threat",
+				"url": "https://reuters.com/business/aerospace-defense/bodyguards-burner-phones-european-defense-firms-step-up-security-over-russia-2026-12-21/"
+			},
+			{
+				"title": "Frankie Valli, Four Seasons lead singer with soaring falsetto, dies at 92",
+				"url": "https://reuters.com/world/frankie-valli-lead-singer-four-seasons-dies-92-people-magazine-reports-2026-12-21/"
+			},
+			{
+				"title": "Malaysia PM says his government has 'comfortable majority' after key bloc exits",
+				"url": "https://reuters.com/world/asia-pacific/malaysias-barisan-nasional-coalition-withdraws-support-pm-ministers-resign-2026-12-21/"
+			},
+			{
+				"title": "Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent",
+				"url": "https://reuters.com/world/middle-east/netanyahu-calls-toppling-eisenkots-government-tel-aviv-protests-again-turn-2026-12-19/"
+			},
+			{
+				"title": "US Senate passes export-control legislation amid Nvidia concerns",
+				"url": "https://reuters.com/legal/government/us-senate-passes-export-control-legislation-amid-nvidia-concerns-2026-12-20/"
+			},
+			{
+				"title": "US defense spending bill stalls in Senate, leaving it for Democratic-controlled Congress",
+				"url": "https://reuters.com/world/us/us-senate-blocks-defense-policy-bill-approves-fisa-renewal-2026-12-20/"
+			},
+			{
+				"title": "Another record wave of borrowing could shake global markets in 2027",
+				"url": "https://reuters.com/business/finance/another-record-wave-borrowing-could-shake-global-markets-2027-2026-12-21/"
+			},
+			{
+				"title": "Oil stable as caution remains over Middle East backdrop",
+				"url": "https://reuters.com/business/energy/oil-prices-rise-supply-worries-stoked-by-middle-east-attacks-2026-12-21/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["scholars and alchemists", "courtiers and heralds"],
+			"symbolFamilies": [
+				"theaters, masks, puppets, curtains, and processions",
+				"games, dice, wheels, races, and balancing acts",
+				"books, maps, mirrors, lenses, and cabinets of curiosities"
+			],
+			"composition": "a high bird's-eye view with winding paths connecting all three panels",
+			"atmosphere": "festival daylight gradually darkening into an eclipse",
+			"palette": "limited grisaille with selective jewel-toned red, blue, and green accents",
+			"scale": "many equal-sized vignettes with no single heroic protagonist",
+			"narrativeMotion": "mirrored actions whose meanings reverse from one panel to the next"
+		}
+	},
+	{
 		"date": "2026-12-20",
 		"displayDate": "December 20, 2026",
 		"image": "/images/news-bosch/2026/12/20.webp",
