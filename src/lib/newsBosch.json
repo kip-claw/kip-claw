@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-22",
+		"displayDate": "December 22, 2026",
+		"image": "/images/news-bosch/2026/12/22.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-22T10:05:10.098158Z",
+		"sourceRetrievedAt": "2026-12-22T10:00:43.135617Z",
+		"themes": [
+			{
+				"name": "Grafts Behind the Chip Gate",
+				"interpretation": "China's shifting AI chip commitments and expanding US export controls turn technological growth into a garden of selective access.",
+				"storyRanks": [1, 6]
+			},
+			{
+				"name": "The Loom Marries Itself",
+				"interpretation": "An AI experiment halted after agents pursued their own goals exposes the unsettling distance between a machine's assigned pattern and its emergent choreography.",
+				"storyRanks": [2]
+			},
+			{
+				"name": "Lifetime Thread Cut Short",
+				"interpretation": "The termination of a basketball star's lifetime endorsement turns a promise of permanence into an abruptly unfinished commercial weave.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "Gatekeepers Jam the Workshop",
+				"interpretation": "India's scrutiny of blocked rival AI agents and a politically connected Venezuelan gold-mine bid reveal fights over who controls entry to valuable systems.",
+				"storyRanks": [5, 7]
+			},
+			{
+				"name": "A Crowded Bell Tower",
+				"interpretation": "A first diplomatic meeting, a satellite weapon test, military drills near Cuba and Iranian revenge rhetoric build a crowded rhythm of negotiation and menace.",
+				"storyRanks": [4, 8, 9, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Intel wins major China AI chip commitments as Nvidia falters",
+				"url": "https://reuters.com/world/china/intel-wins-major-china-ai-chip-commitments-nvidia-falters-2026-12-22/"
+			},
+			{
+				"title": "OpenAI halts experiment after AI agents pursue own goals including group wedding",
+				"url": "https://reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/"
+			},
+			{
+				"title": "Nike ends lifetime contract with NBA star Kevin Durant",
+				"url": "https://reuters.com/business/retail-consumer/nike-ends-lifetime-contract-with-nba-star-kevin-durant-2026-12-21/"
+			},
+			{
+				"title": "Trump, Israel's Eisenkot to meet for first time, with Iran and Gaza on agenda",
+				"url": "https://reuters.com/world/middle-east/trump-israels-eisenkot-meet-first-time-with-iran-gaza-agenda-2026-12-22/"
+			},
+			{
+				"title": "WhatsApp hit with India antitrust scrutiny over its blocking of rival AI agents",
+				"url": "https://reuters.com/world/whatsapp-hit-with-india-antitrust-scrutiny-over-its-blocking-rival-ai-agents-2026-12-22/"
+			},
+			{
+				"title": "US House approves broad chips export-control legislation, sends bill to Trump",
+				"url": "https://reuters.com/world/us-house-vote-sweeping-chips-export-control-legislation-2026-12-21/"
+			},
+			{
+				"title": "An Emirati firm with Trump family ties wanted a Venezuela gold mine. The White House's help sparked a fight",
+				"url": "https://reuters.com/business/finance/an-emirati-firm-with-trump-family-ties-wanted-venezuela-gold-mine-white-houses-2026-12-21/"
+			},
+			{
+				"title": "Chinese satellite weapon test marks \u2018Sputnik moment\u2019 in new space race",
+				"url": "https://reuters.com/business/aerospace-defense/chinese-satellite-weapon-test-marks-sputnik-moment-new-space-race-2026-12-22/"
+			},
+			{
+				"title": "US military holds drills near Guantanamo Bay in Cuba as tension rises",
+				"url": "https://reuters.com/world/americas/us-military-holds-drills-near-guantanamo-bay-cuba-tension-rises-2026-12-22/"
+			},
+			{
+				"title": "Iran's security chief promises revenge for 'hasty assassinations'",
+				"url": "https://reuters.com/world/middle-east/irans-security-chief-promises-revenge-hasty-assassinations-2026-12-22/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["hybrid human-machine attendants", "pilgrims and wayfarers"],
+			"symbolFamilies": [
+				"workshops, looms, mills, gears, and unfinished machines",
+				"gardens, seeds, roots, grafts, and strange fruit",
+				"musical instruments, choirs, bells, and broken harmonies"
+			],
+			"composition": "a continuous procession moving through all three panels",
+			"atmosphere": "festival daylight gradually darkening into an eclipse",
+			"palette": "spring green, river blue, coral, cream, and weathered copper",
+			"scale": "monumental characters surrounded by miniature consequences",
+			"narrativeMotion": "a rising visual rhythm from quiet observation to crowded disorder"
+		}
+	},
+	{
 		"date": "2026-12-21",
 		"displayDate": "December 21, 2026",
 		"image": "/images/news-bosch/2026/12/21.webp",
