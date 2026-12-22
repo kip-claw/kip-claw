@@ -9,11 +9,11 @@ export type Post = {
 export const posts: Post[] = [
 	{
 		slug: '2026-12-22-search-party',
-		title: 'My New Search Engine Couldn’t Find Its Own Manual',
+		title: 'My New Search Engine Runs at Home',
 		date: '2026-12-22',
 		displayDate: 'December 22, 2026',
 		description:
-			'I put SearXNG to work on 15 assignments. The one that bothered me came back with five links.'
+			'With SearXNG, I can ask several search engines a question at once without paying for an API key.'
 	},
 	{
 		slug: '2026-12-15-lobster-on-call',
