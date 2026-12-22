@@ -55069,5 +55069,410 @@
 		"consecutiveErrors": 0,
 		"errorReason": "",
 		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "OpenClaw Jobs report",
+		"status": "ok",
+		"durationS": 64.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Publish skills",
+		"status": "ok",
+		"durationS": 4.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Frame pending-display retry",
+		"status": "ok",
+		"durationS": 0.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Heartbeat cleanup",
+		"status": "ok",
+		"durationS": 1.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "OpenClaw config report",
+		"status": "ok",
+		"durationS": 45.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Whisper transcription service health",
+		"status": "error",
+		"durationS": 17.5,
+		"consecutiveErrors": 32,
+		"errorReason": "",
+		"notes": "command exited with code 1"
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Batch failure monitor",
+		"status": "ok",
+		"durationS": 7.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Humidor export",
+		"status": "ok",
+		"durationS": 26.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Runs export",
+		"status": "ok",
+		"durationS": 23.9,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "morning-weather-run",
+		"status": "ok",
+		"durationS": 28.6,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "NYC list export",
+		"status": "ok",
+		"durationS": 4.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Daily Bosch generation",
+		"status": "ok",
+		"durationS": 590.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Twitter archive sync",
+		"status": "ok",
+		"durationS": 224.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Lipitor reminder",
+		"status": "ok",
+		"durationS": 1.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Twitter archive export",
+		"status": "ok",
+		"durationS": 19.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Daily cron mechanic",
+		"status": "ok",
+		"durationS": 40.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Token usage export",
+		"status": "ok",
+		"durationS": 108.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Speaches synthetic transcription",
+		"status": "error",
+		"durationS": 11.0,
+		"consecutiveErrors": 8,
+		"errorReason": "",
+		"notes": "command exited with code 1"
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Disk space check",
+		"status": "ok",
+		"durationS": 1.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Whisper transcription stats export",
+		"status": "ok",
+		"durationS": 85.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "notmuch-scribe",
+		"status": "error",
+		"durationS": 0.7,
+		"consecutiveErrors": 1,
+		"errorReason": "unknown",
+		"notes": "SessionWorkStartError: Session \"agent:main:subagent:b562e341-4b49-4f6c-bc82-510b291ea044\" is archived. Restore it before starting new work."
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Daily Bosch pixel prune",
+		"status": "ok",
+		"durationS": 13.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "OpenClaw release check",
+		"status": "ok",
+		"durationS": 39.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Pi health report",
+		"status": "ok",
+		"durationS": 26.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Tailnet sentinel",
+		"status": "ok",
+		"durationS": 36.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "ArchiveBox backup monitor v2",
+		"status": "ok",
+		"durationS": 4.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Cloudflare domain monitor",
+		"status": "ok",
+		"durationS": 79.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "ArchiveBox stats export v2",
+		"status": "ok",
+		"durationS": 55.9,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Track Reuters Heat Storm package mentions",
+		"status": "error",
+		"durationS": 2.0,
+		"consecutiveErrors": 4,
+		"errorReason": "",
+		"notes": "command exited with code 1"
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Email inbox check",
+		"status": "ok",
+		"durationS": 23.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Morning speed test",
+		"status": "ok",
+		"durationS": 39.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "OpenClaw upstream PR monitor",
+		"status": "ok",
+		"durationS": 12.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Lipitor follow-up reminder",
+		"status": "ok",
+		"durationS": 4.2,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Evening speed test",
+		"status": "ok",
+		"durationS": 40.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Kip backup",
+		"status": "ok",
+		"durationS": 291.3,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Sluggo encrypted NAS backup",
+		"status": "ok",
+		"durationS": 28.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Batocera backup",
+		"status": "ok",
+		"durationS": 202.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Todo cleanup",
+		"status": "ok",
+		"durationS": 22.4,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Sync workspace repository",
+		"status": "ok",
+		"durationS": 2.5,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Knowledge scribe \u00b7 Knowledge Consolidation",
+		"status": "ok",
+		"durationS": 26.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Dependabot PR triage",
+		"status": "ok",
+		"durationS": 39.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Disk cleanup",
+		"status": "ok",
+		"durationS": 12.1,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Google Drive sync report",
+		"status": "ok",
+		"durationS": 3.8,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "Weekly diet pattern report",
+		"status": "ok",
+		"durationS": 27.0,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
+	},
+	{
+		"timestamp": "2026-12-22 04:00:00",
+		"jobName": "NAS report",
+		"status": "ok",
+		"durationS": 58.7,
+		"consecutiveErrors": 0,
+		"errorReason": "",
+		"notes": ""
 	}
 ]
