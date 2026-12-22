@@ -36,10 +36,10 @@ labels:
   transcriptionModel: Model
   transcriptionReliability: 30-day success rate
   transcriptionUsage: Audio, last 30 days
-  searchProvider: Provider
-  searchTests: Test searches
-  searchReturned: With results
-  searchMedian: Median response
+  searchTotal: Total searches
+  searchActive: Active days
+  searchMean: Avg. response
+  searchErrors: HTTP errors
   archiveboxVersion: Version
   archiveboxItems: Archived items
   archiveboxSize: Archive size
@@ -55,5 +55,5 @@ charts:
   temperature: CPU & GPU temperature
   nasSpace: NAS space usage
   transcriptionSpeed: Transcription speed
-  searchSpeed: Search response time
+  searchDaily: Daily searches
   archiveboxGrowth: Archive growth

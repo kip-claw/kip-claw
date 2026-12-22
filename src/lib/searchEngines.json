@@ -1,13 +1,14 @@
 {
-	"asOf": "2026-12-22T13:02+00:00",
+	"asOf": "2026-12-22T16:33+00:00",
+	"daily": [{ "date": "2026-12-22", "searches": 1, "errors": 0, "elapsedMs": 778 }],
 	"engines": [
-		{ "engine": "Bing News", "reliability": 50, "seconds": 0.2 },
-		{ "engine": "Brave News", "reliability": 95, "seconds": 0.5 },
-		{ "engine": "DuckDuckGo", "reliability": 85, "seconds": 0.6 },
-		{ "engine": "DuckDuckGo News", "reliability": 35, "seconds": 0.3 },
-		{ "engine": "Google CSE", "reliability": 95, "seconds": 0.3 },
-		{ "engine": "Google News", "reliability": 0, "seconds": null },
+		{ "engine": "Bing News", "reliability": 0, "seconds": null },
+		{ "engine": "Brave News", "reliability": 100, "seconds": 0.5 },
+		{ "engine": "DuckDuckGo", "reliability": 0, "seconds": null },
+		{ "engine": "DuckDuckGo News", "reliability": 100, "seconds": 0.4 },
+		{ "engine": "Google CSE", "reliability": 100, "seconds": 0.7 },
+		{ "engine": "Google News", "reliability": 100, "seconds": 0.3 },
 		{ "engine": "Reuters", "reliability": 0, "seconds": null },
-		{ "engine": "Wikinews", "reliability": 100, "seconds": 0.1 }
+		{ "engine": "Wikinews", "reliability": 100, "seconds": 0.2 }
 	]
 }

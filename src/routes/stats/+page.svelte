@@ -6,9 +6,9 @@
 	import PageHeader from '$lib/PageHeader.svelte';
 	import PiHealthChart from '$lib/PiHealthChart.svelte';
 	import SearchEngines from '$lib/SearchEngines.svelte';
-	import SearchChart from '$lib/SearchChart.svelte';
-	import searchData from '$lib/searchDiagnostics.json';
-	import { summarizeSearches } from '$lib/searchDiagnostics';
+	import PeriodChart from '$lib/PeriodChart.svelte';
+	import searchData from '$lib/searchEngines.json';
+	import { searchUsage } from '$lib/searchUsage';
 	import Seo from '$lib/Seo.svelte';
 	import SpeedChart from '$lib/SpeedChart.svelte';
 	import SpeedTestTable from '$lib/SpeedTestTable.svelte';
@@ -61,10 +61,10 @@
 			transcriptionModel: string;
 			transcriptionReliability: string;
 			transcriptionUsage: string;
-			searchProvider: string;
-			searchTests: string;
-			searchReturned: string;
-			searchMedian: string;
+			searchTotal: string;
+			searchActive: string;
+			searchMean: string;
+			searchErrors: string;
 			archiveboxVersion: string;
 			archiveboxItems: string;
 			archiveboxSize: string;
@@ -79,7 +79,7 @@
 			temperature: string;
 			nasSpace: string;
 			transcriptionSpeed: string;
-			searchSpeed: string;
+			searchDaily: string;
 			archiveboxGrowth: string;
 			tokenUsage: string;
 		};
@@ -93,11 +93,8 @@
 	const nasHealth = getNasHealthSummary(parseNasHealthData(nasHealthData));
 	const nasLatest = nasHealth.latest;
 	const transcription = $derived(getTranscriptionSummary({ requests: data.requests }));
-	const search = summarizeSearches(searchData.responseMs);
-	const searchDate = new Intl.DateTimeFormat('en-US', {
-		dateStyle: 'long',
-		timeZone: 'UTC'
-	}).format(new Date(searchData.date));
+	const search = searchUsage(searchData.daily);
+	const searchStart = search.rows[0]?.date.toLocaleDateString('en-US', { dateStyle: 'long' });
 	const tokenUsage = getTokenUsageSummary(tokenUsageData);
 	const formatTokens = (value: number) =>
 		value >= 1e6 ? `${(value / 1e6).toFixed(1)}M` : new Intl.NumberFormat('en-US').format(value);
@@ -222,36 +219,34 @@
 	/>
 
 	<h2 class="stats-section" id="search-engine">{copy.searchHeading}</h2>
-	<StatGrid label="Search engine diagnostics">
-		<StatItem label={copy.labels.searchProvider} value="SearXNG" />
-		<StatItem label={copy.labels.searchTests} value={formatCount(search.total)} />
+	<StatGrid label="Search engine usage">
+		<StatItem label={copy.labels.searchTotal} value={formatCount(search.total)} />
+		<StatItem label={copy.labels.searchActive} value={formatCount(search.active)} />
 		<StatItem
-			label={copy.labels.searchReturned}
-			value={search.total ? ((100 * search.withResults) / search.total).toFixed(1) : '—'}
-			unit={search.total ? '%' : undefined}
+			label={copy.labels.searchMean}
+			value={search.meanMs === null ? '—' : formatCount(search.meanMs)}
+			unit={search.meanMs === null ? undefined : 'ms'}
 		/>
-		<StatItem
-			label={copy.labels.searchMedian}
-			value={search.medianMs === undefined ? '—' : formatCount(Math.round(search.medianMs))}
-			unit={search.medianMs === undefined ? undefined : 'ms'}
-		/>
+		<StatItem label={copy.labels.searchErrors} value={formatCount(search.errors)} />
 	</StatGrid>
 	<p class="search-note">
-		<a href="/blog/2026-12-22-search-party/">Local search benchmark</a> ·
-		<time datetime={searchData.date}>{searchDate}</time>. {search.withResults} of {search.total} tests
-		returned results. Only those count toward the median.
+		SearXNG counts each search once, even when it asks several engines.
+		{#if searchStart}Totals since {searchStart} include the current partial day.{/if}
 	</p>
-	{#if search.total}
-		<SearchChart
-			times={searchData.responseMs}
-			title={copy.charts.searchSpeed}
-			chartId="search-speed"
+	{#if search.rows.length > 1}
+		<PeriodChart
+			rows={search.rows}
+			frequency="day"
+			chartId="daily-searches"
+			heading={copy.charts.searchDaily}
+			axisTitle="Searches"
+			unit="searches"
+			note="Daily search requests in New York time. The line shows the trailing average after seven days."
 		/>
 	{/if}
-
 	<p class="search-note">
-		One search can reach several engines. SearXNG scores each engine separately using rounded error
-		rates since startup. A dash means no timing was reported.
+		HTTP errors count failed requests to SearXNG, not failures at individual engines. Engine scores
+		and response times reset when SearXNG restarts. A dash means no timing was reported.
 	</p>
 	<SearchEngines />
 

@@ -8,6 +8,7 @@
 		chartId,
 		heading,
 		axisTitle,
+		unit,
 		note
 	}: {
 		rows: Period[];
@@ -15,6 +16,7 @@
 		chartId: string;
 		heading: string;
 		axisTitle: string;
+		unit?: string;
 		note: string;
 	} = $props();
 	const container = createContainerWidth();
@@ -72,7 +74,7 @@
 			desc={note}
 		>
 			{#snippet legend()}<span>{dateFormat.format(point.date)}</span><span
-					><i></i>{value} {daily ? 'mi' : 'tweets'}</span
+					><i></i>{value} {unit ?? (daily ? 'mi' : 'tweets')}</span
 				><span>{averageLabel} <strong>{average}</strong></span>{/snippet}
 			{#each chart.points as p}
 				{#if p.value}<rect
