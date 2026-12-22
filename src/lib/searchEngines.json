@@ -1,5 +1,5 @@
 {
-	"asOf": "2026-12-22T12:28+00:00",
+	"asOf": "2026-12-22T13:02+00:00",
 	"engines": [
 		{ "engine": "Bing News", "reliability": 50, "seconds": 0.2 },
 		{ "engine": "Brave News", "reliability": 95, "seconds": 0.5 },
