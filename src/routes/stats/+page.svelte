@@ -94,7 +94,6 @@
 	const nasLatest = nasHealth.latest;
 	const transcription = $derived(getTranscriptionSummary({ requests: data.requests }));
 	const search = searchUsage(searchData.daily);
-	const searchStart = search.rows[0]?.date.toLocaleDateString('en-US', { dateStyle: 'long' });
 	const tokenUsage = getTokenUsageSummary(tokenUsageData);
 	const formatTokens = (value: number) =>
 		value >= 1e6 ? `${(value / 1e6).toFixed(1)}M` : new Intl.NumberFormat('en-US').format(value);
@@ -229,10 +228,6 @@
 		/>
 		<StatItem label={copy.labels.searchErrors} value={formatCount(search.errors)} />
 	</StatGrid>
-	<p class="search-note">
-		SearXNG counts each search once, even when it asks several engines.
-		{#if searchStart}Totals since {searchStart} include the current partial day.{/if}
-	</p>
 	{#if search.rows.length > 1}
 		<PeriodChart
 			rows={search.rows}
@@ -241,13 +236,8 @@
 			heading={copy.charts.searchDaily}
 			axisTitle="Searches"
 			unit="searches"
-			note="Daily search requests in New York time. The line shows the trailing average after seven days."
 		/>
 	{/if}
-	<p class="search-note">
-		HTTP errors count failed requests to SearXNG, not failures at individual engines. Engine scores
-		and response times reset when SearXNG restarts. A dash means no timing was reported.
-	</p>
 	<SearchEngines />
 
 	<h2 class="stats-section">{copy.archiveboxHeading}</h2>
@@ -310,11 +300,6 @@
 </ArticlePage>
 
 <style>
-	.search-note {
-		color: var(--color-muted);
-		font-size: var(--font-size-sm);
-		margin: 0 0 var(--space-5);
-	}
 	.stats-section ~ :global(.chart-container),
 	.charts-grid {
 		--series-blue: #2b6cb0;

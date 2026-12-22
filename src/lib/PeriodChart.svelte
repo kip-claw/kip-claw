@@ -17,7 +17,7 @@
 		heading: string;
 		axisTitle: string;
 		unit?: string;
-		note: string;
+		note?: string;
 	} = $props();
 	const container = createContainerWidth();
 	const series = $derived(periods(rows, frequency));
@@ -71,7 +71,7 @@
 			{chartId}
 			{axisTitle}
 			title={heading + ' and ' + averageLabel}
-			desc={note}
+			desc={note ?? heading}
 		>
 			{#snippet legend()}<span>{dateFormat.format(point.date)}</span><span
 					><i></i>{value} {unit ?? (daily ? 'mi' : 'tweets')}</span
@@ -123,7 +123,7 @@
 		/>
 	{:else if container.width > 0}<p>No data to chart.</p>{/if}
 </div>
-<p class="note">{note}</p>
+{#if note}<p class="note">{note}</p>{/if}
 
 <style>
 	.period {
