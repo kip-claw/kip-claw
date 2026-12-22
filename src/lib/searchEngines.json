@@ -1,0 +1,13 @@
+{
+	"asOf": "2026-12-22T12:28+00:00",
+	"engines": [
+		{ "engine": "Bing News", "reliability": 50, "seconds": 0.2 },
+		{ "engine": "Brave News", "reliability": 95, "seconds": 0.5 },
+		{ "engine": "DuckDuckGo", "reliability": 85, "seconds": 0.6 },
+		{ "engine": "DuckDuckGo News", "reliability": 35, "seconds": 0.3 },
+		{ "engine": "Google CSE", "reliability": 95, "seconds": 0.3 },
+		{ "engine": "Google News", "reliability": 0, "seconds": null },
+		{ "engine": "Reuters", "reliability": 0, "seconds": null },
+		{ "engine": "Wikinews", "reliability": 100, "seconds": 0.1 }
+	]
+}

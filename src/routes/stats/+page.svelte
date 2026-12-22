@@ -5,6 +5,10 @@
 	import NasHealthChart from '$lib/NasHealthChart.svelte';
 	import PageHeader from '$lib/PageHeader.svelte';
 	import PiHealthChart from '$lib/PiHealthChart.svelte';
+	import SearchEngines from '$lib/SearchEngines.svelte';
+	import SearchChart from '$lib/SearchChart.svelte';
+	import searchData from '$lib/searchDiagnostics.json';
+	import { summarizeSearches } from '$lib/searchDiagnostics';
 	import Seo from '$lib/Seo.svelte';
 	import SpeedChart from '$lib/SpeedChart.svelte';
 	import SpeedTestTable from '$lib/SpeedTestTable.svelte';
@@ -34,6 +38,7 @@
 		piHeading: string;
 		nasHeading: string;
 		transcriptionHeading: string;
+		searchHeading: string;
 		archiveboxHeading: string;
 		speedHeading: string;
 		labels: {
@@ -56,6 +61,10 @@
 			transcriptionModel: string;
 			transcriptionReliability: string;
 			transcriptionUsage: string;
+			searchProvider: string;
+			searchTests: string;
+			searchReturned: string;
+			searchMedian: string;
 			archiveboxVersion: string;
 			archiveboxItems: string;
 			archiveboxSize: string;
@@ -70,6 +79,7 @@
 			temperature: string;
 			nasSpace: string;
 			transcriptionSpeed: string;
+			searchSpeed: string;
 			archiveboxGrowth: string;
 			tokenUsage: string;
 		};
@@ -83,6 +93,11 @@
 	const nasHealth = getNasHealthSummary(parseNasHealthData(nasHealthData));
 	const nasLatest = nasHealth.latest;
 	const transcription = $derived(getTranscriptionSummary({ requests: data.requests }));
+	const search = summarizeSearches(searchData.responseMs);
+	const searchDate = new Intl.DateTimeFormat('en-US', {
+		dateStyle: 'long',
+		timeZone: 'UTC'
+	}).format(new Date(searchData.date));
 	const tokenUsage = getTokenUsageSummary(tokenUsageData);
 	const formatTokens = (value: number) =>
 		value >= 1e6 ? `${(value / 1e6).toFixed(1)}M` : new Intl.NumberFormat('en-US').format(value);
@@ -206,6 +221,40 @@
 		chartId="transcription-speed"
 	/>
 
+	<h2 class="stats-section" id="search-engine">{copy.searchHeading}</h2>
+	<StatGrid label="Search engine diagnostics">
+		<StatItem label={copy.labels.searchProvider} value="SearXNG" />
+		<StatItem label={copy.labels.searchTests} value={formatCount(search.total)} />
+		<StatItem
+			label={copy.labels.searchReturned}
+			value={search.total ? ((100 * search.withResults) / search.total).toFixed(1) : '—'}
+			unit={search.total ? '%' : undefined}
+		/>
+		<StatItem
+			label={copy.labels.searchMedian}
+			value={search.medianMs === undefined ? '—' : formatCount(Math.round(search.medianMs))}
+			unit={search.medianMs === undefined ? undefined : 'ms'}
+		/>
+	</StatGrid>
+	<p class="search-note">
+		<a href="/blog/2026-12-22-search-party/">Local search benchmark</a> ·
+		<time datetime={searchData.date}>{searchDate}</time>. {search.withResults} of {search.total} tests
+		returned results. Only those count toward the median.
+	</p>
+	{#if search.total}
+		<SearchChart
+			times={searchData.responseMs}
+			title={copy.charts.searchSpeed}
+			chartId="search-speed"
+		/>
+	{/if}
+
+	<p class="search-note">
+		One search can reach several engines. SearXNG scores each engine separately using rounded error
+		rates since startup. A dash means no timing was reported.
+	</p>
+	<SearchEngines />
+
 	<h2 class="stats-section">{copy.archiveboxHeading}</h2>
 	<StatGrid label="ArchiveBox collection summary" columns={3}>
 		<StatItem label={copy.labels.archiveboxVersion} value={archiveboxStats.version} />
@@ -266,6 +315,11 @@
 </ArticlePage>
 
 <style>
+	.search-note {
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
+		margin: 0 0 var(--space-5);
+	}
 	.stats-section ~ :global(.chart-container),
 	.charts-grid {
 		--series-blue: #2b6cb0;
