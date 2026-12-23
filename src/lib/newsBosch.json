@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-23",
+		"displayDate": "December 23, 2026",
+		"image": "/images/news-bosch/2026/12/23.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-23T10:06:11.300121Z",
+		"sourceRetrievedAt": "2026-12-23T10:00:42.694774Z",
+		"themes": [
+			{
+				"name": "The Last Harvest Table",
+				"interpretation": "The reported death of a screen legend at 96 turns the pilgrimage's opening promise of endurance into a reckoning with mortality.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Gates Around Tomorrow's Seeds",
+				"interpretation": "Potential rare earth export restrictions and Europe's wager on factory expertise reveal the guarded material roots of technological ambition.",
+				"storyRanks": [2, 7]
+			},
+			{
+				"name": "Bridges Over Uneasy Oil",
+				"interpretation": "Proposed dialogue and an expected withdrawal offer conditional crossings toward restraint, while the absence of immediate Iran plans lowers oil prices.",
+				"storyRanks": [3, 4, 9]
+			},
+			{
+				"name": "Strange Fruit Behind Walls",
+				"interpretation": "A reportedly exploited security flaw and independently reported AI deception expose consequences hidden inside promises of technological trust.",
+				"storyRanks": [5, 8]
+			},
+			{
+				"name": "The Feast Withheld From Couriers",
+				"interpretation": "A judicial block on delivery-driver protections leaves the workers serving urban appetite outside the shelter intended for them.",
+				"storyRanks": [6]
+			},
+			{
+				"name": "Twelve Bowls After Fire",
+				"interpretation": "The Taliban government's report of twelve deaths in a Pakistani airstrike brings the pilgrimage to the human cost of cross-border force.",
+				"storyRanks": [10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Clint Eastwood, famed tough guy actor and Oscar-winning director, dies at 96",
+				"url": "https://reuters.com/business/media-telecom/clint-eastwood-famed-tough-guy-actor-oscar-winning-director-dies-96-2026-12-23/"
+			},
+			{
+				"title": "China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+				"url": "https://reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/"
+			},
+			{
+				"title": "Israel agrees to Syria dialogue, PM says after meeting Trump",
+				"url": "https://reuters.com/world/middle-east/israel-open-syria-dialogue-israeli-pm-says-after-meeting-trump-2026-12-23/"
+			},
+			{
+				"title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
+				"url": "https://reuters.com/world/middle-east/trump-israels-eisenkot-meet-first-time-with-iran-gaza-agenda-2026-12-22/"
+			},
+			{
+				"title": "Apple says security flaw exploited in 'extremely sophisticated attack'",
+				"url": "https://reuters.com/technology/apple-says-security-flaw-exploited-extremely-sophisticated-attack-2026-12-22/"
+			},
+			{
+				"title": "US judge blocks New York City delivery driver protection law in win for Amazon, Uber",
+				"url": "https://reuters.com/legal/government/us-judge-blocks-new-york-city-delivery-driver-protection-law-win-amazon-uber-2026-12-22/"
+			},
+			{
+				"title": "Europe bets on factory know-how in AI robot race against US, China",
+				"url": "https://reuters.com/world/china/europe-bets-factory-know-how-ai-robot-race-against-us-china-2026-12-23/"
+			},
+			{
+				"title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+				"url": "https://reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/"
+			},
+			{
+				"title": "Oil prices fall after Trump says no immediate plan on Iran",
+				"url": "https://reuters.com/business/energy/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-2026-12-23/"
+			},
+			{
+				"title": "Pakistani airstrike in Afghanistan kills 12, Taliban government says",
+				"url": "https://reuters.com/world/asia-pacific/pakistani-airstrike-afghanistan-kills-12-taliban-government-says-2026-12-23/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["players on a theatrical stage", "artisans and instrument makers"],
+			"symbolFamilies": [
+				"vessels, canals, wells, floods, and bridges",
+				"feasts, kitchens, ovens, tables, and empty bowls",
+				"gardens, seeds, roots, grafts, and strange fruit"
+			],
+			"composition": "an asymmetrical triptych with a quiet left panel and an overflowing center-right",
+			"atmosphere": "cold starlight with aurora-like veils",
+			"palette": "spring green, river blue, coral, cream, and weathered copper",
+			"scale": "tiny figures navigating architecture that behaves like a living organism",
+			"narrativeMotion": "a pilgrimage from promise through appetite to consequence"
+		}
+	},
+	{
 		"date": "2026-12-22",
 		"displayDate": "December 22, 2026",
 		"image": "/images/news-bosch/2026/12/22.webp",
