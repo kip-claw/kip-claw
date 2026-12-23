@@ -3598,5 +3598,13 @@
     "pingMs": 14.7,
     "server": "New York NY",
     "provider": "Pilot Fiber"
+  },
+  {
+    "timestamp": "2026-12-23 09:00:34",
+    "downloadMbps": 581.52,
+    "uploadMbps": 22.74,
+    "pingMs": 11.6,
+    "server": "New York NY",
+    "provider": "Surfshark Ltd"
   }
 ]
