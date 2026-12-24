@@ -11730,6 +11730,174 @@
       "rh": "68",
       "temperatureF": "73.2",
       "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "05:00:00",
+      "rh": "68",
+      "temperatureF": "73.1",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "06:00:00",
+      "rh": "67",
+      "temperatureF": "73.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "07:00:00",
+      "rh": "67",
+      "temperatureF": "73.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "08:00:00",
+      "rh": "67",
+      "temperatureF": "74.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "09:00:00",
+      "rh": "67",
+      "temperatureF": "73.1",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "10:00:00",
+      "rh": "67",
+      "temperatureF": "73.1",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "11:00:00",
+      "rh": "67",
+      "temperatureF": "73.1",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "12:00:00",
+      "rh": "67",
+      "temperatureF": "73.1",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "13:00:00",
+      "rh": "67",
+      "temperatureF": "73.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "14:00:00",
+      "rh": "67",
+      "temperatureF": "73.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "15:00:00",
+      "rh": "67",
+      "temperatureF": "74.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "16:00:00",
+      "rh": "67",
+      "temperatureF": "73.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "17:00:00",
+      "rh": "67",
+      "temperatureF": "73.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "18:00:00",
+      "rh": "67",
+      "temperatureF": "73.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "19:00:00",
+      "rh": "67",
+      "temperatureF": "73.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "20:00:00",
+      "rh": "67",
+      "temperatureF": "74.4",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "21:00:00",
+      "rh": "67",
+      "temperatureF": "74.4",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "22:00:00",
+      "rh": "67",
+      "temperatureF": "74.4",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-23",
+      "time": "23:00:00",
+      "rh": "67",
+      "temperatureF": "74.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "00:00:00",
+      "rh": "67",
+      "temperatureF": "74.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "01:00:00",
+      "rh": "67",
+      "temperatureF": "74.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "02:00:00",
+      "rh": "67",
+      "temperatureF": "74.2",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "03:00:00",
+      "rh": "67",
+      "temperatureF": "74.3",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-24",
+      "time": "04:00:00",
+      "rh": "67",
+      "temperatureF": "74.5",
+      "notes": ""
     }
   ],
   "bovedaChanges": [
