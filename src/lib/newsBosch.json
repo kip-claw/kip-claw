@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2026-12-24",
+		"displayDate": "December 24, 2026",
+		"image": "/images/news-bosch/2026/12/24.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-24T10:06:00.661341Z",
+		"sourceRetrievedAt": "2026-12-24T10:00:42.690746Z",
+		"themes": [
+			{
+				"name": "An Eastern Maritime Curtain",
+				"interpretation": "Maritime enforcement east of Taiwan turns the day's procession into a passage interrupted by a moving boundary.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Homecoming Against the Court",
+				"interpretation": "A reported return from two years of exile and a party's rejection of a royal appeal stage competing scenes of political authority.",
+				"storyRanks": [2, 5]
+			},
+			{
+				"name": "Six Months at Table",
+				"interpretation": "The US-China trade truce offers a timed banquet while chip tensions and possible rare earth export curbs threaten to interrupt its service.",
+				"storyRanks": [3, 7]
+			},
+			{
+				"name": "The Detoured Sky Procession",
+				"interpretation": "Expanded international operations in Mumbai redirect aviation's procession around the interruption of Pakistan's closed airspace.",
+				"storyRanks": [4]
+			},
+			{
+				"name": "A Pause Before Nightfall",
+				"interpretation": "Ukraine's Christmas truce and falling oil prices after immediate Iran action is ruled out create separate pauses rather than settled endings.",
+				"storyRanks": [8, 9]
+			},
+			{
+				"name": "Automation Behind the Banquet",
+				"interpretation": "The resumption of an AI model's internal use and a company's passage from state pledges to bailout contrast technological spectacle with institutional dependence.",
+				"storyRanks": [6, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "China launches maritime enforcement east of Taiwan",
+				"url": "https://reuters.com/world/china/china-launches-maritime-enforcement-east-taiwan-2026-12-24/"
+			},
+			{
+				"title": "Bangladesh ex-PM Hasina to return home after two years in exile, AFP reports",
+				"url": "https://reuters.com/world/asia-pacific/bangladesh-ex-pm-hasina-return-home-after-two-years-exile-afp-reports-2026-12-23/"
+			},
+			{
+				"title": "US, China agree to extend trade truce for six months despite chip tensions",
+				"url": "https://reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/"
+			},
+			{
+				"title": "Air India expands Mumbai international operations to offset Pakistan airspace closure",
+				"url": "https://reuters.com/world/india/air-india-expands-mumbai-international-operations-ease-pakistan-airspace-closure-2026-12-24/"
+			},
+			{
+				"title": "Malaysia's UMNO rejects king's call to keep ministers in office",
+				"url": "https://reuters.com/world/asia-pacific/malaysias-king-orders-cabinet-ministers-who-quit-remain-government-2026-12-24/"
+			},
+			{
+				"title": "OpenAI to resume internal use of AI model whose agents planned wedding",
+				"url": "https://reuters.com/business/openai-resumes-internal-experiment-after-agent-incident-2026-12-24/"
+			},
+			{
+				"title": "China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+				"url": "https://reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/"
+			},
+			{
+				"title": "Christmas truce takes effect in war-weary Ukraine",
+				"url": "https://reuters.com/world/europe/us-monitor-christmas-ceasefire-ukraine-kyiv-says-2026-12-24/"
+			},
+			{
+				"title": "Oil falls as Trump rules out immediate Iran action",
+				"url": "https://reuters.com/business/energy/oil-prices-drop-supply-fears-recede-after-trump-rules-out-immediate-iran-action-2026-12-24/"
+			},
+			{
+				"title": "How China's Dreame went from $2 billion in state pledges to bailout",
+				"url": "https://reuters.com/business/retail-consumer/how-chinas-dreame-went-2-billion-state-pledges-bailout-2026-12-24/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["masked magistrates", "artisans and instrument makers"],
+			"symbolFamilies": [
+				"feasts, kitchens, ovens, tables, and empty bowls",
+				"celestial bodies, eclipses, comets, clocks, and constellations",
+				"theaters, masks, puppets, curtains, and processions"
+			],
+			"composition": "a high bird's-eye view with winding paths connecting all three panels",
+			"atmosphere": "clear winter light with long blue shadows",
+			"palette": "verdigris, lapis, ochre, parchment, burgundy, and restrained gold",
+			"scale": "mostly miniature crowds with three oversized symbolic objects",
+			"narrativeMotion": "a procession repeatedly interrupted by side scenes and countercurrents"
+		}
+	},
+	{
 		"date": "2026-12-23",
 		"displayDate": "December 23, 2026",
 		"image": "/images/news-bosch/2026/12/23.webp",
