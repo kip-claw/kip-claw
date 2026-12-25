@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-25",
+		"displayDate": "December 25, 2026",
+		"image": "/images/news-bosch/2026/12/25.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-25T10:05:50.724749Z",
+		"sourceRetrievedAt": "2026-12-25T10:00:43.054679Z",
+		"themes": [
+			{
+				"name": "The Shuttered Intelligence Workshop",
+				"interpretation": "A shutter closing over advanced technology mirrors another closing over its market, linking chip restrictions and threatened retaliation with a smart-glasses sales halt.",
+				"storyRanks": [1, 6]
+			},
+			{
+				"name": "Arms Across Reversing Borders",
+				"interpretation": "Mirrored border crossings turn negotiated weapons transfers into the darker image of reported armed incursions.",
+				"storyRanks": [2, 10]
+			},
+			{
+				"name": "The Unraveling Traveller Constellation",
+				"interpretation": "A machine threading travellers into an orderly constellation reverses into one spilling their identities, symbolizing the suspected AI hack exposing 860,000 travellers' data.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "Passages Open Into Dispute",
+				"interpretation": "An opening passage promises restored movement in one panel but contested return in its mirror, pairing limited Crimea bridge traffic with Bangladesh's contentious homecoming debate.",
+				"storyRanks": [4, 7]
+			},
+			{
+				"name": "Discord And Diplomatic Retuning",
+				"interpretation": "Mirrored acts of tuning suggest opposite political motions: rejecting a royal appeal to retain ministers and seeking to reset strained diplomatic ties.",
+				"storyRanks": [5, 8]
+			}
+		],
+		"stories": [
+			{
+				"title": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
+				"url": "https://reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/"
+			},
+			{
+				"title": "Turkey to begin transfer of Russian S-400s to Indonesia in coming hours, sources say",
+				"url": "https://reuters.com/world/asia-pacific/turkey-set-transfer-russian-s-400-missile-systems-indonesia-sources-say-2026-12-24/"
+			},
+			{
+				"title": "South Korea says suspected AI hack exposes data of 860,000 travellers",
+				"url": "https://reuters.com/world/south-korea-customs-agency-says-suspected-ai-hack-exposed-data-about-860000-2026-12-25/"
+			},
+			{
+				"title": "Limited traffic resumes on Crimea bridge, Russia says",
+				"url": "https://reuters.com/world/europe/limited-traffic-resumes-crimea-bridge-russia-says-2026-12-25/"
+			},
+			{
+				"title": "Malaysia's UMNO rejects king's call to keep ministers in office",
+				"url": "https://reuters.com/world/asia-pacific/malaysias-king-orders-cabinet-ministers-who-quit-remain-government-2026-12-24/"
+			},
+			{
+				"title": "Meta ordered to halt sales of smart glasses in the Netherlands",
+				"url": "https://reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/"
+			},
+			{
+				"title": "Why is Sheikh Hasina's planned return to Bangladesh contentious?",
+				"url": "https://reuters.com/world/asia-pacific/why-is-sheikh-hasinas-planned-return-bangladesh-contentious-2026-12-25/"
+			},
+			{
+				"title": "Israeli PM Eisenkot speaks with top Democrats Jeffries, Schumer to reset ties",
+				"url": "https://reuters.com/world/us/israeli-pm-eisenkot-speaks-with-top-democrats-jeffries-schumer-reset-ties-2026-12-25/"
+			},
+			{
+				"title": "Cuba on edge as rumors of potential US military action rattle island",
+				"url": "https://reuters.com/world/americas/cuba-edge-rumors-potential-us-military-action-rattle-island-2026-12-24/"
+			},
+			{
+				"title": "Sudan's military says RSF crossed border from Ethiopia and fighting continues",
+				"url": "https://reuters.com/world/africa/sudans-military-says-rsf-crossed-border-ethiopia-fighting-continues-2026-12-25/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["artisans and instrument makers", "masked magistrates"],
+			"symbolFamilies": [
+				"celestial bodies, eclipses, comets, clocks, and constellations",
+				"workshops, looms, mills, gears, and unfinished machines",
+				"musical instruments, choirs, bells, and broken harmonies"
+			],
+			"composition": "three nested circular arenas embedded across the triptych",
+			"atmosphere": "humid summer haze before a storm",
+			"palette": "earth umber, moss green, bone white, rust red, and smoky blue",
+			"scale": "tiny figures navigating architecture that behaves like a living organism",
+			"narrativeMotion": "mirrored actions whose meanings reverse from one panel to the next"
+		}
+	},
+	{
 		"date": "2026-12-24",
 		"displayDate": "December 24, 2026",
 		"image": "/images/news-bosch/2026/12/24.webp",
