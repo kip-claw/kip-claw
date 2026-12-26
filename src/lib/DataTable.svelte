@@ -261,6 +261,10 @@
 	}
 
 	@media (max-width: 760px) {
+		.table-section.compact {
+			margin-top: var(--space-5);
+		}
+
 		.table-heading {
 			align-items: flex-start;
 			flex-direction: column;
