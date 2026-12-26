@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-26",
+		"displayDate": "December 26, 2026",
+		"image": "/images/news-bosch/2026/12/26.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-26T10:05:19.098818Z",
+		"sourceRetrievedAt": "2026-12-26T10:00:42.691359Z",
+		"themes": [
+			{
+				"name": "A Hull Beside the Garden",
+				"interpretation": "The sighting of a US warship off Cuba turns quiet offshore observation into apprehension about a possible military strike.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Crystal Fruit Without Buyers",
+				"interpretation": "China's laboratory-grown diamond boom produces an abundance whose value is squeezed by fading global demand.",
+				"storyRanks": [2]
+			},
+			{
+				"name": "The Price of Shelter",
+				"interpretation": "Indonesia's denial of an air-defence purchase and Japan's record troop-hosting payment expose contrasting negotiations over military protection.",
+				"storyRanks": [3, 6]
+			},
+			{
+				"name": "Missiles Cross the Winter Garden",
+				"interpretation": "Missiles striking Kyiv after a Christmas ceasefire and Finland's reported airspace incidents show defensive boundaries and pauses in fighting under renewed pressure.",
+				"storyRanks": [4, 5]
+			},
+			{
+				"name": "The Orchard of Mounting Loss",
+				"interpretation": "An attack killing 56 Chadian soldiers and an Ebola death toll exceeding 7,000 in Congo bring the day's rising disorder into stark human focus.",
+				"storyRanks": [8, 9]
+			}
+		],
+		"stories": [
+			{
+				"title": "US warship spotted off Cuba as fears of military strike mount",
+				"url": "https://reuters.com/world/americas/us-warship-spotted-off-cuba-fears-military-strike-mount-2026-12-26/"
+			},
+			{
+				"title": "China's lab-grown diamond boom, fading demand squeeze global industry",
+				"url": "https://reuters.com/business/retail-consumer/chinas-lab-grown-diamond-boom-fading-demand-squeeze-global-industry-2026-12-26/"
+			},
+			{
+				"title": "Indonesia denies planning to buy S-400 air defence from Turkey",
+				"url": "https://reuters.com/world/asia-pacific/indonesia-denies-planning-buy-s-400-air-defence-turkey-2026-12-26/"
+			},
+			{
+				"title": "Kyiv hit by missiles after Christmas ceasefire, one person killed",
+				"url": "https://reuters.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire-2026-12-25/"
+			},
+			{
+				"title": "Finland says object it shot down was 'highly likely' Russian cruise missile, reports new airspace violation",
+				"url": "https://reuters.com/business/aerospace-defense/finlands-president-says-object-shot-down-finland-was-russian-cruise-missile-2026-12-25/"
+			},
+			{
+				"title": "Japan agrees record $10 bln in US troop hosting payment",
+				"url": "https://reuters.com/world/japan-agrees-record-10-bln-us-troop-hosting-payment-2026-12-25/"
+			},
+			{
+				"title": "North Korea's Kim marks ski resort opening as 'revolutionary' success",
+				"url": "https://reuters.com/world/asia-pacific/north-koreas-kim-marks-ski-resort-opening-revolutionary-success-2026-12-25/"
+			},
+			{
+				"title": "Boko Haram attack kills 56 Chadian soldiers, army statement says",
+				"url": "https://reuters.com/world/africa/boko-haram-attack-kills-56-chadian-soldiers-army-statement-says-2026-12-26/"
+			},
+			{
+				"title": "Congo says Ebola outbreak death toll tops 7,000",
+				"url": "https://reuters.com/business/healthcare-pharmaceuticals/congo-ebola-death-toll-surpasses-7000-government-data-shows-2026-12-26/"
+			},
+			{
+				"title": "From desert skies to Gulf buyers, Libya's falcons offer lifeline to hard-up workers",
+				"url": "https://reuters.com/world/middle-east/desert-skies-gulf-buyers-libyas-falcons-offer-lifeline-hard-up-workers-2026-12-26/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["artisans and instrument makers", "hybrid human-machine attendants"],
+			"symbolFamilies": [
+				"gardens, seeds, roots, grafts, and strange fruit",
+				"vessels, canals, wells, floods, and bridges",
+				"games, dice, wheels, races, and balancing acts"
+			],
+			"composition": "three balanced panels with one recurring object crossing every boundary",
+			"atmosphere": "misty dawn with luminous clouds and wet reflective ground",
+			"palette": "earth umber, moss green, bone white, rust red, and smoky blue",
+			"scale": "monumental characters surrounded by miniature consequences",
+			"narrativeMotion": "a rising visual rhythm from quiet observation to crowded disorder"
+		}
+	},
+	{
 		"date": "2026-12-25",
 		"displayDate": "December 25, 2026",
 		"image": "/images/news-bosch/2026/12/25.webp",
