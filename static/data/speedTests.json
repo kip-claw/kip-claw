@@ -3654,5 +3654,13 @@
     "pingMs": 10.1,
     "server": "New York NY",
     "provider": "Nitel"
+  },
+  {
+    "timestamp": "2026-12-26 21:00:14",
+    "downloadMbps": 571.79,
+    "uploadMbps": 22.86,
+    "pingMs": 15.0,
+    "server": "New York NY",
+    "provider": "Surfshark Ltd"
   }
 ]
