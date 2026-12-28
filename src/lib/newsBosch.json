@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-28",
+		"displayDate": "December 28, 2026",
+		"image": "/images/news-bosch/2026/12/28.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-28T10:05:05.124415Z",
+		"sourceRetrievedAt": "2026-12-28T10:00:42.794740Z",
+		"themes": [
+			{
+				"name": "The Breached Island Canal",
+				"interpretation": "Reported US strikes against Cuban military targets dominate attention, carrying military force outward into international condemnation and strained diplomatic ties.",
+				"storyRanks": [1, 2, 6, 9]
+			},
+			{
+				"name": "An Island Inside Another Vessel",
+				"interpretation": "A social media claim placing Taiwan within China turns territorial identity into a struggle over who controls the enclosing boundary.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "The Unsigned Machine Gate",
+				"interpretation": "The decision to let a China AI chip bill become law without signing it separates political endorsement from the machinery of enactment.",
+				"storyRanks": [4]
+			},
+			{
+				"name": "The Barred Return Passage",
+				"interpretation": "Hasina's deferred return and exclusion from Bangladesh make homecoming a blocked pilgrimage shadowed by seven deaths in clashes.",
+				"storyRanks": [5, 7]
+			},
+			{
+				"name": "Shelter At The Breaking Point",
+				"interpretation": "A fatal apartment collapse in western Germany and the prospect of volcanic ash paralysing Tokyo expose the fragile structures beneath ordinary urban life.",
+				"storyRanks": [8, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Live: Trump says US has launched military strike against Cuba",
+				"url": "https://reuters.com/live/live-trump-says-us-has-launched-military-strike-against-cuba-2026-12-28/"
+			},
+			{
+				"title": "Trump says US hit military targets in Cuba",
+				"url": "https://reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/"
+			},
+			{
+				"title": "Trump calls Taiwan part of China in social media post",
+				"url": "https://reuters.com/world/china/trump-calls-taiwan-part-china-social-media-post-2026-12-28/"
+			},
+			{
+				"title": "Trump will not sign China AI chip bill but will let it become law",
+				"url": "https://reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
+			},
+			{
+				"title": "Sheikh Hasina unlikely to attempt another return to Bangladesh until government changes, son says",
+				"url": "https://reuters.com/world/asia-pacific/sheikh-hasina-unlikely-attempt-another-return-bangladesh-until-government-2026-12-28/"
+			},
+			{
+				"title": "World reacts to US military strikes on Cuba announced by Trump",
+				"url": "https://reuters.com/legal/government/world-reacts-us-military-strikes-cuba-announced-by-trump-2026-12-28/"
+			},
+			{
+				"title": "Hasina barred from entering Bangladesh, 7 killed in clashes",
+				"url": "https://reuters.com/world/asia-pacific/hundreds-rally-near-india-border-hasinas-planned-return-bangladesh-2026-12-28/"
+			},
+			{
+				"title": "One dead, four injured after apartment building collapses in western Germany",
+				"url": "https://reuters.com/world/block-flats-collapses-germany-11-missing-2026-12-28/"
+			},
+			{
+				"title": "Kremlin calls US strike on Cuba an 'unprovoked act of aggression' that may hurt US-Russia ties",
+				"url": "https://reuters.com/world/americas/kremlin-calls-us-strike-cuba-an-unprovoked-act-aggression-that-may-hurt-us-2026-12-28/"
+			},
+			{
+				"title": "How volcanic ash from a Mount Fuji eruption could paralyse Tokyo",
+				"url": "https://reuters.com/graphics/JAPAN-FUJI/klvyylgalvg/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["scholars and alchemists", "artisans and instrument makers"],
+			"symbolFamilies": [
+				"vessels, canals, wells, floods, and bridges",
+				"workshops, looms, mills, gears, and unfinished machines",
+				"labyrinths, thresholds, ladders, tunnels, and hidden chambers"
+			],
+			"composition": "a low viewpoint with monumental foreground figures and distant miniature worlds",
+			"atmosphere": "moonlit silver-blue night with small pools of firelight",
+			"palette": "earth umber, moss green, bone white, rust red, and smoky blue",
+			"scale": "a gradual shift from human scale to cosmic scale across the panels",
+			"narrativeMotion": "a pilgrimage from promise through appetite to consequence"
+		}
+	},
+	{
 		"date": "2026-12-27",
 		"displayDate": "December 27, 2026",
 		"image": "/images/news-bosch/2026/12/27.webp",
