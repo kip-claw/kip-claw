@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-29",
+		"displayDate": "December 29, 2026",
+		"image": "/images/news-bosch/2026/12/29.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-29T10:05:10.477184Z",
+		"sourceRetrievedAt": "2026-12-29T10:00:43.159963Z",
+		"themes": [
+			{
+				"name": "The Interrupted Island Procession",
+				"interpretation": "US strikes on Cuba interrupt civilian movement while mounting questions leave the next steps unresolved.",
+				"storyRanks": [1, 2, 8]
+			},
+			{
+				"name": "Chairs Diverted From Dinner",
+				"interpretation": "Malaysia's deputy leadership reshuffle and a failed political return in Bangladesh turn regional politics into a procession of displaced seats and obstructed invitations.",
+				"storyRanks": [3, 5]
+			},
+			{
+				"name": "Closed Pots and Early Wagers",
+				"interpretation": "The closure of a settlement fund contrasts with reported bets preceding the Cuba strikes, placing financial accountability beside questions about advance knowledge.",
+				"storyRanks": [4, 7]
+			},
+			{
+				"name": "Countercurrents Across Fragile Borders",
+				"interpretation": "A missile incursion blamed on technical failure and Taiwanese concern over US remarks expose how machinery and messaging can unsettle security expectations.",
+				"storyRanks": [6, 9]
+			},
+			{
+				"name": "The Vault Consumes Supper",
+				"interpretation": "Banks' willingness to spend whatever necessary against hackers makes digital defense the overriding claim on institutional resources.",
+				"storyRanks": [10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Trump faces mounting questions over Cuba strikes as US weighs next steps",
+				"url": "https://reuters.com/legal/government/trump-faces-mounting-questions-over-cuba-strikes-us-weighs-next-steps-2026-12-29/"
+			},
+			{
+				"title": "American Air suspends Cuba flights through the New Year after US strikes",
+				"url": "https://reuters.com/world/americas/skies-over-cuba-empty-after-us-strikes-airspace-bans-2026-12-28/"
+			},
+			{
+				"title": "Malaysia's Anwar drops Ahmad Zahid as deputy PM, offers him new role",
+				"url": "https://reuters.com/world/asia-pacific/malaysias-anwar-drops-ahmad-zahid-deputy-pm-offers-him-new-role-2026-12-29/"
+			},
+			{
+				"title": "US judge closes Musk, Tesla fund created through SEC settlement",
+				"url": "https://reuters.com/legal/government/us-judge-closes-musk-tesla-fund-created-through-sec-settlement-2026-12-28/"
+			},
+			{
+				"title": "Sheikh\u00a0Hasina's failed return threatens India's Bangladesh reset",
+				"url": "https://reuters.com/world/china/sheikh-hasinas-failed-return-threatens-indias-bangladesh-reset-2026-12-29/"
+			},
+			{
+				"title": "Russia's Putin admits Finland missile incursion, blames technical fault",
+				"url": "https://reuters.com/business/aerospace-defense/presidents-finland-ukraine-discuss-russian-cruise-missile-incident-2026-12-28/"
+			},
+			{
+				"title": "Polymarket bets placed before US strikes on Cuba, report says",
+				"url": "https://reuters.com/legal/government/polymarket-bets-preceded-cuba-strikes-report-says-2026-12-28/"
+			},
+			{
+				"title": "Trump calls Cuba 'direct threat' to US after ordering overnight strikes on Havana",
+				"url": "https://reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/"
+			},
+			{
+				"title": "Trump's remarks raise concerns in Taiwan over US policy shift",
+				"url": "https://reuters.com/world/china/trumps-taiwan-remarks-raise-concerns-over-us-policy-shift-2026-12-29/"
+			},
+			{
+				"title": "Banks\u2019 new No. 1 priority: Keeping hackers out, whatever it costs",
+				"url": "https://reuters.com/legal/government/global-banks-focusing-tech-resources-on-cyber-defenses-ai-fuels-hacking-threats-2026-12-28/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["scholars and alchemists", "sailors and navigators"],
+			"symbolFamilies": [
+				"animals, insects, shells, nests, and migrating flocks",
+				"feasts, kitchens, ovens, tables, and empty bowls",
+				"workshops, looms, mills, gears, and unfinished machines"
+			],
+			"composition": "a low viewpoint with monumental foreground figures and distant miniature worlds",
+			"atmosphere": "misty dawn with luminous clouds and wet reflective ground",
+			"palette": "moonlit indigo, silver, chalk white, ember orange, and muted violet",
+			"scale": "mostly miniature crowds with three oversized symbolic objects",
+			"narrativeMotion": "a procession repeatedly interrupted by side scenes and countercurrents"
+		}
+	},
+	{
 		"date": "2026-12-28",
 		"displayDate": "December 28, 2026",
 		"image": "/images/news-bosch/2026/12/28.webp",
