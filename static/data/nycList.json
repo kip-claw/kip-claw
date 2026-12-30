@@ -1826,6 +1826,17 @@
     "lng": -73.9974198
   },
   {
+    "name": "La Mercerie",
+    "address": "53 Howard St, New York, NY 10013",
+    "isDecent": "Y",
+    "isRecommended": "Y",
+    "isElite": "N",
+    "isClosed": "N",
+    "notes": "Schmancy French brunch like something out of a travel magazine for rich people. The design and fashion crowd is in attendance.",
+    "lat": 40.7201139,
+    "lng": -74.00224659999999
+  },
+  {
     "name": "Lamb's Club",
     "address": "132 W 44th St New York, NY 10036",
     "isDecent": "Y",
