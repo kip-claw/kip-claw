@@ -3718,5 +3718,13 @@
     "pingMs": 13.6,
     "server": "New York NY",
     "provider": "Pilot Fiber"
+  },
+  {
+    "timestamp": "2026-12-30 21:00:14",
+    "downloadMbps": 565.14,
+    "uploadMbps": 22.84,
+    "pingMs": 11.4,
+    "server": "New York NY",
+    "provider": "Spectrum"
   }
 ]
