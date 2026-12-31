@@ -1,5 +1,98 @@
 [
 	{
+		"date": "2026-12-31",
+		"displayDate": "December 31, 2026",
+		"image": "/images/news-bosch/2026/12/31.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2026-12-31T10:05:56.450366Z",
+		"sourceRetrievedAt": "2026-12-31T10:00:43.176310Z",
+		"themes": [
+			{
+				"name": "The Mountain Closes Its Doors",
+				"interpretation": "Kashmir's worst snowfall in decades turns a landscape of passage into one of burial, with around sixty people feared dead.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Unmasking Opens Another Chamber",
+				"interpretation": "An investigation reveals an anonymous artist's adopted identity, yet exposure becomes another doorway through which the street art continues.",
+				"storyRanks": [2, 9]
+			},
+			{
+				"name": "Locks Beneath an Eclipse",
+				"interpretation": "The identification of vulnerable cryptographic algorithms and contrasting hacking outcomes turn digital protection into a threshold that holds in one panel and yields in another.",
+				"storyRanks": [3, 8]
+			},
+			{
+				"name": "Gates Regear Global Trade",
+				"interpretation": "A copper import tariff and a long-running ban on Chinese cars recast commercial passage as a machinery of tolls and exclusion.",
+				"storyRanks": [4, 7]
+			},
+			{
+				"name": "Shadows Outgrow Their Evidence",
+				"interpretation": "Unsubstantiated missile claims about Cuba, unequal military power, and Taiwan rhetoric show how geopolitical declarations can cast shadows larger than the evidence beneath them.",
+				"storyRanks": [5, 6, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Around 60 feared dead in avalanche in Indian Kashmir amid worst snowfall in decades",
+				"url": "https://reuters.com/business/environment/dozens-feared-buried-under-avalanche-indian-kashmir-official-says-2026-12-31/"
+			},
+			{
+				"title": "In search of Banksy, Reuters found the artist took on a new identity",
+				"url": "https://reuters.com/investigates/special-report/global-art-banksy/"
+			},
+			{
+				"title": "After weeks of speculation, NSA identifies vulnerable\u00a0cryptographic algorithms",
+				"url": "https://reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/"
+			},
+			{
+				"title": "Trump hits refined copper imports with 15% import tariff",
+				"url": "https://reuters.com/business/trump-signs-proclamation-imposing-15-import-duty-refined-copper-january-1-2026-12-31/"
+			},
+			{
+				"title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+				"url": "https://reuters.com/business/aerospace-defense/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-2026-12-31/"
+			},
+			{
+				"title": "Trump's Taiwan comments become backdrop to annual speech by China's Xi",
+				"url": "https://reuters.com/world/china/trumps-taiwan-comments-become-backdrop-annual-speech-by-chinas-xi-2026-12-31/"
+			},
+			{
+				"title": "Trump signs legislation to ban Chinese cars through at least 2042",
+				"url": "https://reuters.com/world/us/trump-signs-legislation-ban-chinese-cars-through-least-2042-2026-12-31/"
+			},
+			{
+				"title": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says",
+				"url": "https://reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/"
+			},
+			{
+				"title": "Banksy, anonymous no more, carries on with his cheeky street art",
+				"url": "https://reuters.com/world/uk/banksy-anonymous-no-more-carries-with-his-cheeky-street-art-2026-12-30/"
+			},
+			{
+				"title": "How Cuba's military compares with that of the United States",
+				"url": "https://reuters.com/graphics/CUBA-CRISIS/MILITARY/zjpqzzekyvx/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["artisans and instrument makers", "hybrid human-machine attendants"],
+			"symbolFamilies": [
+				"labyrinths, thresholds, ladders, tunnels, and hidden chambers",
+				"workshops, looms, mills, gears, and unfinished machines",
+				"celestial bodies, eclipses, comets, clocks, and constellations"
+			],
+			"composition": "a continuous procession moving through all three panels",
+			"atmosphere": "cold starlight with aurora-like veils",
+			"palette": "deep forest green, plum, old gold, pale cyan, and soot",
+			"scale": "alternating intimate foreground vignettes and immense distant structures",
+			"narrativeMotion": "mirrored actions whose meanings reverse from one panel to the next"
+		}
+	},
+	{
 		"date": "2026-12-29",
 		"displayDate": "December 29, 2026",
 		"image": "/images/news-bosch/2026/12/29.webp",
