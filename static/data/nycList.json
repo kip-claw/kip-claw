@@ -2145,6 +2145,17 @@
     "lng": -73.9889371
   },
   {
+    "name": "Madison Pizza NYC",
+    "address": "14 E 37th St, New York, NY 10016",
+    "isDecent": "Y",
+    "isRecommended": "N",
+    "isElite": "N",
+    "isClosed": "N",
+    "notes": "Small place to grab a slice in the Murray Hill-ish zone.",
+    "lat": 40.7497671,
+    "lng": -73.9822757
+  },
+  {
     "name": "Manhatta",
     "address": "28 Liberty St 60th floor, New York, NY 10005",
     "isDecent": "Y",
