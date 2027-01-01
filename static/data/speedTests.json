@@ -3742,5 +3742,13 @@
     "pingMs": 11.6,
     "server": "New York NY",
     "provider": "Spectrum"
+  },
+  {
+    "timestamp": "2027-01-01 09:00:33",
+    "downloadMbps": 578.98,
+    "uploadMbps": 22.76,
+    "pingMs": 11.5,
+    "server": "New York NY",
+    "provider": "Surfshark Ltd"
   }
 ]
