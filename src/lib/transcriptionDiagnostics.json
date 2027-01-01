@@ -4619,6 +4619,86 @@
 			"realTimeFactor": 0.7608,
 			"model": "Systran/faster-whisper-small.en (Speaches)",
 			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-31 8:23:40",
+			"outcome": "success",
+			"audioSeconds": 19.06,
+			"endToEndMs": 5764.0,
+			"latitudeProcessingMs": 5106.0,
+			"realTimeFactor": 0.2679,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 10:37:04",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4421.0,
+			"latitudeProcessingMs": 4103.0,
+			"realTimeFactor": 0.7401,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-31 13:20:11",
+			"outcome": "success",
+			"audioSeconds": 20.72,
+			"endToEndMs": 7212.0,
+			"latitudeProcessingMs": 6039.0,
+			"realTimeFactor": 0.2915,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 14:37:04",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4393.0,
+			"latitudeProcessingMs": 4098.0,
+			"realTimeFactor": 0.7392,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-31 18:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4836.0,
+			"latitudeProcessingMs": 4098.0,
+			"realTimeFactor": 0.7392,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2026-12-31 22:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4873.0,
+			"latitudeProcessingMs": 4096.0,
+			"realTimeFactor": 0.7388,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2027-01-01 2:37:04",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 4526.0,
+			"latitudeProcessingMs": 4108.0,
+			"realTimeFactor": 0.741,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
+		},
+		{
+			"timestamp": "2027-01-01 6:37:05",
+			"outcome": "success",
+			"audioSeconds": 5.544,
+			"endToEndMs": 5019.0,
+			"latitudeProcessingMs": 4130.0,
+			"realTimeFactor": 0.7449,
+			"model": "Systran/faster-whisper-small.en (Speaches)",
+			"status": "synthetic_verified"
 		}
 	],
 	"health": [
@@ -32673,6 +32753,174 @@
 		},
 		{
 			"timestamp": "2026-12-31 7:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 8:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 9:07:15",
+			"outcome": "success",
+			"healthCheckMs": 43.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 10:07:15",
+			"outcome": "success",
+			"healthCheckMs": 43.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 11:07:15",
+			"outcome": "success",
+			"healthCheckMs": 40.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 12:07:15",
+			"outcome": "success",
+			"healthCheckMs": 43.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 13:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 14:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 15:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 16:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 17:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 18:07:15",
+			"outcome": "success",
+			"healthCheckMs": 43.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 19:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 20:07:15",
+			"outcome": "success",
+			"healthCheckMs": 43.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 21:07:15",
+			"outcome": "success",
+			"healthCheckMs": 61.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 22:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2026-12-31 23:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2027-01-01 0:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2027-01-01 1:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2027-01-01 2:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2027-01-01 3:07:15",
+			"outcome": "success",
+			"healthCheckMs": 42.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2027-01-01 4:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2027-01-01 5:07:15",
+			"outcome": "success",
+			"healthCheckMs": 44.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2027-01-01 6:07:15",
+			"outcome": "success",
+			"healthCheckMs": 41.0,
+			"reachable": true,
+			"status": "http_200"
+		},
+		{
+			"timestamp": "2027-01-01 7:07:15",
 			"outcome": "success",
 			"healthCheckMs": 42.0,
 			"reachable": true,
