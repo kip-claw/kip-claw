@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2027-01-01",
+		"displayDate": "January 1, 2027",
+		"image": "/images/news-bosch/2027/01/01.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2027-01-01T16:59:56.898086Z",
+		"sourceRetrievedAt": "2027-01-01T16:55:26.165364Z",
+		"themes": [
+			{
+				"name": "The Garden of Generations",
+				"interpretation": "Britain's pioneering generational tobacco sales ban makes the year of one's birth a lasting boundary around access.",
+				"storyRanks": [1]
+			},
+			{
+				"name": "Winter Blots the Calendar",
+				"interpretation": "California's prolonged winter storm washes across New Year's Day, making the calendar's fresh beginning feel submerged.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "New Grafts Take Root",
+				"interpretation": "Historic electoral gains bring new representatives into Congress, grafting unfamiliar leadership onto an established institution.",
+				"storyRanks": [5]
+			},
+			{
+				"name": "Luxury Bears Discarded Fruit",
+				"interpretation": "Customer defections over a company's support for its chief executive and the destruction of valuable inventory expose luxury's unstable relationship with loyalty and abundance.",
+				"storyRanks": [4, 6]
+			},
+			{
+				"name": "Wheels Crowd the Border",
+				"interpretation": "Higher US tariffs on Canadian autos, China's promised response to a Chinese-car ban, and a supplier fire in India turn the automotive economy into a congested game of barriers and dwindling reserves.",
+				"storyRanks": [2, 7, 8]
+			},
+			{
+				"name": "The Cabinet of Suspended Force",
+				"interpretation": "Cuba's defensive account of drones at a bombed military site and Iran's pursuit of regional talks amid US strike uncertainty leave competing claims and threats precariously balanced.",
+				"storyRanks": [9, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "Britain becomes first in Europe to enforce generational tobacco sales ban",
+				"url": "https://reuters.com/business/healthcare-pharmaceuticals/britain-becomes-first-europe-enforce-generational-tobacco-sales-ban-2027-01-01/"
+			},
+			{
+				"title": "US raises tariff on Canadian autos, intensifying trade war",
+				"url": "https://reuters.com/world/us-raises-tariff-canadian-passenger-vehicles-35-25-2026-12-31/"
+			},
+			{
+				"title": "Prolonged winter storm drenches California on New Year's Day",
+				"url": "https://reuters.com/business/environment/prolonged-winter-storm-drenches-california-new-years-day-2027-01-01/"
+			},
+			{
+				"title": "Some loyal Gucci customers shun brand as company stands by CEO",
+				"url": "https://reuters.com/business/retail-consumer/some-loyal-gucci-customers-shun-brand-company-stands-by-ceo-2026-12-31/"
+			},
+			{
+				"title": "Historic election gains put new faces in power as Congress convenes",
+				"url": "https://reuters.com/world/us/historic-election-gains-put-new-faces-power-congress-convenes-2027-01-01/"
+			},
+			{
+				"title": "Gucci-owner Kering discarded 157,000 bags, shoes worth tens of millions in 2025",
+				"url": "https://reuters.com/business/retail-consumer/gucci-owner-kering-discarded-157000-bags-shoes-worth-tens-millions-2025-2026-12-31/"
+			},
+			{
+				"title": "China vows countermeasures over US law banning Chinese cars",
+				"url": "https://reuters.com/world/china/china-vows-countermeasures-over-us-law-banning-chinese-cars-2027-01-01/"
+			},
+			{
+				"title": "India's Maruti Suzuki says dealer inventory at just one day amid fire incident at supplier",
+				"url": "https://reuters.com/world/india/indias-maruti-suzuki-says-dealer-inventory-just-one-day-after-fire-incident-2027-01-01/"
+			},
+			{
+				"title": "Cuba says drones built at bombed military site were strictly for defense",
+				"url": "https://reuters.com/business/aerospace-defense/cuba-says-drones-built-bombed-military-site-were-strictly-defense-2027-01-01/"
+			},
+			{
+				"title": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+				"url": "https://reuters.com/world/middle-east/iran-says-new-us-attack-would-threaten-whole-region-2026-12-31/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["scholars and alchemists", "hybrid human-machine attendants"],
+			"symbolFamilies": [
+				"gardens, seeds, roots, grafts, and strange fruit",
+				"books, maps, mirrors, lenses, and cabinets of curiosities",
+				"games, dice, wheels, races, and balancing acts"
+			],
+			"composition": "a low viewpoint with monumental foreground figures and distant miniature worlds",
+			"atmosphere": "clear winter light with long blue shadows",
+			"palette": "dry clay, straw yellow, olive, turquoise, and dark crimson",
+			"scale": "alternating intimate foreground vignettes and immense distant structures",
+			"narrativeMotion": "a rising visual rhythm from quiet observation to crowded disorder"
+		}
+	},
+	{
 		"date": "2026-12-31",
 		"displayDate": "December 31, 2026",
 		"image": "/images/news-bosch/2026/12/31.webp",
