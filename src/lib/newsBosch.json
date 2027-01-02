@@ -1,5 +1,103 @@
 [
 	{
+		"date": "2027-01-02",
+		"displayDate": "January 2, 2027",
+		"image": "/images/news-bosch/2027/01/02.webp",
+		"alt": "Panoramic allegorical triptych: the left panel shows institutional thresholds and origins; the center panel depicts the day's primary struggle over power and resources; the right panel shows unstable aftermath under dim light, with small figures moving through labyrinthine architecture.",
+		"disclosure": "Generated with AI using openai/gpt-image-2 (oauth) and the reuters-news-bosch skill.",
+		"aiModel": "openai/gpt-image-2 (oauth)",
+		"skill": "reuters-news-bosch",
+		"generatedAt": "2027-01-02T10:04:38.655316Z",
+		"sourceRetrievedAt": "2027-01-02T10:00:42.429423Z",
+		"themes": [
+			{
+				"name": "The War Clock Rewinds",
+				"interpretation": "Renewed strikes and regional missile fire turn the journey toward an ending into another circuit of escalation.",
+				"storyRanks": [1, 2]
+			},
+			{
+				"name": "An Eclipsed Seat of Power",
+				"interpretation": "Questions about the new Iranian supreme leader\u2019s fate place political succession beneath the shadow of renewed attacks.",
+				"storyRanks": [3]
+			},
+			{
+				"name": "The Apothecary of Retaliation",
+				"interpretation": "Reported efforts to weaponize fentanyl after the February attacks suggest retaliation crossing from military force into pharmaceutical danger.",
+				"storyRanks": [4]
+			},
+			{
+				"name": "Appetite Meets the Narrow Passage",
+				"interpretation": "Fresh oil-price pressure and the reported suspension of Hormuz transit support expose energy consumption\u2019s dependence on vulnerable shipping routes.",
+				"storyRanks": [5, 8]
+			},
+			{
+				"name": "Routes Lose Their Shelter",
+				"interpretation": "Disrupted flights and a reported embassy strike extend the consequences of war into civilian movement and diplomatic refuge.",
+				"storyRanks": [6, 9]
+			},
+			{
+				"name": "Tomorrow Behind Locked Glass",
+				"interpretation": "Restrictions on China\u2019s access to AI chips and Britain\u2019s generational tobacco sales ban make access to the future a matter of guarded thresholds.",
+				"storyRanks": [7, 10]
+			}
+		],
+		"stories": [
+			{
+				"title": "US, Israel strike Iran in major escalation of 10-month-old war",
+				"url": "https://reuters.com/world/europe/iran-renews-threats-hit-global-economy-if-us-strikes-again-2027-01-01/"
+			},
+			{
+				"title": "Iran war live: US and Israel reignite all-out war and  Iran fires missiles across Mideast",
+				"url": "https://reuters.com/live/iran-war-live-us-israel-launch-new-wave-major-air-attacks-tehran-2027-01-02/"
+			},
+			{
+				"title": "US-Israeli attacks raise question over fate of Iran\u2019s new supreme leader",
+				"url": "https://reuters.com/world/middle-east/us-israel-attacks-raise-question-over-fate-irans-new-supreme-leader-2027-01-02/"
+			},
+			{
+				"title": "Iran's effort to weaponize fentanyl\u00a0started after February US-Israeli attacks, sources say",
+				"url": "https://reuters.com/world/middle-east/irans-effort-weaponize-fentanyl-started-after-february-us-israeli-attacks-2027-01-02/"
+			},
+			{
+				"title": "Renewed attacks on Iran put fresh upward pressure on oil prices",
+				"url": "https://reuters.com/business/energy/renewed-attacks-iran-put-fresh-upward-pressure-oil-prices-2027-01-02/"
+			},
+			{
+				"title": "Air travel disrupted across Middle East after renewed US-Iran hostilities",
+				"url": "https://reuters.com/world/middle-east/dubai-airport-says-some-flights-are-delayed-or-cancelled-2027-01-02/"
+			},
+			{
+				"title": "US restricts China's access to AI chips following Nvidia scandal",
+				"url": "https://reuters.com/legal/government/us-chip-curbs-china-set-become-law-risking-renewed-trade-tensions-2027-01-01/"
+			},
+			{
+				"title": "US military suspends Hormuz transit support for shipping companies, Bloomberg News reports",
+				"url": "https://reuters.com/world/middle-east/us-military-suspends-hormuz-transit-support-shipping-companies-bloomberg-news-2027-01-02/"
+			},
+			{
+				"title": "US Embassy in Riyadh is hit, no casualties,\u00a0WSJ reports",
+				"url": "https://reuters.com/world/middle-east/us-embassy-riyadh-is-hit-no-casualties-wsj-reports-2027-01-02/"
+			},
+			{
+				"title": "Britain becomes first in Europe to enforce generational tobacco sales ban",
+				"url": "https://reuters.com/business/healthcare-pharmaceuticals/britain-becomes-first-europe-enforce-generational-tobacco-sales-ban-2027-01-01/"
+			}
+		],
+		"creativeDirection": {
+			"characters": ["players on a theatrical stage", "scholars and alchemists"],
+			"symbolFamilies": [
+				"books, maps, mirrors, lenses, and cabinets of curiosities",
+				"celestial bodies, eclipses, comets, clocks, and constellations",
+				"musical instruments, choirs, bells, and broken harmonies"
+			],
+			"composition": "a central vertical axis surrounded by mirrored but imperfect side panels",
+			"atmosphere": "dry ochre heat under a pale, nearly colorless sky",
+			"palette": "spring green, river blue, coral, cream, and weathered copper",
+			"scale": "alternating intimate foreground vignettes and immense distant structures",
+			"narrativeMotion": "a pilgrimage from promise through appetite to consequence"
+		}
+	},
+	{
 		"date": "2027-01-01",
 		"displayDate": "January 1, 2027",
 		"image": "/images/news-bosch/2027/01/01.webp",
