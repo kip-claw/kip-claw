@@ -3758,5 +3758,13 @@
     "pingMs": 10.3,
     "server": "New York NY",
     "provider": "Starry Inc."
+  },
+  {
+    "timestamp": "2027-01-02 09:00:33",
+    "downloadMbps": 556.04,
+    "uploadMbps": 22.08,
+    "pingMs": 11.8,
+    "server": "New York NY",
+    "provider": "WebNX Inc"
   }
 ]
